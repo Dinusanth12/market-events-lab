@@ -1,0 +1,101 @@
+# Market Events Lab
+
+How do calendar events and news move stocks and ETFs? Do gym stocks rise when everyone signs up in
+January? Does Amazon pop on Black Friday? How hard does an earnings miss hit compared to a beat?
+
+This repo answers those questions with the same tools used in academic finance and on buy-side research
+desks, and it refreshes itself every trading day.
+
+**Live report:** https://dinusanth12.github.io/market-events-lab/
+
+## What it does
+
+| Study | Question | Method |
+|---|---|---|
+| Seasonality | Which months does each name beat the S&P 500 in? | Monthly excess returns, t-tests, Benjamini-Hochberg false discovery control across 156 tests |
+| Holiday shopping | Do retailers move around Black Friday (US) and Boxing Day (Canada)? | Market-model event study, BMP test, placebo null from random ordinary Fridays |
+| New Year's resolutions | January gym demand is predictable. Is it priced? | Wikipedia attention data vs a fitness basket's monthly excess returns, bootstrap intervals |
+| Earnings news | How do beats and misses move the price, and does it keep drifting? | Event study split by EPS surprise, post-earnings drift window, surprise-size slope |
+
+## Method, briefly
+
+- **Abnormal returns.** For each event, a market model `r = alpha + beta * market` is fit on trading
+  days -250 to -30. The abnormal return is what the stock did beyond what the market explains.
+- **More than one test.** Cross-sectional t, the Boehmer-Musumeci-Poulsen standardized test (robust to
+  event days being more volatile), a sign test and a bootstrap interval.
+- **A placebo null.** Holiday effects are compared with the same statistic on hundreds of random
+  ordinary Fridays, so "positive" is not enough; it has to beat a normal week.
+- **Multiple testing.** Scan 156 ticker-by-month cells and about 8 look significant by luck. Only
+  cells that survive a 10% false discovery rate are called real.
+- **No look-ahead.** A bar from a session that has not closed yet is dropped before any analysis.
+- **Honest text.** The results below are written by code from the numbers, so a daily refresh cannot
+  leave a claim standing that the data stopped supporting.
+
+## Results
+
+<!-- RESULTS:START -->
+
+_Auto-generated 2026-12-04 05:45 UTC from prices through 2026-12-03. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+
+### Which months each name beats the market
+
+- 156 ticker-by-month tests: 5 clear p < 0.05, where about 7.8 would by luck alone.
+- Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
+
+![Which months each name beats the market](docs/img/seasonality_heatmap.png)
+
+### Black Friday and Boxing Day
+
+- US retailers, 114 ticker-years. Ten days before Black Friday: +0.5% vs the market model (p = 0.33 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.68 against random Fridays), no different from an ordinary week. The following four weeks: -1.8% vs the market model (p = 0.003 against random Fridays), stands out from an ordinary week.
+- Canadian retailers, 65 ticker-years vs the TSX. Ten days before Boxing Day: -0.1% vs the market model (p = 0.83 against random Fridays), no different from an ordinary week. Boxing week: -0.6% vs the market model (p = 0.17 against random Fridays), no different from an ordinary week. The weeks after: +0.6% vs the market model (p = 0.52 against random Fridays), no different from an ordinary week.
+- Read: the shopping weekend itself is priced in; the measurable move is a giveback in the weeks after, a sell-the-news pattern.
+
+![Black Friday and Boxing Day](docs/img/holiday_us.png)
+![Black Friday and Boxing Day](docs/img/holiday_ca.png)
+
+### The New Year's resolution trade
+
+- Attention is real and predictable. Wikipedia views in January vs an average month: 'New Year's resolution' 6.2x, 'Gym' 1.2x, 'Planet Fitness' 1.5x.
+- Prices: January ranks 12 of 12 for the fitness basket vs the S&P 500 (-1.3% on average, p = 0.48, ahead in 38% of 21 years), so January carries no reliable premium.
+- Read: a demand spike everyone can see on the calendar is public information, and it earns no January premium.
+
+![The New Year's resolution trade](docs/img/resolution_attention.png)
+![The New Year's resolution trade](docs/img/resolution_months.png)
+
+### Earnings surprises and the drift after
+
+- First two sessions after the report: beats +1.5% (n=447, p < 0.001), misses -4.5% (n=106, p < 0.001).
+- A miss moves the stock 3.0x as far as a beat: the market punishes bad news harder than it rewards good news.
+- The next 19 sessions: beats -0.4% (p = 0.29), misses -0.3% (p = 0.66). No reliable drift: in these large, heavily covered names the news is priced within two days.
+- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553).
+
+![Earnings surprises and the drift after](docs/img/earnings_paths.png)
+
+<!-- RESULTS:END -->
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python -m mel.report        # rebuild results/, docs/img/ and this README section
+python -m pytest -q         # tests, including a synthetic event study with a planted effect
+```
+
+Prices come from Yahoo Finance through `yfinance` and are cached locally, not committed. Attention data
+is Wikipedia pageviews from the Wikimedia API (CC0).
+
+## Layout
+
+```
+mel/data.py          prices (cached), Wikipedia pageviews, forming-bar guard
+mel/dates.py         Thanksgiving, Black Friday, Cyber Monday, Boxing Day, placebo Fridays
+mel/eventstudy.py    market model, CAR/CAAR, BMP, sign test, bootstrap, placebo bands
+mel/stats.py         t-test, Benjamini-Hochberg, bootstrap, empirical p-values
+mel/studies/         one module per question
+mel/report.py        runs everything, writes results/*.json, README section, docs/ site
+mel/daily.py         the daily refresh: rebuild, journal, commit
+```
+
+What comes next is in [ROADMAP.md](ROADMAP.md); what changed each day is in [JOURNAL.md](JOURNAL.md).
+
+Research and education only. Nothing here is investment advice, and every result is historical.

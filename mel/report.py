@@ -1,0 +1,196 @@
+"""Run every study, save results/*.json, and rewrite the README results section + docs/index.html.
+
+Every sentence below is generated from the numbers, with its wording chosen by the statistics, so a
+daily refresh can never leave a claim in the README that the data no longer supports.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import warnings
+from pathlib import Path
+
+import numpy as np
+
+from .studies import ALL
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+README = ROOT / "README.md"
+DOCS = ROOT / "docs" / "index.html"
+START, END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
+
+
+def pct(x: float) -> str:
+    return f"{x * 100:+.1f}%"
+
+
+def pv(p: float) -> str:
+    if p != p:
+        return "p n/a"
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}" if p < 0.01 else f"p = {p:.2f}"
+
+
+def real(p: float) -> bool:
+    return p == p and p < 0.05
+
+
+def seasonality_lines(r: dict) -> list[str]:
+    out = [f"{r['tests']} ticker-by-month tests: {r['raw_p05']} clear p < 0.05, where about "
+           f"{r['expected_by_chance']} would by luck alone."]
+    if r["survivors"]:
+        out.append("Still standing after a 10% false discovery rate: " + "; ".join(
+            f"**{c['ticker']} in {c['month']}**, {pct(c['mean'])} vs the S&P 500 on average, ahead in "
+            f"{c['beat_share'] * 100:.0f}% of {c['n']} years" for c in r["survivors"]) + ".")
+    else:
+        out.append("Nothing survives a 10% false discovery rate. The patterns in the heatmap are what noise looks like.")
+    return out
+
+
+def _win(label: str, w: dict) -> str:
+    p = w.get("p_placebo", w["p"])
+    tail = "stands out from an ordinary week" if real(p) else "no different from an ordinary week"
+    return f"{label}: {pct(w['caar'])} vs the market model ({pv(p)} against random Fridays), {tail}."
+
+
+def holiday_lines(r: dict) -> list[str]:
+    us, ca = r["us"]["windows"], r["ca"]["windows"]
+    out = [f"US retailers, {r['us']['n']} ticker-years. " + " ".join([
+        _win("Ten days before Black Friday", us["run_up"]),
+        _win("Black Friday through the Tuesday after", us["weekend"]),
+        _win("The following four weeks", us["after"])])]
+    out.append(f"Canadian retailers, {r['ca']['n']} ticker-years vs the TSX. " + " ".join([
+        _win("Ten days before Boxing Day", ca["run_up"]),
+        _win("Boxing week", ca["boxing_week"]),
+        _win("The weeks after", ca["after"])]))
+    if real(us["after"].get("p_placebo", 1)) and us["after"]["caar"] < 0 and not real(us["weekend"].get("p_placebo", 1)):
+        out.append("Read: the shopping weekend itself is priced in; the measurable move is a giveback in the weeks "
+                   "after, a sell-the-news pattern.")
+    return out
+
+
+def resolution_lines(r: dict) -> list[str]:
+    att = r["attention"]
+    out = []
+    if att:
+        out.append("Attention is real and predictable. Wikipedia views in January vs an average month: " + ", ".join(
+            f"'{k}' {v['jan_multiple']:.1f}x" for k, v in att.items()) + ".")
+    j = r["jan"]
+    word = ("a premium" if j["mean"] > 0 else "a discount") if real(j["p"]) else "no reliable premium"
+    out.append(f"Prices: January ranks {r['jan_rank']} of 12 for the fitness basket vs the S&P 500 "
+               f"({pct(j['mean'])} on average, {pv(j['p'])}, ahead in {j['beat_share'] * 100:.0f}% of {j['n']} years), "
+               f"so January carries {word}.")
+    if not real(j["p"]):
+        out.append("Read: a demand spike everyone can see on the calendar is public information, and it earns no "
+                   "January premium.")
+    return out
+
+
+def earnings_lines(r: dict) -> list[str]:
+    b, m = r["beats"]["windows"], r["misses"]["windows"]
+    out = [f"First two sessions after the report: beats {pct(b['reaction']['caar'])} (n={r['beats']['n']}, {pv(b['reaction']['p'])}), "
+           f"misses {pct(m['reaction']['caar'])} (n={r['misses']['n']}, {pv(m['reaction']['p'])})."]
+    if b["reaction"]["caar"] and m["reaction"]["caar"] < 0 < b["reaction"]["caar"]:
+        out.append(f"A miss moves the stock {abs(m['reaction']['caar'] / b['reaction']['caar']):.1f}x as far as a beat: "
+                   "the market punishes bad news harder than it rewards good news.")
+    drift_real = real(b["drift"]["p"]) or real(m["drift"]["p"])
+    out.append(f"The next 19 sessions: beats {pct(b['drift']['caar'])} ({pv(b['drift']['p'])}), misses "
+               f"{pct(m['drift']['caar'])} ({pv(m['drift']['p'])}). " +
+               ("There is drift after the news, so the first reaction is incomplete." if drift_real else
+                "No reliable drift: in these large, heavily covered names the news is priced within two days."))
+    s = r.get("surprise_slope") or {}
+    if s:
+        out.append(f"Size matters: each 10 points of EPS surprise adds about {pct(s['car_per_10pct_surprise'])} to the "
+                   f"two-day move (correlation {s['correlation']:.2f}, n={s['n']}).")
+    return out
+
+
+LINES = {"seasonality": seasonality_lines, "holiday": holiday_lines, "resolution": resolution_lines,
+         "earnings": earnings_lines}
+IMGS = {"seasonality": ["img"], "holiday": ["img_us", "img_ca"], "resolution": ["img_attention", "img_months"],
+        "earnings": ["img"]}
+
+
+def _jsonable(o):
+    if isinstance(o, dict):
+        return {str(k): _jsonable(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_jsonable(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return None if o != o else round(float(o), 6)
+    if isinstance(o, np.integer):
+        return int(o)
+    return o
+
+
+def build() -> list[dict]:
+    warnings.filterwarnings("ignore")
+    RESULTS.mkdir(exist_ok=True)
+    results = []
+    for study in ALL:
+        r = _jsonable(study.run())
+        r["lines"] = LINES[r["name"]](r)
+        (RESULTS / f"{r['name']}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+        results.append(r)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    _readme(results, stamp)
+    _site(results, stamp)
+    return results
+
+
+def _readme(results: list[dict], stamp: str) -> None:
+    md = [START, "", f"_Auto-generated {stamp} from prices through {results[0]['data_through']}. "
+          "Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._", ""]
+    for r in results:
+        md += [f"### {r['title']}", ""] + [f"- {ln}" for ln in r["lines"]] + [""]
+        md += [f"![{r['title']}]({r[k]})" for k in IMGS[r["name"]] if r.get(k)] + [""]
+    md.append(END)
+    text = README.read_text(encoding="utf-8")
+    a, b = text.index(START), text.index(END) + len(END)
+    README.write_text(text[:a] + "\n".join(md) + text[b:], encoding="utf-8")
+
+
+def _md_inline(s: str) -> str:
+    s = html.escape(s)
+    parts = s.split("**")
+    return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
+
+
+def _site(results: list[dict], stamp: str) -> None:
+    sec = []
+    for r in results:
+        imgs = "".join(f'<img src="{r[k].replace("docs/", "")}" alt="{html.escape(r["title"])} chart" loading="lazy">'
+                       for k in IMGS[r["name"]] if r.get(k))
+        items = "".join(f"<li>{_md_inline(ln)}</li>" for ln in r["lines"])
+        sec.append(f'<section><h2>{html.escape(r["title"])}</h2><ul>{items}</ul>{imgs}</section>')
+    page = PAGE.replace("{{STAMP}}", stamp).replace("{{THROUGH}}", results[0]["data_through"]).replace(
+        "{{SECTIONS}}", "\n".join(sec))
+    DOCS.write_text(page, encoding="utf-8")
+
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Events Lab</title>
+<style>
+:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--rule:#e4e3df;--accent:#2a78d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}h1{font-size:30px;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 28px}h2{font-size:20px;margin:40px 0 10px;padding-top:20px;border-top:1px solid var(--rule)}
+li{margin:6px 0}img{width:100%;height:auto;margin:12px 0;border:1px solid var(--rule);border-radius:6px}
+a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
+</style></head><body><main>
+<h1>Market Events Lab</h1>
+<p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
+earnings surprises. Market-model event studies, placebo nulls, multiple-testing control.
+Updated {{STAMP}}, prices through {{THROUGH}}.</p>
+{{SECTIONS}}
+<footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.
+Research only, not investment advice. Results are historical and in-sample.</footer>
+</main></body></html>
+"""
+
+
+if __name__ == "__main__":
+    for r in build():
+        print(r["name"], "|", " ".join(r["lines"])[:220])

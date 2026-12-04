@@ -1,0 +1,1619 @@
+{
+ "name": "seasonality",
+ "title": "Which months each name beats the market",
+ "data_through": "2026-12-03",
+ "tests": 156,
+ "raw_p05": 5,
+ "expected_by_chance": 7.8,
+ "survivors": [
+  {
+   "ticker": "PLNT",
+   "month": "Nov",
+   "mean": 0.106154,
+   "t": 5.512561,
+   "p": 0.000183,
+   "n": 12,
+   "beat_share": 0.916667,
+   "survives_fdr": true
+  }
+ ],
+ "top_raw": [
+  {
+   "ticker": "PLNT",
+   "month": "Nov",
+   "mean": 0.106154,
+   "t": 5.512561,
+   "p": 0.000183,
+   "n": 12,
+   "beat_share": 0.916667,
+   "survives_fdr": true
+  },
+  {
+   "ticker": "COST",
+   "month": "Nov",
+   "mean": 0.025989,
+   "t": 2.55769,
+   "p": 0.018764,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Dec",
+   "mean": 0.02166,
+   "t": 1.962267,
+   "p": 0.078142,
+   "n": 11,
+   "beat_share": 0.727273,
+   "survives_fdr": false
+  }
+ ],
+ "cells": [
+  {
+   "ticker": "SPY",
+   "month": "Jan",
+   "mean": 0.002739,
+   "t": 0.279699,
+   "p": 0.78258,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Feb",
+   "mean": 0.000799,
+   "t": 0.083088,
+   "p": 0.934607,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Mar",
+   "mean": 0.008787,
+   "t": 0.838395,
+   "p": 0.411717,
+   "n": 21,
+   "beat_share": 0.714286,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Apr",
+   "mean": 0.022583,
+   "t": 2.226807,
+   "p": 0.037612,
+   "n": 21,
+   "beat_share": 0.809524,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "May",
+   "mean": 0.00896,
+   "t": 1.022072,
+   "p": 0.318951,
+   "n": 21,
+   "beat_share": 0.761905,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Jun",
+   "mean": 0.00142,
+   "t": 0.157588,
+   "p": 0.876362,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Jul",
+   "mean": 0.023655,
+   "t": 3.495338,
+   "p": 0.00228,
+   "n": 21,
+   "beat_share": 0.809524,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Aug",
+   "mean": 0.003845,
+   "t": 0.503206,
+   "p": 0.620317,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Sep",
+   "mean": -0.004903,
+   "t": -0.470443,
+   "p": 0.643128,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Oct",
+   "mean": 0.008464,
+   "t": 0.640521,
+   "p": 0.529105,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Nov",
+   "mean": 0.019786,
+   "t": 2.213335,
+   "p": 0.038662,
+   "n": 21,
+   "beat_share": 0.714286,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "SPY",
+   "month": "Dec",
+   "mean": 0.006608,
+   "t": 0.821919,
+   "p": 0.421318,
+   "n": 20,
+   "beat_share": 0.7,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Jan",
+   "mean": -0.000453,
+   "t": -0.064685,
+   "p": 0.949067,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Feb",
+   "mean": 0.002686,
+   "t": 0.676219,
+   "p": 0.506647,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Mar",
+   "mean": -0.007625,
+   "t": -0.959814,
+   "p": 0.348609,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Apr",
+   "mean": -0.007346,
+   "t": -1.395104,
+   "p": 0.178285,
+   "n": 21,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "May",
+   "mean": -0.001762,
+   "t": -0.457613,
+   "p": 0.652163,
+   "n": 21,
+   "beat_share": 0.380952,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Jun",
+   "mean": 0.005625,
+   "t": 1.289833,
+   "p": 0.211825,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Jul",
+   "mean": -0.00658,
+   "t": -0.870479,
+   "p": 0.394367,
+   "n": 21,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Aug",
+   "mean": -0.004327,
+   "t": -0.854784,
+   "p": 0.402794,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Sep",
+   "mean": -0.004146,
+   "t": -0.716023,
+   "p": 0.482255,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Oct",
+   "mean": -0.005544,
+   "t": -0.817983,
+   "p": 0.423006,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Nov",
+   "mean": 0.003199,
+   "t": 0.451987,
+   "p": 0.656142,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "IWM",
+   "month": "Dec",
+   "mean": 0.004274,
+   "t": 0.578725,
+   "p": 0.569572,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Jan",
+   "mean": 0.00376,
+   "t": 0.539542,
+   "p": 0.595469,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Feb",
+   "mean": -0.001785,
+   "t": -0.370615,
+   "p": 0.714821,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Mar",
+   "mean": -0.002832,
+   "t": -0.659635,
+   "p": 0.517013,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Apr",
+   "mean": 0.005366,
+   "t": 0.898568,
+   "p": 0.379574,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "May",
+   "mean": -0.007749,
+   "t": -1.401607,
+   "p": 0.176361,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Jun",
+   "mean": -0.001978,
+   "t": -0.36764,
+   "p": 0.717003,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Jul",
+   "mean": 0.002232,
+   "t": 0.424932,
+   "p": 0.675423,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Aug",
+   "mean": 0.002183,
+   "t": 0.549278,
+   "p": 0.588896,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Sep",
+   "mean": 0.004016,
+   "t": 0.723719,
+   "p": 0.477619,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Oct",
+   "mean": -0.002882,
+   "t": -0.460618,
+   "p": 0.650042,
+   "n": 21,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Nov",
+   "mean": 0.006547,
+   "t": 1.050493,
+   "p": 0.30602,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XLY",
+   "month": "Dec",
+   "mean": -0.002074,
+   "t": -0.346487,
+   "p": 0.732785,
+   "n": 20,
+   "beat_share": 0.5,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Jan",
+   "mean": 0.010436,
+   "t": 0.542512,
+   "p": 0.593773,
+   "n": 20,
+   "beat_share": 0.4,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Feb",
+   "mean": 0.002868,
+   "t": 0.243301,
+   "p": 0.81038,
+   "n": 20,
+   "beat_share": 0.6,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Mar",
+   "mean": -0.004477,
+   "t": -0.376063,
+   "p": 0.711036,
+   "n": 20,
+   "beat_share": 0.6,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Apr",
+   "mean": -0.001803,
+   "t": -0.191531,
+   "p": 0.850141,
+   "n": 20,
+   "beat_share": 0.5,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "May",
+   "mean": -0.013857,
+   "t": -1.390762,
+   "p": 0.180373,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Jun",
+   "mean": -0.000973,
+   "t": -0.118644,
+   "p": 0.906803,
+   "n": 20,
+   "beat_share": 0.5,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Jul",
+   "mean": 0.000471,
+   "t": 0.069137,
+   "p": 0.945567,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Aug",
+   "mean": -0.006372,
+   "t": -0.873753,
+   "p": 0.392624,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Sep",
+   "mean": 0.005302,
+   "t": 0.723971,
+   "p": 0.477467,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Oct",
+   "mean": -0.011014,
+   "t": -1.163296,
+   "p": 0.258401,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Nov",
+   "mean": 0.006665,
+   "t": 0.574474,
+   "p": 0.572053,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "XRT",
+   "month": "Dec",
+   "mean": -0.001976,
+   "t": -0.210611,
+   "p": 0.835433,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Jan",
+   "mean": 0.022963,
+   "t": 1.101689,
+   "p": 0.283679,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Feb",
+   "mean": -0.028891,
+   "t": -1.420378,
+   "p": 0.1709,
+   "n": 21,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Mar",
+   "mean": 0.023267,
+   "t": 1.773855,
+   "p": 0.091315,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Apr",
+   "mean": 0.042984,
+   "t": 1.728822,
+   "p": 0.099248,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "May",
+   "mean": 0.005978,
+   "t": 0.502459,
+   "p": 0.620832,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Jun",
+   "mean": 0.015608,
+   "t": 1.297014,
+   "p": 0.20939,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Jul",
+   "mean": 0.020029,
+   "t": 0.799302,
+   "p": 0.433506,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Aug",
+   "mean": 0.009217,
+   "t": 0.755013,
+   "p": 0.459041,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Sep",
+   "mean": 0.014168,
+   "t": 1.043352,
+   "p": 0.309233,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Oct",
+   "mean": 0.004098,
+   "t": 0.175839,
+   "p": 0.862189,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Nov",
+   "mean": 0.005153,
+   "t": 0.288555,
+   "p": 0.775891,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "AMZN",
+   "month": "Dec",
+   "mean": -0.013945,
+   "t": -0.984304,
+   "p": 0.337335,
+   "n": 20,
+   "beat_share": 0.2,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Jan",
+   "mean": 0.006757,
+   "t": 0.556981,
+   "p": 0.58372,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Feb",
+   "mean": -0.010712,
+   "t": -0.74876,
+   "p": 0.462718,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Mar",
+   "mean": 0.014728,
+   "t": 1.322422,
+   "p": 0.200952,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Apr",
+   "mean": -0.003304,
+   "t": -0.262209,
+   "p": 0.795842,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "May",
+   "mean": -0.012567,
+   "t": -0.68903,
+   "p": 0.498721,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Jun",
+   "mean": -0.004763,
+   "t": -0.687304,
+   "p": 0.499785,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Jul",
+   "mean": -0.00528,
+   "t": -0.791688,
+   "p": 0.437832,
+   "n": 21,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Aug",
+   "mean": 0.002831,
+   "t": 0.285378,
+   "p": 0.778289,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Sep",
+   "mean": 0.014142,
+   "t": 1.523348,
+   "p": 0.143328,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Oct",
+   "mean": 0.014509,
+   "t": 0.854456,
+   "p": 0.402972,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Nov",
+   "mean": 0.014483,
+   "t": 1.01578,
+   "p": 0.321866,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "month": "Dec",
+   "mean": -0.013319,
+   "t": -1.618824,
+   "p": 0.121965,
+   "n": 20,
+   "beat_share": 0.35,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Jan",
+   "mean": 0.001076,
+   "t": 0.062126,
+   "p": 0.951079,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Feb",
+   "mean": 0.003945,
+   "t": 0.313539,
+   "p": 0.757118,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Mar",
+   "mean": 0.002907,
+   "t": 0.194483,
+   "p": 0.84776,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Apr",
+   "mean": -0.001853,
+   "t": -0.143765,
+   "p": 0.887125,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "May",
+   "mean": -0.037724,
+   "t": -1.656965,
+   "p": 0.113132,
+   "n": 21,
+   "beat_share": 0.380952,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Jun",
+   "mean": -0.011574,
+   "t": -1.336182,
+   "p": 0.196495,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Jul",
+   "mean": 0.017113,
+   "t": 1.782802,
+   "p": 0.089805,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Aug",
+   "mean": 0.029584,
+   "t": 1.695263,
+   "p": 0.105539,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Sep",
+   "mean": -0.004906,
+   "t": -0.420428,
+   "p": 0.678656,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Oct",
+   "mean": -0.005627,
+   "t": -0.650016,
+   "p": 0.523079,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Nov",
+   "mean": -5.5e-05,
+   "t": -0.00263,
+   "p": 0.997928,
+   "n": 21,
+   "beat_share": 0.380952,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "month": "Dec",
+   "mean": -0.017226,
+   "t": -1.260768,
+   "p": 0.222655,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Jan",
+   "mean": -0.007926,
+   "t": -0.266691,
+   "p": 0.792437,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Feb",
+   "mean": 0.007296,
+   "t": 0.443977,
+   "p": 0.661826,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Mar",
+   "mean": 0.012168,
+   "t": 0.525023,
+   "p": 0.605339,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Apr",
+   "mean": -0.006435,
+   "t": -0.348154,
+   "p": 0.731362,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "May",
+   "mean": -0.008718,
+   "t": -0.461146,
+   "p": 0.649669,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Jun",
+   "mean": -0.004775,
+   "t": -0.304371,
+   "p": 0.763989,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Jul",
+   "mean": -0.00922,
+   "t": -0.534405,
+   "p": 0.598952,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Aug",
+   "mean": 0.015602,
+   "t": 0.723967,
+   "p": 0.477469,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Sep",
+   "mean": 0.022758,
+   "t": 1.750617,
+   "p": 0.095337,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Oct",
+   "mean": -0.00586,
+   "t": -0.373722,
+   "p": 0.712544,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Nov",
+   "mean": -0.011272,
+   "t": -0.50347,
+   "p": 0.620134,
+   "n": 21,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "BBY",
+   "month": "Dec",
+   "mean": -0.037835,
+   "t": -1.378346,
+   "p": 0.184112,
+   "n": 20,
+   "beat_share": 0.3,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Jan",
+   "mean": 3.4e-05,
+   "t": 0.003688,
+   "p": 0.997094,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Feb",
+   "mean": 0.011211,
+   "t": 1.231011,
+   "p": 0.2326,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Mar",
+   "mean": 0.008266,
+   "t": 0.684828,
+   "p": 0.501313,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Apr",
+   "mean": -0.004909,
+   "t": -0.504185,
+   "p": 0.619641,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "May",
+   "mean": -0.003403,
+   "t": -0.306452,
+   "p": 0.762428,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Jun",
+   "mean": 0.006722,
+   "t": 0.529455,
+   "p": 0.602318,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Jul",
+   "mean": -0.000998,
+   "t": -0.100499,
+   "p": 0.920949,
+   "n": 21,
+   "beat_share": 0.666667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Aug",
+   "mean": 0.007557,
+   "t": 0.730106,
+   "p": 0.473791,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Sep",
+   "mean": 0.017367,
+   "t": 1.616959,
+   "p": 0.121552,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Oct",
+   "mean": 0.009068,
+   "t": 0.879454,
+   "p": 0.3896,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Nov",
+   "mean": 0.025989,
+   "t": 2.55769,
+   "p": 0.018764,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "month": "Dec",
+   "mean": -0.013147,
+   "t": -1.300932,
+   "p": 0.208839,
+   "n": 20,
+   "beat_share": 0.4,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Jan",
+   "mean": -0.022762,
+   "t": -0.952265,
+   "p": 0.363412,
+   "n": 11,
+   "beat_share": 0.545455,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Feb",
+   "mean": -0.023485,
+   "t": -0.809796,
+   "p": 0.436903,
+   "n": 11,
+   "beat_share": 0.272727,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Mar",
+   "mean": -0.02709,
+   "t": -0.854876,
+   "p": 0.412632,
+   "n": 11,
+   "beat_share": 0.363636,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Apr",
+   "mean": 0.01026,
+   "t": 0.402,
+   "p": 0.696142,
+   "n": 11,
+   "beat_share": 0.636364,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "May",
+   "mean": -0.043474,
+   "t": -1.093001,
+   "p": 0.300024,
+   "n": 11,
+   "beat_share": 0.545455,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Jun",
+   "mean": 0.007643,
+   "t": 0.336949,
+   "p": 0.74312,
+   "n": 11,
+   "beat_share": 0.545455,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Jul",
+   "mean": -0.005363,
+   "t": -0.22337,
+   "p": 0.827745,
+   "n": 11,
+   "beat_share": 0.454545,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Aug",
+   "mean": -0.003672,
+   "t": -0.140359,
+   "p": 0.891163,
+   "n": 11,
+   "beat_share": 0.545455,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Sep",
+   "mean": -0.053812,
+   "t": -1.979274,
+   "p": 0.07336,
+   "n": 12,
+   "beat_share": 0.333333,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Oct",
+   "mean": 0.011581,
+   "t": 0.356273,
+   "p": 0.728375,
+   "n": 12,
+   "beat_share": 0.416667,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Nov",
+   "mean": 0.106154,
+   "t": 5.512561,
+   "p": 0.000183,
+   "n": 12,
+   "beat_share": 0.916667,
+   "survives_fdr": true
+  },
+  {
+   "ticker": "PLNT",
+   "month": "Dec",
+   "mean": 0.02166,
+   "t": 1.962267,
+   "p": 0.078142,
+   "n": 11,
+   "beat_share": 0.727273,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Jan",
+   "mean": -0.017451,
+   "t": -1.986458,
+   "p": 0.060858,
+   "n": 21,
+   "beat_share": 0.380952,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Feb",
+   "mean": 0.012695,
+   "t": 1.802851,
+   "p": 0.086501,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Mar",
+   "mean": -0.024927,
+   "t": -1.518848,
+   "p": 0.144451,
+   "n": 21,
+   "beat_share": 0.380952,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Apr",
+   "mean": -0.023401,
+   "t": -1.486567,
+   "p": 0.152724,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "May",
+   "mean": -0.007806,
+   "t": -0.612446,
+   "p": 0.547144,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Jun",
+   "mean": -0.008,
+   "t": -0.351152,
+   "p": 0.729147,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Jul",
+   "mean": -0.001643,
+   "t": -0.204536,
+   "p": 0.840002,
+   "n": 21,
+   "beat_share": 0.52381,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Aug",
+   "mean": -0.003697,
+   "t": -0.338151,
+   "p": 0.738773,
+   "n": 21,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Sep",
+   "mean": 0.026668,
+   "t": 1.229094,
+   "p": 0.233302,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Oct",
+   "mean": 0.002012,
+   "t": 0.149642,
+   "p": 0.882546,
+   "n": 21,
+   "beat_share": 0.47619,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Nov",
+   "mean": 0.01502,
+   "t": 1.774191,
+   "p": 0.091257,
+   "n": 21,
+   "beat_share": 0.619048,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "month": "Dec",
+   "mean": -0.00072,
+   "t": -0.065596,
+   "p": 0.948385,
+   "n": 20,
+   "beat_share": 0.35,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Jan",
+   "mean": -0.025997,
+   "t": -0.767068,
+   "p": 0.452986,
+   "n": 19,
+   "beat_share": 0.368421,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Feb",
+   "mean": -0.017296,
+   "t": -1.06935,
+   "p": 0.299043,
+   "n": 19,
+   "beat_share": 0.368421,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Mar",
+   "mean": 0.019989,
+   "t": 0.550163,
+   "p": 0.58897,
+   "n": 19,
+   "beat_share": 0.578947,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Apr",
+   "mean": 0.021366,
+   "t": 0.746945,
+   "p": 0.464742,
+   "n": 19,
+   "beat_share": 0.526316,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "May",
+   "mean": -0.029286,
+   "t": -1.105767,
+   "p": 0.283388,
+   "n": 19,
+   "beat_share": 0.368421,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Jun",
+   "mean": -0.001214,
+   "t": -0.035586,
+   "p": 0.972004,
+   "n": 19,
+   "beat_share": 0.578947,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Jul",
+   "mean": -0.015167,
+   "t": -0.599794,
+   "p": 0.55612,
+   "n": 19,
+   "beat_share": 0.526316,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Aug",
+   "mean": 0.007359,
+   "t": 0.363776,
+   "p": 0.720041,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Sep",
+   "mean": 0.01295,
+   "t": 0.416858,
+   "p": 0.681454,
+   "n": 20,
+   "beat_share": 0.7,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Oct",
+   "mean": -0.00156,
+   "t": -0.062034,
+   "p": 0.951184,
+   "n": 20,
+   "beat_share": 0.45,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Nov",
+   "mean": -0.012823,
+   "t": -0.458832,
+   "p": 0.65156,
+   "n": 20,
+   "beat_share": 0.5,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "month": "Dec",
+   "mean": 0.03461,
+   "t": 1.036039,
+   "p": 0.313903,
+   "n": 19,
+   "beat_share": 0.631579,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Jan",
+   "mean": -0.006441,
+   "t": -0.077536,
+   "p": 0.940718,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Feb",
+   "mean": -0.115664,
+   "t": -1.962289,
+   "p": 0.097386,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Mar",
+   "mean": -0.053145,
+   "t": -1.152014,
+   "p": 0.293141,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Apr",
+   "mean": -0.107985,
+   "t": -1.459313,
+   "p": 0.194766,
+   "n": 7,
+   "beat_share": 0.428571,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "May",
+   "mean": 0.015057,
+   "t": 0.223829,
+   "p": 0.830317,
+   "n": 7,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Jun",
+   "mean": -0.028631,
+   "t": -0.391794,
+   "p": 0.708748,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Jul",
+   "mean": 0.043567,
+   "t": 1.202973,
+   "p": 0.274297,
+   "n": 7,
+   "beat_share": 0.714286,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Aug",
+   "mean": -0.049825,
+   "t": -0.588233,
+   "p": 0.57783,
+   "n": 7,
+   "beat_share": 0.571429,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Sep",
+   "mean": -0.031579,
+   "t": -0.426895,
+   "p": 0.68435,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Oct",
+   "mean": 0.06482,
+   "t": 0.741238,
+   "p": 0.482669,
+   "n": 8,
+   "beat_share": 0.5,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Nov",
+   "mean": 0.014354,
+   "t": 0.123266,
+   "p": 0.905361,
+   "n": 8,
+   "beat_share": 0.625,
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PTON",
+   "month": "Dec",
+   "mean": -0.112312,
+   "t": -1.586894,
+   "p": 0.163633,
+   "n": 7,
+   "beat_share": 0.285714,
+   "survives_fdr": false
+  }
+ ],
+ "img": "docs/img/seasonality_heatmap.png",
+ "lines": [
+  "156 ticker-by-month tests: 5 clear p < 0.05, where about 7.8 would by luck alone.",
+  "Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years."
+ ]
+}

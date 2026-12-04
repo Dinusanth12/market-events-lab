@@ -1,0 +1,247 @@
+{
+ "name": "resolution",
+ "title": "The New Year's resolution trade",
+ "data_through": "2026-12-03",
+ "basket": {
+  "PLNT": "Planet Fitness",
+  "LTH": "Life Time",
+  "XPOF": "Xponential Fitness",
+  "PTON": "Peloton",
+  "NKE": "Nike",
+  "LULU": "Lululemon"
+ },
+ "months": [
+  {
+   "month": "Jan",
+   "mean": -0.013446,
+   "t": -0.716766,
+   "p": 0.481806,
+   "n": 21,
+   "ci90": [
+    -0.043952,
+    0.016483
+   ],
+   "beat_share": 0.380952
+  },
+  {
+   "month": "Feb",
+   "mean": -0.01088,
+   "t": -0.790281,
+   "p": 0.438635,
+   "n": 21,
+   "ci90": [
+    -0.034018,
+    0.010658
+   ],
+   "beat_share": 0.428571
+  },
+  {
+   "month": "Mar",
+   "mean": 0.009234,
+   "t": 0.531593,
+   "p": 0.600863,
+   "n": 21,
+   "ci90": [
+    -0.018086,
+    0.037948
+   ],
+   "beat_share": 0.47619
+  },
+  {
+   "month": "Apr",
+   "mean": -8.7e-05,
+   "t": -0.005487,
+   "p": 0.995677,
+   "n": 21,
+   "ci90": [
+    -0.02541,
+    0.028085
+   ],
+   "beat_share": 0.428571
+  },
+  {
+   "month": "May",
+   "mean": -0.012088,
+   "t": -0.81182,
+   "p": 0.426452,
+   "n": 21,
+   "ci90": [
+    -0.035935,
+    0.012487
+   ],
+   "beat_share": 0.47619
+  },
+  {
+   "month": "Jun",
+   "mean": 0.001161,
+   "t": 0.05711,
+   "p": 0.955024,
+   "n": 21,
+   "ci90": [
+    -0.033567,
+    0.034217
+   ],
+   "beat_share": 0.52381
+  },
+  {
+   "month": "Jul",
+   "mean": 0.003204,
+   "t": 0.297016,
+   "p": 0.769517,
+   "n": 21,
+   "ci90": [
+    -0.014386,
+    0.020088
+   ],
+   "beat_share": 0.52381
+  },
+  {
+   "month": "Aug",
+   "mean": -0.00638,
+   "t": -0.489935,
+   "p": 0.629511,
+   "n": 21,
+   "ci90": [
+    -0.027199,
+    0.014029
+   ],
+   "beat_share": 0.52381
+  },
+  {
+   "month": "Sep",
+   "mean": 0.019862,
+   "t": 0.969452,
+   "p": 0.343898,
+   "n": 21,
+   "ci90": [
+    -0.012424,
+    0.052705
+   ],
+   "beat_share": 0.619048
+  },
+  {
+   "month": "Oct",
+   "mean": -0.000382,
+   "t": -0.023751,
+   "p": 0.981287,
+   "n": 21,
+   "ci90": [
+    -0.02686,
+    0.025537
+   ],
+   "beat_share": 0.428571
+  },
+  {
+   "month": "Nov",
+   "mean": 0.021975,
+   "t": 1.238309,
+   "p": 0.22994,
+   "n": 21,
+   "ci90": [
+    -0.007008,
+    0.050581
+   ],
+   "beat_share": 0.619048
+  },
+  {
+   "month": "Dec",
+   "mean": 0.004908,
+   "t": 0.31985,
+   "p": 0.752573,
+   "n": 20,
+   "ci90": [
+    -0.020653,
+    0.028575
+   ],
+   "beat_share": 0.55
+  }
+ ],
+ "jan_rank": 12,
+ "jan": {
+  "month": "Jan",
+  "mean": -0.013446,
+  "t": -0.716766,
+  "p": 0.481806,
+  "n": 21,
+  "ci90": [
+   -0.043952,
+   0.016483
+  ],
+  "beat_share": 0.380952
+ },
+ "dec": {
+  "month": "Dec",
+  "mean": 0.004908,
+  "t": 0.31985,
+  "p": 0.752573,
+  "n": 20,
+  "ci90": [
+   -0.020653,
+   0.028575
+  ],
+  "beat_share": 0.55
+ },
+ "attention": {
+  "New Year's resolution": {
+   "profile": [
+    6.15448,
+    0.444749,
+    0.31265,
+    0.211419,
+    0.176638,
+    0.165612,
+    0.158692,
+    0.177502,
+    0.187623,
+    0.234577,
+    0.408036,
+    3.368021
+   ],
+   "jan_multiple": 6.15448,
+   "years": 10
+  },
+  "Gym": {
+   "profile": [
+    1.228507,
+    1.038754,
+    1.139609,
+    0.984774,
+    0.959743,
+    0.879737,
+    0.931172,
+    0.92529,
+    0.935732,
+    0.981562,
+    1.024808,
+    0.970313
+   ],
+   "jan_multiple": 1.228507,
+   "years": 10
+  },
+  "Planet Fitness": {
+   "profile": [
+    1.543711,
+    1.019289,
+    1.168754,
+    0.977867,
+    0.939732,
+    0.871195,
+    0.93084,
+    0.899275,
+    0.878532,
+    0.943649,
+    0.905288,
+    0.921868
+   ],
+   "jan_multiple": 1.543711,
+   "years": 10
+  }
+ },
+ "img_attention": "docs/img/resolution_attention.png",
+ "img_months": "docs/img/resolution_months.png",
+ "lines": [
+  "Attention is real and predictable. Wikipedia views in January vs an average month: 'New Year's resolution' 6.2x, 'Gym' 1.2x, 'Planet Fitness' 1.5x.",
+  "Prices: January ranks 12 of 12 for the fitness basket vs the S&P 500 (-1.3% on average, p = 0.48, ahead in 38% of 21 years), so January carries no reliable premium.",
+  "Read: a demand spike everyone can see on the calendar is public information, and it earns no January premium."
+ ]
+}
