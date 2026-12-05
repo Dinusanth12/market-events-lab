@@ -8,6 +8,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
+from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
 
@@ -77,6 +78,28 @@ def test_event_study_null_and_placebo():
     w = out["windows"]["d0"]
     assert abs(w["caar"]) < 0.01 and w["p_placebo"] > 0.05
     assert len(out["placebo_band"]["lo"]) == 16
+
+
+def test_decompose_reconciles_and_isolates_a_planted_window():
+    # Daily SPY-relative excess that is pure noise except for a +4% jump planted on the second
+    # trading day of every November. The report window for each year is exactly that planted day,
+    # so the decomposition should put the whole November effect in "earn" and leave "rest" near zero.
+    rng = np.random.default_rng(5)
+    idx = pd.bdate_range("2012-01-01", "2024-12-31")
+    ex = pd.Series(rng.normal(0, 0.004, len(idx)), index=idx)
+    windows = {}
+    for y in range(2012, 2025):
+        nov = idx[(idx.year == y) & (idx.month == 11)]
+        ex.loc[nov[1]] += 0.04
+        windows[y] = [nov[1]]
+    df = decompose(ex, windows)
+    assert (df["has_report"]).all() and len(df) == 13
+    # earn + rest = total, year by year, to the float
+    assert np.allclose(df["earn"] + df["rest"], df["total"])
+    t_earn, p_earn = stats.tstat(df["earn"].to_numpy())
+    t_rest, p_rest = stats.tstat(df["rest"].to_numpy())
+    assert abs(df["earn"].mean() - 0.04) < 0.01 and p_earn < 0.001   # the planted jump is found
+    assert p_rest > 0.05                                             # the rest of the month is just noise
 
 
 def test_monthly_excess_drops_partial_month():

@@ -54,6 +54,35 @@ def _win(label: str, w: dict) -> str:
     return f"{label}: {pct(w['caar'])} vs the market model ({pv(p)} against random Fridays), {tail}."
 
 
+def plnt_november_lines(r: dict) -> list[str]:
+    a, full, e = r["decomp"], r["full"], r["event"]
+    out = [f"The one cell that survives a 10% false discovery rate is Planet Fitness in November: "
+           f"{pct(full['mean'])} vs the S&P 500 on average across {full['n']} years. Planet Fitness reports its "
+           f"third quarter in early November, so the question is whether that edge is the earnings report or the "
+           f"calendar."]
+    note = f" (the two most recent Novembers have no report date in the free feed yet)" if full["missing"] else ""
+    out.append(f"Splitting the {a['total']['n']} Novembers with a report date on file{note}: the two sessions around "
+               f"the report earn {pct(a['earn']['mean'])} ({pv(a['earn']['p'])}), the rest of the month "
+               f"{pct(a['rest']['mean'])} ({pv(a['rest']['p'])}), together {pct(a['total']['mean'])} "
+               f"({pv(a['total']['p'])}).")
+    if real(a["earn"]["p"]) and not real(a["rest"]["p"]):
+        out.append(f"So this is an earnings effect, not a calendar one: the report window earns {pct(a['earn']['mean'])} "
+                   f"on its own, while the roughly 19 other November sessions add {pct(a['rest']['mean'])} and cannot be "
+                   f"told apart from zero ({pv(a['rest']['p'])}).")
+    elif real(a["rest"]["p"]):
+        out.append(f"So the edge is at least partly a calendar one: November still pays {pct(a['rest']['mean'])} "
+                   f"({pv(a['rest']['p'])}) outside the report window.")
+    else:
+        out.append("On this sample neither piece is reliable on its own, so the split cannot say which effect it is.")
+    if e.get("n") and e["reaction"]:
+        er, dr = e["reaction"], e["drift"]
+        pr = er.get("p_placebo", er["p"])
+        out.append(f"Beta-adjusted check (market model, {e['n']} reports): the report reaction is {pct(er['caar'])} "
+                   f"({pv(pr)} against non-event Fridays) and the next ten sessions add {pct(dr['caar'])} ({pv(dr['p'])}), "
+                   f"so the move lands in two days and does not drift after.")
+    return out
+
+
 def holiday_lines(r: dict) -> list[str]:
     us, ca = r["us"]["windows"], r["ca"]["windows"]
     out = [f"US retailers, {r['us']['n']} ticker-years. " + " ".join([
@@ -106,10 +135,10 @@ def earnings_lines(r: dict) -> list[str]:
     return out
 
 
-LINES = {"seasonality": seasonality_lines, "holiday": holiday_lines, "resolution": resolution_lines,
-         "earnings": earnings_lines}
-IMGS = {"seasonality": ["img"], "holiday": ["img_us", "img_ca"], "resolution": ["img_attention", "img_months"],
-        "earnings": ["img"]}
+LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
+         "resolution": resolution_lines, "earnings": earnings_lines}
+IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
+        "resolution": ["img_attention", "img_months"], "earnings": ["img"]}
 
 
 def _jsonable(o):

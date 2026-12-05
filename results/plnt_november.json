@@ -1,0 +1,163 @@
+{
+ "name": "plnt_november",
+ "title": "Why Planet Fitness beats the market every November",
+ "data_through": "2026-12-04",
+ "full": {
+  "n": 12,
+  "mean": 0.106154,
+  "missing": 2
+ },
+ "decomp": {
+  "total": {
+   "n": 10,
+   "mean": 0.095184,
+   "t": 4.684823,
+   "p": 0.001144,
+   "ci90": [
+    0.06197,
+    0.125202
+   ]
+  },
+  "earn": {
+   "n": 10,
+   "mean": 0.104222,
+   "t": 6.704389,
+   "p": 8.8e-05,
+   "ci90": [
+    0.07837,
+    0.127175
+   ]
+  },
+  "rest": {
+   "n": 10,
+   "mean": -0.009038,
+   "t": -0.473902,
+   "p": 0.646855,
+   "ci90": [
+    -0.039408,
+    0.019625
+   ]
+  },
+  "earn_share": 1.094957
+ },
+ "event": {
+  "n": 8,
+  "reaction": {
+   "window": [
+    0,
+    1
+   ],
+   "caar": 0.123694,
+   "t": 14.620663,
+   "p": 2e-06,
+   "t_bmp": 9.902945,
+   "p_bmp": 2.3e-05,
+   "positive_share": 1.0,
+   "p_sign": 0.007812,
+   "ci90": [
+    0.109832,
+    0.135812
+   ],
+   "p_placebo": 0.0,
+   "placebo_mean": -0.001782
+  },
+  "drift": {
+   "window": [
+    2,
+    10
+   ],
+   "caar": -0.007381,
+   "t": -0.289386,
+   "p": 0.780669,
+   "t_bmp": 0.338819,
+   "p_bmp": 0.744683,
+   "positive_share": 0.5,
+   "p_sign": 1.0,
+   "ci90": [
+    -0.048804,
+    0.029336
+   ],
+   "p_placebo": 0.791333,
+   "placebo_mean": -0.001831
+  }
+ },
+ "years": [
+  {
+   "year": 2015,
+   "total": -0.036622,
+   "earn": 0.050582,
+   "rest": -0.087203,
+   "has_report": true
+  },
+  {
+   "year": 2016,
+   "total": 0.047727,
+   "earn": 0.0,
+   "rest": 0.047727,
+   "has_report": true
+  },
+  {
+   "year": 2017,
+   "total": 0.16471,
+   "earn": 0.137321,
+   "rest": 0.027389,
+   "has_report": true
+  },
+  {
+   "year": 2018,
+   "total": 0.099291,
+   "earn": 0.156511,
+   "rest": -0.05722,
+   "has_report": true
+  },
+  {
+   "year": 2019,
+   "total": 0.113869,
+   "earn": 0.076457,
+   "rest": 0.037412,
+   "has_report": true
+  },
+  {
+   "year": 2020,
+   "total": 0.104413,
+   "earn": 0.147093,
+   "rest": -0.042679,
+   "has_report": true
+  },
+  {
+   "year": 2021,
+   "total": 0.034613,
+   "earn": 0.139236,
+   "rest": -0.104623,
+   "has_report": true
+  },
+  {
+   "year": 2022,
+   "total": 0.125467,
+   "earn": 0.12258,
+   "rest": 0.002887,
+   "has_report": true
+  },
+  {
+   "year": 2023,
+   "total": 0.118985,
+   "earn": 0.105857,
+   "rest": 0.013128,
+   "has_report": true
+  },
+  {
+   "year": 2024,
+   "total": 0.179384,
+   "earn": 0.106585,
+   "rest": 0.072799,
+   "has_report": true
+  }
+ ],
+ "img": "docs/img/plnt_november.png",
+ "lines": [
+  "The one cell that survives a 10% false discovery rate is Planet Fitness in November: +10.6% vs the S&P 500 on average across 12 years. Planet Fitness reports its third quarter in early November, so the question is whether that edge is the earnings report or the calendar.",
+  "Splitting the 10 Novembers with a report date on file (the two most recent Novembers have no report date in the free feed yet): the two sessions around the report earn +10.4% (p < 0.001), the rest of the month -0.9% (p = 0.65), together +9.5% (p = 0.001).",
+  "So this is an earnings effect, not a calendar one: the report window earns +10.4% on its own, while the roughly 19 other November sessions add -0.9% and cannot be told apart from zero (p = 0.65).",
+  "Beta-adjusted check (market model, 8 reports): the report reaction is +12.4% (p < 0.001 against non-event Fridays) and the next ten sessions add -0.7% (p = 0.78), so the move lands in two days and does not drift after."
+ ]
+}

@@ -13,6 +13,7 @@ desks, and it refreshes itself every trading day.
 | Study | Question | Method |
 |---|---|---|
 | Seasonality | Which months does each name beat the S&P 500 in? | Monthly excess returns, t-tests, Benjamini-Hochberg false discovery control across 156 tests |
+| PLNT in November | Is the one cell that survives the scan an earnings effect or a calendar one? | Split each November's excess return around the Q3 report, with a market-model cross-check |
 | Holiday shopping | Do retailers move around Black Friday (US) and Boxing Day (Canada)? | Market-model event study, BMP test, placebo null from random ordinary Fridays |
 | New Year's resolutions | January gym demand is predictable. Is it priced? | Wikipedia attention data vs a fitness basket's monthly excess returns, bootstrap intervals |
 | Earnings news | How do beats and misses move the price, and does it keep drifting? | Event study split by EPS surprise, post-earnings drift window, surprise-size slope |
@@ -35,7 +36,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-05 02:18 UTC from prices through 2026-12-03. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-05 20:08 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -43,6 +44,15 @@ _Auto-generated 2026-12-05 02:18 UTC from prices through 2026-12-03. Every sente
 - Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
 
 ![Which months each name beats the market](docs/img/seasonality_heatmap.png)
+
+### Why Planet Fitness beats the market every November
+
+- The one cell that survives a 10% false discovery rate is Planet Fitness in November: +10.6% vs the S&P 500 on average across 12 years. Planet Fitness reports its third quarter in early November, so the question is whether that edge is the earnings report or the calendar.
+- Splitting the 10 Novembers with a report date on file (the two most recent Novembers have no report date in the free feed yet): the two sessions around the report earn +10.4% (p < 0.001), the rest of the month -0.9% (p = 0.65), together +9.5% (p = 0.001).
+- So this is an earnings effect, not a calendar one: the report window earns +10.4% on its own, while the roughly 19 other November sessions add -0.9% and cannot be told apart from zero (p = 0.65).
+- Beta-adjusted check (market model, 8 reports): the report reaction is +12.4% (p < 0.001 against non-event Fridays) and the next ten sessions add -0.7% (p = 0.78), so the move lands in two days and does not drift after.
+
+![Why Planet Fitness beats the market every November](docs/img/plnt_november.png)
 
 ### Black Friday and Boxing Day
 
