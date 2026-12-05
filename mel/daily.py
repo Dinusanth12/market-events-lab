@@ -58,7 +58,8 @@ def main(push: bool = False) -> int:
         print(entry)
         return 0
     _git("add", "-A")
-    code, out = _git("commit", "-m", f"Daily refresh: prices through {through}")
+    code, out = _git("commit", "-m", f"Daily refresh: prices through {through}\n\n"
+                     "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
     if code and "nothing to commit" in out:
         print("nothing to commit")
         return 0
