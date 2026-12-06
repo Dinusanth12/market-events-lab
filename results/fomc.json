@@ -1,0 +1,242 @@
+{
+ "name": "fomc",
+ "title": "The pre-FOMC drift",
+ "data_through": "2026-12-04",
+ "n_events": 150,
+ "span": "2008-2026",
+ "per_year": 7.894737,
+ "spy": {
+  "n": 150,
+  "path_days": [
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "caar_path": [
+   0.000785,
+   0.002873,
+   0.001962,
+   0.002115,
+   0.002719,
+   0.00509,
+   0.003186,
+   0.002778,
+   0.005228,
+   0.006377,
+   0.00577
+  ],
+  "windows": {
+   "pre": {
+    "window": [
+     -1,
+     -1
+    ],
+    "mean": 0.000604,
+    "t": 0.522556,
+    "p": 0.602059,
+    "p_placebo": 0.7945,
+    "placebo_mean": 0.000318,
+    "n": 150,
+    "beat_share": 0.533333
+   },
+   "announce": {
+    "window": [
+     0,
+     0
+    ],
+    "mean": 0.002371,
+    "t": 2.33301,
+    "p": 0.020985,
+    "p_placebo": 0.0465,
+    "placebo_mean": 0.00036,
+    "n": 150,
+    "beat_share": 0.533333
+   },
+   "run": {
+    "window": [
+     -1,
+     0
+    ],
+    "mean": 0.002975,
+    "t": 2.140874,
+    "p": 0.033911,
+    "p_placebo": 0.075,
+    "placebo_mean": 0.000678,
+    "n": 150,
+    "beat_share": 0.586667
+   },
+   "post": {
+    "window": [
+     1,
+     1
+    ],
+    "mean": -0.001904,
+    "t": -1.665476,
+    "p": 0.097919,
+    "p_placebo": 0.019,
+    "placebo_mean": 0.000424,
+    "n": 150,
+    "beat_share": 0.486667
+   }
+  },
+  "other_mean": 0.000351,
+  "placebo_band": {
+   "lo": [
+    -0.001393,
+    -0.00164,
+    -0.001581,
+    -0.001664,
+    -0.001654,
+    -0.001436,
+    -0.001338,
+    -0.001174,
+    -0.001036,
+    -0.000862,
+    -0.000737
+   ],
+   "hi": [
+    0.001922,
+    0.002903,
+    0.003752,
+    0.00451,
+    0.005008,
+    0.005731,
+    0.006382,
+    0.007058,
+    0.007634,
+    0.008242,
+    0.00891
+   ]
+  }
+ },
+ "tlt": {
+  "n": 150,
+  "path_days": [
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "caar_path": [
+   -0.000848,
+   -0.00193,
+   -0.001623,
+   -0.00246,
+   -0.00069,
+   0.000425,
+   0.001566,
+   0.002096,
+   0.000695,
+   7.5e-05,
+   2.7e-05
+  ],
+  "windows": {
+   "pre": {
+    "window": [
+     -1,
+     -1
+    ],
+    "mean": 0.001769,
+    "t": 2.461335,
+    "p": 0.014983,
+    "p_placebo": 0.016,
+    "placebo_mean": 7.7e-05,
+    "n": 150,
+    "beat_share": 0.593333
+   },
+   "announce": {
+    "window": [
+     0,
+     0
+    ],
+    "mean": 0.001115,
+    "t": 1.366552,
+    "p": 0.173824,
+    "p_placebo": 0.1875,
+    "placebo_mean": 0.000153,
+    "n": 150,
+    "beat_share": 0.533333
+   },
+   "run": {
+    "window": [
+     -1,
+     0
+    ],
+    "mean": 0.002885,
+    "t": 2.875596,
+    "p": 0.004624,
+    "p_placebo": 0.009,
+    "placebo_mean": 0.00023,
+    "n": 150,
+    "beat_share": 0.546667
+   },
+   "post": {
+    "window": [
+     1,
+     1
+    ],
+    "mean": 0.001141,
+    "t": 1.226442,
+    "p": 0.221967,
+    "p_placebo": 0.169,
+    "placebo_mean": 0.000131,
+    "n": 150,
+    "beat_share": 0.58
+   }
+  },
+  "other_mean": 0.000154,
+  "placebo_band": {
+   "lo": [
+    -0.001209,
+    -0.001681,
+    -0.002009,
+    -0.002253,
+    -0.002372,
+    -0.002446,
+    -0.002432,
+    -0.002625,
+    -0.002683,
+    -0.002689,
+    -0.002811
+   ],
+   "hi": [
+    0.001284,
+    0.001758,
+    0.00218,
+    0.002586,
+    0.002923,
+    0.003215,
+    0.003492,
+    0.003853,
+    0.004022,
+    0.004242,
+    0.004614
+   ]
+  }
+ },
+ "annual_pre": 0.004781,
+ "annual_run": 0.023767,
+ "img_spy": "docs/img/fomc_spy.png",
+ "img_tlt": "docs/img/fomc_tlt.png",
+ "lines": [
+  "SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.79 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
+  "The announcement session itself returns +0.2% (p = 0.05). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.",
+  "The two sessions through the decision earn +0.3% (p = 0.07, ahead in 59% of 150).",
+  "Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.02), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities."
+ ]
+}

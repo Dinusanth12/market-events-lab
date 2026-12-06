@@ -17,6 +17,7 @@ desks, and it refreshes itself every trading day.
 | Holiday shopping | Do retailers move around Black Friday (US) and Boxing Day (Canada)? | Market-model event study, BMP test, placebo null from random ordinary Fridays |
 | New Year's resolutions | January gym demand is predictable. Is it priced? | Wikipedia attention data vs a fitness basket's monthly excess returns, bootstrap intervals |
 | Earnings news | How do beats and misses move the price, and does it keep drifting? | Event study split by EPS surprise, post-earnings drift window, surprise-size slope |
+| Pre-FOMC drift | Do SPY and TLT move before scheduled Fed decisions? | Returns around the announcement vs a randomization null of ordinary sessions (Lucca and Moench 2015) |
 
 ## Method, briefly
 
@@ -36,7 +37,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-05 20:08 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-06 12:41 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -80,6 +81,16 @@ _Auto-generated 2026-12-05 20:08 UTC from prices through 2026-12-04. Every sente
 - Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553).
 
 ![Earnings surprises and the drift after](docs/img/earnings_paths.png)
+
+### The pre-FOMC drift
+
+- SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.79 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
+- The announcement session itself returns +0.2% (p = 0.05). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
+- The two sessions through the decision earn +0.3% (p = 0.07, ahead in 59% of 150).
+- Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.02), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities.
+
+![The pre-FOMC drift](docs/img/fomc_spy.png)
+![The pre-FOMC drift](docs/img/fomc_tlt.png)
 
 <!-- RESULTS:END -->
 

@@ -8,6 +8,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
+from mel.studies import fomc  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
@@ -100,6 +101,39 @@ def test_decompose_reconciles_and_isolates_a_planted_window():
     t_rest, p_rest = stats.tstat(df["rest"].to_numpy())
     assert abs(df["earn"].mean() - 0.04) < 0.01 and p_earn < 0.001   # the planted jump is found
     assert p_rest > 0.05                                             # the rest of the month is just noise
+
+
+def test_fomc_dates_are_clean():
+    ds = fomc.load_fomc_dates()
+    assert ds == sorted(set(ds))                        # sorted and de-duplicated
+    assert all(d.weekday() < 5 for d in ds)             # the Fed announces on weekdays
+    assert dt.date(2008, 9, 16) in ds                   # the Lehman-week decision is kept
+    assert dt.date(2020, 3, 18) not in ds               # the cancelled March 2020 meeting is out
+    assert dt.date(2025, 8, 22) not in ds               # a notation vote is not a scheduled decision
+    assert len([d for d in ds if d.year == 2015]) == 8  # a normal year has eight scheduled meetings
+
+
+def test_fomc_drift_finds_a_planted_pre_announcement_bump():
+    # Pure-noise daily returns with a +0.4% bump planted on the session BEFORE each announcement.
+    # The "pre" window is exactly that session, so the randomization test should flag it and leave
+    # the announcement day and the day after looking ordinary.
+    rng = np.random.default_rng(9)
+    idx = pd.bdate_range("2000-01-03", periods=4000)
+    r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    pos = list(range(200, len(idx) - 200, 45))
+    for p in pos:
+        r.iloc[p - 1] += 0.004
+    dates_ = [idx[p].date() for p in pos]
+    out = fomc.drift(r, dates_, draws=1500, seed=1)
+    assert out["n"] == len(pos)
+    assert len(out["caar_path"]) == 2 * fomc.WIN + 1 and len(out["placebo_band"]["lo"]) == 2 * fomc.WIN + 1
+    pre = out["windows"]["pre"]
+    assert abs(pre["mean"] - 0.004) < 0.0035 and pre["p_placebo"] < 0.01 and pre["beat_share"] > 0.55
+    assert out["windows"]["post"]["p_placebo"] > 0.05        # nothing planted the day after
+
+    flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    null = fomc.drift(flat, dates_, draws=1500, seed=1)
+    assert null["windows"]["pre"]["p_placebo"] > 0.05        # no bump, no signal
 
 
 def test_monthly_excess_drops_partial_month():

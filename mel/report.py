@@ -135,10 +135,39 @@ def earnings_lines(r: dict) -> list[str]:
     return out
 
 
+def fomc_lines(r: dict) -> list[str]:
+    spy, tlt = r["spy"]["windows"], r["tlt"]["windows"]
+    pre, ann, runw = spy["pre"], spy["announce"], spy["run"]
+    spy_pre = real(pre["p_placebo"]) and pre["mean"] > 0
+    verdict = (" That is a real pre-announcement drift, and because the calendar is public it can be taken ex ante."
+               if spy_pre else " That reliable move is a negative one." if real(pre["p_placebo"])
+               else " On daily data that pre-announcement move is not reliable.")
+    out = [f"SPY, {r['n_events']} scheduled Fed decisions, {r['span']}. The session before the announcement returns "
+           f"{pct(pre['mean'])} on average ({pv(pre['p_placebo'])} against random non-FOMC sessions), vs "
+           f"{pct(r['spy']['other_mean'])} on an ordinary day." + verdict]
+    out.append(f"The announcement session itself returns {pct(ann['mean'])} ({pv(ann['p_placebo'])}). Daily closes "
+               f"bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read "
+               f"on the drift.")
+    out.append(f"The two sessions through the decision earn {pct(runw['mean'])} ({pv(runw['p_placebo'])}, ahead in "
+               f"{runw['beat_share'] * 100:.0f}% of {runw['n']}).")
+    if spy_pre:
+        out.append(f"Holding SPY only on the pre-decision session, about {r['per_year']:.0f} days a year, would have "
+                   f"captured roughly {pct(r['annual_pre'])} a year in price return, in sample.")
+    tpre, tann = tlt["pre"], tlt["announce"]
+    tlt_pre = real(tpre["p_placebo"])
+    bond = (" So the pre-FOMC drift shows up in bonds too." if spy_pre and tlt_pre else
+            " So the pre-FOMC drift is an equity effect, not a bond one." if spy_pre else
+            " Here the reliable pre-decision move is in bonds, not equities." if tlt_pre else
+            " Neither equities nor bonds show a reliable pre-decision move on this sample.")
+    out.append(f"Long Treasuries (TLT) over the same decisions: the session before returns {pct(tpre['mean'])} "
+               f"({pv(tpre['p_placebo'])}), the announcement session {pct(tann['mean'])} ({pv(tann['p_placebo'])})." + bond)
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
-         "resolution": resolution_lines, "earnings": earnings_lines}
+         "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
-        "resolution": ["img_attention", "img_months"], "earnings": ["img"]}
+        "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"]}
 
 
 def _jsonable(o):
@@ -211,7 +240,7 @@ a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
-earnings surprises. Market-model event studies, placebo nulls, multiple-testing control.
+earnings surprises, scheduled Fed decisions. Market-model event studies, placebo nulls, multiple-testing control.
 Updated {{STAMP}}, prices through {{THROUGH}}.</p>
 {{SECTIONS}}
 <footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.
