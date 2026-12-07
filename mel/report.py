@@ -164,10 +164,47 @@ def fomc_lines(r: dict) -> list[str]:
     return out
 
 
+def turn_of_year_lines(r: dict) -> list[str]:
+    s, t = r["santa"], r["turn"]
+    sw, sa = s["windows"]["santa"], s["windows"]["after"]
+    tw, tr = t["windows"]["turn"], t["windows"]["rest"]
+    santa_up = real(sw["p_placebo"]) and sw["mean"] > 0
+    verdict = (" That beats an ordinary week and a half." if santa_up
+               else " That reliable move is a negative one." if real(sw["p_placebo"])
+               else " On this sample it is not reliably different from an ordinary stretch.")
+    out = [f"Santa Claus rally, SPY, {s['n']} windows, {r['span_santa']}. The last five December sessions plus the "
+           f"first two of January return {pct(sw['mean'])} on average ({pv(sw['p_placebo'])} against random "
+           f"seven-session stretches, ahead in {sw['beat_share'] * 100:.0f}% of {sw['n']}), vs {pct(sw['placebo_mean'])} "
+           f"on an ordinary stretch." + verdict]
+    cont = (" so the rally keeps going after the window." if real(sa["p_placebo"]) and sa["mean"] > 0
+            else " so the window gives some of it back after." if real(sa["p_placebo"])
+            else " so the five sessions after the window look ordinary.")
+    out.append(f"The five sessions after the window add {pct(sa['mean'])} ({pv(sa['p_placebo'])})," + cont)
+    turn_up = real(tw["p_placebo"]) and tw["mean"] > 0
+    tv = (" So the small-firm January premium is there at the turn." if turn_up
+          else " So large caps, not small, lead at the turn on this sample." if real(tw["p_placebo"])
+          else " So there is no reliable small-cap premium at the turn on this sample.")
+    out.append(f"Turn of the year, IWM minus SPY, {t['n']} turns, {r['span_turn']}. From the last December session "
+               f"through the first five of January, small caps beat large caps by {pct(tw['mean'])} "
+               f"({pv(tw['p_placebo'])} against random stretches, ahead in {tw['beat_share'] * 100:.0f}% of {tw['n']})." + tv)
+    if turn_up and not real(tr["p_placebo"]):
+        rest = "so the premium sits in the first days and does not keep building"
+    elif real(tr["p_placebo"]) and tr["mean"] > 0:
+        rest = "so small caps keep leading through mid-January"
+    elif real(tr["p_placebo"]):
+        rest = "so small caps give some of it back later in January"
+    else:
+        rest = "so the rest of early January is no different from ordinary sessions"
+    out.append(f"The next five January sessions add {pct(tr['mean'])} ({pv(tr['p_placebo'])}), {rest}.")
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
-         "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines}
+         "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
+         "turn_of_year": turn_of_year_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
-        "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"]}
+        "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
+        "turn_of_year": ["img_santa", "img_turn"]}
 
 
 def _jsonable(o):
@@ -240,7 +277,7 @@ a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
-earnings surprises, scheduled Fed decisions. Market-model event studies, placebo nulls, multiple-testing control.
+earnings surprises, scheduled Fed decisions, the Santa Claus rally. Market-model event studies, placebo nulls, multiple-testing control.
 Updated {{STAMP}}, prices through {{THROUGH}}.</p>
 {{SECTIONS}}
 <footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.

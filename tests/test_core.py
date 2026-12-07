@@ -8,7 +8,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
-from mel.studies import fomc  # noqa: E402
+from mel.randtest import path_test  # noqa: E402
+from mel.studies import fomc, turn_of_year  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
@@ -134,6 +135,46 @@ def test_fomc_drift_finds_a_planted_pre_announcement_bump():
     flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
     null = fomc.drift(flat, dates_, draws=1500, seed=1)
     assert null["windows"]["pre"]["p_placebo"] > 0.05        # no bump, no signal
+
+
+def test_path_test_finds_a_planted_window():
+    # Pure-noise daily returns with +0.6% planted on event-time offsets 0 and 1 for every anchor.
+    # The randomization test should flag the (0,1) window and leave the sessions before and after
+    # it looking ordinary, and should find nothing when the same anchors sit on unplanted noise.
+    rng = np.random.default_rng(0)
+    idx = pd.bdate_range("2000-01-03", periods=4000)
+    r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    anchor_pos = list(range(300, len(idx) - 300, 70))
+    for p in anchor_pos:
+        r.iloc[p] += 0.006
+        r.iloc[p + 1] += 0.006
+    anchors = [idx[p].date() for p in anchor_pos]
+    windows = {"pre": (-2, -1), "win": (0, 1), "post": (2, 5)}
+    out = path_test(r, anchors, range(-2, 6), windows, draws=1500, seed=2)
+    assert out["n"] == len(anchor_pos)
+    assert out["path_days"] == list(range(-2, 6))
+    assert len(out["caar_path"]) == 8 and len(out["placebo_band"]["lo"]) == 8
+    win = out["windows"]["win"]
+    assert abs(win["mean"] - 0.012) < 0.004 and win["p_placebo"] < 0.01 and win["beat_share"] > 0.6
+    assert out["windows"]["pre"]["p_placebo"] > 0.05 and out["windows"]["post"]["p_placebo"] > 0.05
+
+    flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    null = path_test(flat, anchors, range(-2, 6), {"win": (0, 1)}, draws=1500, seed=2)
+    assert null["windows"]["win"]["p_placebo"] > 0.05        # no plant, no signal
+
+
+def test_turn_of_year_anchors():
+    idx = pd.bdate_range("2018-01-01", "2021-12-31")        # business days, so every month is full
+    sa = turn_of_year.santa_anchors(idx)
+    assert [pd.Timestamp(d).year for d in sa] == [2018, 2019, 2020, 2021]
+    for d in sa:                                            # day 0 is the fifth-last December session
+        dec = idx[(idx.year == d.year) & (idx.month == 12)]
+        assert pd.Timestamp(d) == dec[-5]
+    ta = turn_of_year.turn_anchors(idx)
+    assert [pd.Timestamp(d).year for d in ta] == [2018, 2019, 2020, 2021]
+    for d in ta:                                            # day 0 is the first January session
+        jan = idx[(idx.year == d.year) & (idx.month == 1)]
+        assert pd.Timestamp(d) == jan[0]
 
 
 def test_monthly_excess_drops_partial_month():

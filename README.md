@@ -18,6 +18,7 @@ desks, and it refreshes itself every trading day.
 | New Year's resolutions | January gym demand is predictable. Is it priced? | Wikipedia attention data vs a fitness basket's monthly excess returns, bootstrap intervals |
 | Earnings news | How do beats and misses move the price, and does it keep drifting? | Event study split by EPS surprise, post-earnings drift window, surprise-size slope |
 | Pre-FOMC drift | Do SPY and TLT move before scheduled Fed decisions? | Returns around the announcement vs a randomization null of ordinary sessions (Lucca and Moench 2015) |
+| Santa Claus rally | Do the last December sessions and the first of January beat an ordinary week? Do small caps lead at the turn? | SPY over the seven-session window, and IWM minus SPY at the turn, each vs a randomization null of ordinary stretches |
 
 ## Method, briefly
 
@@ -37,7 +38,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-06 12:41 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-07 12:47 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -92,6 +93,16 @@ _Auto-generated 2026-12-06 12:41 UTC from prices through 2026-12-04. Every sente
 ![The pre-FOMC drift](docs/img/fomc_spy.png)
 ![The pre-FOMC drift](docs/img/fomc_tlt.png)
 
+### Santa Claus rally and the turn of the year
+
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.60 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.
+- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.95 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
+- The next five January sessions add +0.2% (p = 0.53), so the rest of early January is no different from ordinary sessions.
+
+![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
+![Santa Claus rally and the turn of the year](docs/img/turn_small_cap.png)
+
 <!-- RESULTS:END -->
 
 ## Run it
@@ -111,6 +122,7 @@ is Wikipedia pageviews from the Wikimedia API (CC0).
 mel/data.py          prices (cached), Wikipedia pageviews, forming-bar guard
 mel/dates.py         Thanksgiving, Black Friday, Cyber Monday, Boxing Day, placebo Fridays
 mel/eventstudy.py    market model, CAR/CAAR, BMP, sign test, bootstrap, placebo bands
+mel/randtest.py      event-time return path with a randomization null (for an index or a spread)
 mel/stats.py         t-test, Benjamini-Hochberg, bootstrap, empirical p-values
 mel/studies/         one module per question
 mel/report.py        runs everything, writes results/*.json, README section, docs/ site

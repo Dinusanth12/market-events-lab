@@ -32,6 +32,7 @@ import pandas as pd
 from .. import charts
 from ..data import data_date, prices
 from ..dates import first_on_or_after
+from ..randtest import _cols, _event_matrix
 from ..stats import empirical_p, tstat
 
 DATES_CSV = Path(__file__).resolve().parent.parent.parent / "data" / "fomc_dates.csv"
@@ -50,21 +51,6 @@ def _returns(px: pd.DataFrame, ticker: str) -> pd.Series:
     """Log returns on the ticker's own trading days (no cross-ticker holiday gaps)."""
     s = px[ticker].dropna() if ticker in px.columns else pd.Series(dtype=float)
     return np.log(s).diff().dropna()
-
-
-def _cols(offsets: np.ndarray, w: tuple[int, int]) -> np.ndarray:
-    return (offsets >= w[0]) & (offsets <= w[1])
-
-
-def _event_matrix(r: np.ndarray, positions, offsets: np.ndarray) -> np.ndarray:
-    """One row of returns across `offsets` for each position whose full window has data."""
-    rows = []
-    for p in positions:
-        if p + offsets[0] >= 0 and p + offsets[-1] < len(r):
-            seg = r[p + offsets]
-            if not np.isnan(seg).any():
-                rows.append(seg)
-    return np.array(rows) if rows else np.empty((0, len(offsets)))
 
 
 def drift(returns: pd.Series, dates: list, draws: int = 4000, seed: int = 11) -> dict:
