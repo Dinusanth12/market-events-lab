@@ -1,7 +1,7 @@
 {
  "name": "turn_of_year",
  "title": "Santa Claus rally and the turn of the year",
- "data_through": "2026-12-04",
+ "data_through": "2026-12-07",
  "santa": {
   "n": 21,
   "path_days": [
@@ -23,16 +23,16 @@
    0.005113,
    0.003399,
    0.00332,
-   0.002082,
+   0.002081,
    0.006237,
    0.00602,
    0.005355,
    0.005893,
    0.007181,
    0.0072,
-   0.008525
+   0.008524
   ],
-  "other_mean": 0.00039,
+  "other_mean": 0.000386,
   "windows": {
    "santa": {
     "window": [
@@ -40,10 +40,10 @@
      6
     ],
     "mean": 0.00602,
-    "t": 1.321699,
-    "p": 0.201188,
-    "p_placebo": 0.604,
-    "placebo_mean": 0.002629,
+    "t": 1.321665,
+    "p": 0.201199,
+    "p_placebo": 0.588,
+    "placebo_mean": 0.002669,
     "n": 21,
     "beat_share": 0.714286
    },
@@ -53,42 +53,42 @@
      11
     ],
     "mean": 0.002505,
-    "t": 0.452711,
-    "p": 0.655629,
-    "p_placebo": 0.9895,
-    "placebo_mean": 0.002245,
+    "t": 0.452717,
+    "p": 0.655625,
+    "p_placebo": 0.9985,
+    "placebo_mean": 0.002228,
     "n": 21,
     "beat_share": 0.761905
    }
   },
   "placebo_band": {
    "lo": [
-    -0.004254,
-    -0.0053,
-    -0.005991,
-    -0.00696,
-    -0.007017,
-    -0.007554,
-    -0.007945,
-    -0.007994,
-    -0.008137,
-    -0.008458,
-    -0.008382,
-    -0.008917
+    -0.004165,
+    -0.005374,
+    -0.00622,
+    -0.006932,
+    -0.007299,
+    -0.007506,
+    -0.007956,
+    -0.008078,
+    -0.007888,
+    -0.008239,
+    -0.008588,
+    -0.008974
    ],
    "hi": [
-    0.004748,
-    0.006461,
-    0.007705,
-    0.009174,
-    0.010377,
-    0.011153,
-    0.011968,
-    0.012946,
-    0.014071,
-    0.015154,
-    0.015819,
-    0.016927
+    0.004651,
+    0.006375,
+    0.007773,
+    0.009225,
+    0.01024,
+    0.011006,
+    0.011951,
+    0.013233,
+    0.014016,
+    0.014945,
+    0.016282,
+    0.016883
    ]
   }
  },
@@ -120,7 +120,7 @@
    0.00151,
    0.000729
   ],
-  "other_mean": -9.9e-05,
+  "other_mean": -0.000101,
   "windows": {
    "turn": {
     "window": [
@@ -128,10 +128,10 @@
      4
     ],
     "mean": -0.000904,
-    "t": -0.217001,
-    "p": 0.830406,
-    "p_placebo": 0.952,
-    "placebo_mean": -0.000627,
+    "t": -0.217024,
+    "p": 0.830388,
+    "p_placebo": 0.931,
+    "placebo_mean": -0.000606,
     "n": 21,
     "beat_share": 0.428571
    },
@@ -140,41 +140,41 @@
      5,
      9
     ],
-    "mean": 0.001633,
-    "t": 0.567766,
-    "p": 0.576513,
-    "p_placebo": 0.5345,
-    "placebo_mean": -0.000379,
+    "mean": 0.001634,
+    "t": 0.567863,
+    "p": 0.576448,
+    "p_placebo": 0.5375,
+    "placebo_mean": -0.00034,
     "n": 21,
     "beat_share": 0.52381
    }
   },
   "placebo_band": {
    "lo": [
-    -0.002651,
-    -0.003868,
-    -0.004757,
-    -0.005406,
-    -0.005921,
-    -0.006455,
-    -0.006941,
-    -0.007474,
-    -0.00799,
-    -0.008347,
-    -0.008827
+    -0.002628,
+    -0.003753,
+    -0.004597,
+    -0.005133,
+    -0.00575,
+    -0.006429,
+    -0.006923,
+    -0.007329,
+    -0.00785,
+    -0.008359,
+    -0.008686
    ],
    "hi": [
-    0.002442,
-    0.003432,
-    0.004033,
-    0.004578,
-    0.004947,
-    0.005328,
-    0.005433,
-    0.005744,
-    0.005812,
-    0.006301,
-    0.006696
+    0.002515,
+    0.0034,
+    0.003981,
+    0.004322,
+    0.004987,
+    0.00521,
+    0.005437,
+    0.005596,
+    0.005798,
+    0.006278,
+    0.006577
    ]
   }
  },
@@ -183,9 +183,9 @@
  "img_santa": "docs/img/santa_spy.png",
  "img_turn": "docs/img/turn_small_cap.png",
  "lines": [
-  "Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.60 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
-  "The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.",
-  "Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.95 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.",
-  "The next five January sessions add +0.2% (p = 0.53), so the rest of early January is no different from ordinary sessions."
+  "Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.59 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
+  "The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.",
+  "Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.93 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.",
+  "The next five January sessions add +0.2% (p = 0.54), so the rest of early January is no different from ordinary sessions."
  ]
 }

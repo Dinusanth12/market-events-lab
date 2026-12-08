@@ -38,7 +38,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-07 23:30 UTC from prices through 2026-12-04. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-08 12:43 UTC from prices through 2026-12-07. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -86,8 +86,8 @@ _Auto-generated 2026-12-07 23:30 UTC from prices through 2026-12-04. Every sente
 ### The pre-FOMC drift
 
 - SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.79 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
-- The announcement session itself returns +0.2% (p = 0.05). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
-- The two sessions through the decision earn +0.3% (p = 0.07, ahead in 59% of 150).
+- The announcement session itself returns +0.2% (p = 0.04). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
+- The two sessions through the decision earn +0.3% (p = 0.08, ahead in 59% of 150).
 - Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.02), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities.
 
 ![The pre-FOMC drift](docs/img/fomc_spy.png)
@@ -95,13 +95,21 @@ _Auto-generated 2026-12-07 23:30 UTC from prices through 2026-12-04. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.60 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
-- The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.
-- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.95 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
-- The next five January sessions add +0.2% (p = 0.53), so the rest of early January is no different from ordinary sessions.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.59 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
+- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.93 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
+- The next five January sessions add +0.2% (p = 0.54), so the rest of early January is no different from ordinary sessions.
 
 ![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
 ![Santa Claus rally and the turn of the year](docs/img/turn_small_cap.png)
+
+### Amazon Prime Day
+
+- Amazon, 11 Prime Days 2015-2025, market model vs the S&P 500. Run-up, the five sessions before: +1.7% (p = 0.04), stands out from an ordinary session. Prime Day itself, day 0 to 1: -0.3% (p = 0.56), no different from an ordinary session. The three weeks after: -0.3% (p = 0.79), no different from an ordinary session.
+- Rival retailers (Walmart, Target, Best Buy, eBay), 44 ticker-events vs the S&P 500. Run-up: -0.0% (p = 0.86), no different from an ordinary session. Prime Day: +0.7% (p = 0.20), no different from an ordinary session. After: +0.6% (p = 0.28), no different from an ordinary session.
+- Read: of the 6 windows tested, one clears the placebo null, Amazon's run-up at p = 0.04 (+1.7%); but the t-test on the same 11 events does not (p = 0.11) and only 8 of 11 were positive, so with 6 windows tested this lone marginal hit is about what chance delivers. For Amazon and its rivals the event itself and the days after are priced in.
+
+![Amazon Prime Day](docs/img/prime_day.png)
 
 <!-- RESULTS:END -->
 

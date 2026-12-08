@@ -199,12 +199,51 @@ def turn_of_year_lines(r: dict) -> list[str]:
     return out
 
 
+def _pd_win(label: str, w: dict) -> str:
+    p = w.get("p_placebo", w["p"])
+    tail = "stands out from an ordinary session" if real(p) else "no different from an ordinary session"
+    return f"{label}: {pct(w['caar'])} ({pv(p)}), {tail}."
+
+
+def prime_day_lines(r: dict) -> list[str]:
+    a, p = r["amzn"]["windows"], r["peers"]["windows"]
+    out = [f"Amazon, {r['n_events']} Prime Days {r['span']}, market model vs the S&P 500. " + " ".join([
+        _pd_win("Run-up, the five sessions before", a["run_up"]),
+        _pd_win("Prime Day itself, day 0 to 1", a["event"]),
+        _pd_win("The three weeks after", a["after"])])]
+    out.append(f"Rival retailers ({', '.join(r['peer_names'])}), {r['peers']['n']} ticker-events vs the S&P 500. " +
+               " ".join([_pd_win("Run-up", p["run_up"]), _pd_win("Prime Day", p["event"]),
+                         _pd_win("After", p["after"])]))
+    lab = {"run_up": "run-up", "event": "Prime Day", "after": "aftermath"}
+    tested = [("Amazon's", r["amzn"]["n"], k, a[k]) for k in lab] + \
+             [("the rivals'", r["peers"]["n"], k, p[k]) for k in lab]
+    hits = [(who, n, k, w) for who, n, k, w in tested if real(w.get("p_placebo", w["p"]))]
+    strong = [(who, n, k, w) for who, n, k, w in hits if real(w["p"])]
+    if not hits:
+        out.append("Read: Prime Day is announced weeks ahead and recurs every year, so it is public information, "
+                   "and neither Amazon nor its rivals show an abnormal move around it in any window.")
+    elif strong:
+        where = ", ".join(f"{who} {lab[k]} ({pct(w['caar'])}, {pv(w.get('p_placebo', w['p']))})"
+                          for who, n, k, w in strong)
+        out.append(f"Read: the abnormal move that survives both the placebo null and the cross-sectional t-test sits "
+                   f"in {where}; the event itself is otherwise priced in.")
+    else:
+        who, n, k, w = hits[0]
+        pos = int(round(w["positive_share"] * n))
+        out.append(f"Read: of the {len(tested)} windows tested, one clears the placebo null, {who} {lab[k]} at "
+                   f"{pv(w.get('p_placebo', w['p']))} ({pct(w['caar'])}); but the t-test on the same {n} events does "
+                   f"not ({pv(w['p'])}) and only {pos} of {n} were positive, so with {len(tested)} windows tested this "
+                   f"lone marginal hit is about what chance delivers. For Amazon and its rivals the event itself and "
+                   f"the days after are priced in.")
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
-         "turn_of_year": turn_of_year_lines}
+         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
-        "turn_of_year": ["img_santa", "img_turn"]}
+        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"]}
 
 
 def _jsonable(o):

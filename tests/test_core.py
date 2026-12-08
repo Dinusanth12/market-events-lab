@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
-from mel.studies import fomc, turn_of_year  # noqa: E402
+from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
@@ -175,6 +175,22 @@ def test_turn_of_year_anchors():
     for d in ta:                                            # day 0 is the first January session
         jan = idx[(idx.year == d.year) & (idx.month == 1)]
         assert pd.Timestamp(d) == jan[0]
+
+
+def test_prime_day_dates_are_clean():
+    ds = prime_day.load_prime_days()
+    assert ds == sorted(set(ds))                        # sorted and de-duplicated
+    assert all(d.weekday() < 5 for d in ds)             # Prime Day starts on a weekday
+    assert [d.year for d in ds] == list(range(2015, 2026))   # one per year, 2015 through 2025
+    assert dt.date(2020, 10, 13) in ds                  # the pandemic-delayed October Prime Day
+    assert dt.date(2021, 6, 21) in ds                   # the June 2021 Prime Day
+
+
+def test_prime_day_placebo_avoids_event_months():
+    pool = prime_day.placebo_days(range(2015, 2026))
+    months = {d.month for d in pool}
+    assert months == set(prime_day.PLACEBO_MONTHS)      # only the ordinary non-event months
+    assert not (months & {6, 7, 10, 11, 12, 1})         # never a Prime Day, Black Friday or year-end month
 
 
 def test_monthly_excess_drops_partial_month():
