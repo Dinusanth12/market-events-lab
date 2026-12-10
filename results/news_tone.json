@@ -1,7 +1,7 @@
 {
  "name": "news_tone",
  "title": "Does news tone predict tomorrow's return?",
- "data_through": "2026-12-09",
+ "data_through": "2026-12-10",
  "names": {
   "AMZN": "Amazon",
   "WMT": "Walmart",
@@ -10,39 +10,39 @@
   "MCD": "McDonald's"
  },
  "coverage": {
-  "n_days": 3,
-  "span": "2026-12-06 to 2026-12-08",
+  "n_days": 7,
+  "span": "2026-12-03 to 2026-12-09",
   "per_ticker": {
    "AMZN": {
-    "total": 250,
-    "mean_per_day": 83.333333,
-    "days_with_news": 3
+    "total": 649,
+    "mean_per_day": 92.714286,
+    "days_with_news": 7
    },
    "WMT": {
-    "total": 613,
-    "mean_per_day": 204.333333,
-    "days_with_news": 3
+    "total": 1351,
+    "mean_per_day": 193.0,
+    "days_with_news": 7
    },
    "COST": {
-    "total": 186,
-    "mean_per_day": 62.0,
-    "days_with_news": 3
+    "total": 349,
+    "mean_per_day": 49.857143,
+    "days_with_news": 7
    },
    "BBY": {
-    "total": 55,
-    "mean_per_day": 18.333333,
-    "days_with_news": 3
+    "total": 109,
+    "mean_per_day": 15.571429,
+    "days_with_news": 7
    },
    "MCD": {
-    "total": 318,
-    "mean_per_day": 106.0,
-    "days_with_news": 3
+    "total": 1009,
+    "mean_per_day": 144.142857,
+    "days_with_news": 7
    }
   }
  },
  "mature_days": 60,
  "mature": false,
- "trading_days": 2,
+ "trading_days": 5,
  "result": {
   "next": {
    "n": 0,
@@ -71,7 +71,7 @@
  "img_tone": "docs/img/news_tone_series.png",
  "img_scatter": "docs/img/news_tone_scatter.png",
  "lines": [
-  "News tone from the GDELT GKG daily files, 3 days 2026-12-06 to 2026-12-08, for 5 consumer names. Articles a day on average: Amazon 83, Walmart 204, Costco 62, Best Buy 18, McDonald's 106.",
-  "The panel is still filling; the predictive test starts once about two weeks of tone accumulate (now 2 trading days)."
+  "News tone from the GDELT GKG daily files, 7 days 2026-12-03 to 2026-12-09, for 5 consumer names. Articles a day on average: Amazon 93, Walmart 193, Costco 50, Best Buy 16, McDonald's 144.",
+  "The panel is still filling; the predictive test starts once about two weeks of tone accumulate (now 5 trading days)."
  ]
 }

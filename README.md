@@ -39,7 +39,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-10 00:08 UTC from prices through 2026-12-09. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-10 23:31 UTC from prices through 2026-12-10. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -59,7 +59,7 @@ _Auto-generated 2026-12-10 00:08 UTC from prices through 2026-12-09. Every sente
 
 ### Black Friday and Boxing Day
 
-- US retailers, 115 ticker-years. Ten days before Black Friday: +0.5% vs the market model (p = 0.34 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.73 against random Fridays), no different from an ordinary week. The following four weeks: -1.8% vs the market model (p = 0.001 against random Fridays), stands out from an ordinary week.
+- US retailers, 114 ticker-years. Ten days before Black Friday: +0.5% vs the market model (p = 0.33 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.68 against random Fridays), no different from an ordinary week. The following four weeks: -1.8% vs the market model (p = 0.003 against random Fridays), stands out from an ordinary week.
 - Canadian retailers, 65 ticker-years vs the TSX. Ten days before Boxing Day: -0.1% vs the market model (p = 0.83 against random Fridays), no different from an ordinary week. Boxing week: -0.6% vs the market model (p = 0.17 against random Fridays), no different from an ordinary week. The weeks after: +0.6% vs the market model (p = 0.52 against random Fridays), no different from an ordinary week.
 - Read: the shopping weekend itself is priced in; the measurable move is a giveback in the weeks after, a sell-the-news pattern.
 
@@ -77,10 +77,10 @@ _Auto-generated 2026-12-10 00:08 UTC from prices through 2026-12-09. Every sente
 
 ### Earnings surprises and the drift after
 
-- First two sessions after the report: beats +1.5% (n=448, p < 0.001), misses -4.5% (n=107, p < 0.001).
-- A miss moves the stock 2.9x as far as a beat: the market punishes bad news harder than it rewards good news.
-- The next 19 sessions: beats -0.4% (p = 0.28), misses -0.2% (p = 0.74). No reliable drift: in these large, heavily covered names the news is priced within two days.
-- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=555).
+- First two sessions after the report: beats +1.5% (n=447, p < 0.001), misses -4.5% (n=106, p < 0.001).
+- A miss moves the stock 3.0x as far as a beat: the market punishes bad news harder than it rewards good news.
+- The next 19 sessions: beats -0.4% (p = 0.29), misses -0.3% (p = 0.66). No reliable drift: in these large, heavily covered names the news is priced within two days.
+- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553).
 
 ![Earnings surprises and the drift after](docs/img/earnings_paths.png)
 
@@ -96,10 +96,10 @@ _Auto-generated 2026-12-10 00:08 UTC from prices through 2026-12-09. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.61 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.60 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
 - The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.
-- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.93 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
-- The next five January sessions add +0.2% (p = 0.55), so the rest of early January is no different from ordinary sessions.
+- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
+- The next five January sessions add +0.2% (p = 0.53), so the rest of early January is no different from ordinary sessions.
 
 ![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
 ![Santa Claus rally and the turn of the year](docs/img/turn_small_cap.png)
@@ -114,8 +114,8 @@ _Auto-generated 2026-12-10 00:08 UTC from prices through 2026-12-09. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 3 days 2026-12-06 to 2026-12-08, for 5 consumer names. Articles a day on average: Amazon 83, Walmart 204, Costco 62, Best Buy 18, McDonald's 106.
-- The panel is still filling; the predictive test starts once about two weeks of tone accumulate (now 2 trading days).
+- News tone from the GDELT GKG daily files, 7 days 2026-12-03 to 2026-12-09, for 5 consumer names. Articles a day on average: Amazon 93, Walmart 193, Costco 50, Best Buy 16, McDonald's 144.
+- The panel is still filling; the predictive test starts once about two weeks of tone accumulate (now 5 trading days).
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)
