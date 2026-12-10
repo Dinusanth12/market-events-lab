@@ -238,12 +238,51 @@ def prime_day_lines(r: dict) -> list[str]:
     return out
 
 
+def _num(x: float | None) -> float:
+    return float("nan") if x is None else x
+
+
+def news_tone_lines(r: dict) -> list[str]:
+    cov, per, names = r["coverage"], r["coverage"]["per_ticker"], r["names"]
+    out = [f"News tone from the GDELT GKG daily files, {cov['n_days']} days {cov['span']}, for {len(per)} "
+           f"consumer names. Articles a day on average: " +
+           ", ".join(f"{names[t]} {per[t]['mean_per_day']:.0f}" for t in per) + "."]
+    nx = r.get("result", {}).get("next", {})
+    if not nx or _num(nx.get("n")) != _num(nx.get("n")) or nx.get("n", 0) < 5:
+        out.append(f"The panel is still filling; the predictive test starts once about two weeks of tone "
+                   f"accumulate (now {r.get('trading_days', 0)} trading days).")
+        return out
+    sm = r["result"]["same"]
+    rs, ps = _num(sm.get("corr")), _num(sm.get("p"))
+    tie = ("move together" if real(ps) and _num(sm.get("slope")) > 0 else "move opposite" if real(ps)
+           else "are not reliably linked in this sample")
+    out.append(f"Same session (sanity check): tone and the day's abnormal return {tie}, correlation "
+               f"{rs:.2f} ({pv(ps)}, n={sm.get('n', 0)} company-days).")
+    sl, co, p, pp = _num(nx.get("slope")), _num(nx.get("corr")), _num(nx.get("p")), _num(nx.get("p_placebo"))
+    verdict = ("a better-than-usual tone predicts a higher next-session return, so the news is not fully "
+               "priced by the close" if real(pp) and sl > 0 else
+               "a better tone predicts a lower next-session return, a reversal" if real(pp) else
+               "that slope cannot be told from zero, so the news is already in the price by the close")
+    out.append(f"Next session (the test): a one-standard-deviation tone shock maps to {pct(sl)} of abnormal "
+               f"return (correlation {co:.2f}, {pv(p)} cross-sectional, {pv(pp)} against a shuffled-tone null, "
+               f"n={nx.get('n', 0)} company-days across {r['result']['n_names']} names); {verdict}.")
+    hr, nsh = _num(nx.get("hit_rate")), nx.get("n_shock", 0)
+    if nsh >= 10 and hr == hr:
+        out.append(f"On the {nsh} one-standard-deviation shocks, the next session moved the same way "
+                   f"{hr * 100:.0f}% of the time.")
+    if not r.get("mature"):
+        out.append(f"Preliminary and in-sample: {r.get('trading_days', 0)} trading days of tone so far; the "
+                   f"test firms up as the panel passes {r.get('mature_days', 60)} days, growing one session "
+                   f"per daily refresh.")
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
-         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines}
+         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "news_tone": news_tone_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
-        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"]}
+        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"], "news_tone": ["img_tone", "img_scatter"]}
 
 
 def _jsonable(o):
@@ -316,7 +355,7 @@ a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
-earnings surprises, scheduled Fed decisions, the Santa Claus rally. Market-model event studies, placebo nulls, multiple-testing control.
+earnings surprises, scheduled Fed decisions, the Santa Claus rally, daily news tone. Market-model event studies, placebo nulls, multiple-testing control.
 Updated {{STAMP}}, prices through {{THROUGH}}.</p>
 {{SECTIONS}}
 <footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.

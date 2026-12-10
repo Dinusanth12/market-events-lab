@@ -1,0 +1,77 @@
+{
+ "name": "news_tone",
+ "title": "Does news tone predict tomorrow's return?",
+ "data_through": "2026-12-09",
+ "names": {
+  "AMZN": "Amazon",
+  "WMT": "Walmart",
+  "COST": "Costco",
+  "BBY": "Best Buy",
+  "MCD": "McDonald's"
+ },
+ "coverage": {
+  "n_days": 3,
+  "span": "2026-12-06 to 2026-12-08",
+  "per_ticker": {
+   "AMZN": {
+    "total": 250,
+    "mean_per_day": 83.333333,
+    "days_with_news": 3
+   },
+   "WMT": {
+    "total": 613,
+    "mean_per_day": 204.333333,
+    "days_with_news": 3
+   },
+   "COST": {
+    "total": 186,
+    "mean_per_day": 62.0,
+    "days_with_news": 3
+   },
+   "BBY": {
+    "total": 55,
+    "mean_per_day": 18.333333,
+    "days_with_news": 3
+   },
+   "MCD": {
+    "total": 318,
+    "mean_per_day": 106.0,
+    "days_with_news": 3
+   }
+  }
+ },
+ "mature_days": 60,
+ "mature": false,
+ "trading_days": 2,
+ "result": {
+  "next": {
+   "n": 0,
+   "slope": null,
+   "corr": null,
+   "p": null,
+   "p_placebo": null,
+   "hit_rate": null,
+   "n_shock": 0
+  },
+  "same": {
+   "n": 0,
+   "slope": null,
+   "corr": null,
+   "p": null,
+   "p_placebo": null,
+   "hit_rate": null,
+   "n_shock": 0
+  },
+  "n_names": 0,
+  "scatter": {
+   "x": [],
+   "y": []
+  }
+ },
+ "img_tone": "docs/img/news_tone_series.png",
+ "img_scatter": "docs/img/news_tone_scatter.png",
+ "lines": [
+  "News tone from the GDELT GKG daily files, 3 days 2026-12-06 to 2026-12-08, for 5 consumer names. Articles a day on average: Amazon 83, Walmart 204, Costco 62, Best Buy 18, McDonald's 106.",
+  "The panel is still filling; the predictive test starts once about two weeks of tone accumulate (now 2 trading days)."
+ ]
+}

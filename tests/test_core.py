@@ -6,10 +6,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mel import dates, eventstudy, stats  # noqa: E402
+from mel import dates, eventstudy, gdelt, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
+from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
@@ -199,3 +200,57 @@ def test_monthly_excess_drops_partial_month():
     ex = monthly_excess(px, today=pd.Timestamp("2026-12-04"))
     assert ex.index.max() == pd.Timestamp("2026-11-30")
     assert (ex["SPY"].dropna() > 0).all()
+
+
+def test_gkg_org_match_respects_word_boundaries():
+    # A whole-word match keeps the company out of look-alike entities: "nike" must not fire on
+    # "shantiniketan", "amazon" must not fire on "amazonian", "ebay" on "osadebay".
+    assert gdelt._PAT["AMZN"].search("amazon web services") and not gdelt._PAT["AMZN"].search("amazonian tribe")
+    assert gdelt._PAT["WMT"].search("walmart inc") and not gdelt._PAT["WMT"].search("ewalmarts")
+    assert gdelt._PAT["MCD"].search("mcdonald corporation") and not gdelt._PAT["MCD"].search("macdonalds")
+
+
+def test_trading_tone_folds_weekend_volume_weighted():
+    # Friday and Saturday news both belong to Monday's session; the session tone is volume-weighted.
+    cal_tone = pd.Series({pd.Timestamp("2026-01-02"): 1.0, pd.Timestamp("2026-01-03"): 4.0},  # Fri, Sat
+                         dtype=float)
+    cal_vol = pd.Series({pd.Timestamp("2026-01-02"): 3, pd.Timestamp("2026-01-03"): 1}, dtype=float)
+    td = pd.DatetimeIndex(["2026-01-02", "2026-01-05"])         # Friday then Monday
+    tt = trading_tone(cal_tone, cal_vol, td)
+    assert tt.loc[pd.Timestamp("2026-01-02")] == 1.0            # Friday session: only Friday news
+    assert abs(tt.loc[pd.Timestamp("2026-01-05")] - 4.0) < 1e-9  # Saturday news folds into Monday
+
+
+def test_shock_series_standardizes_against_the_past_only():
+    idx = pd.bdate_range("2026-01-01", periods=15)
+    base = [1.0, 1.1, 0.9, 1.0, 1.2, 0.8, 1.0, 1.1, 0.9, 1.0, 1.1, 0.9, 1.0, 1.0]
+    tone = pd.Series(base + [5.0], index=idx)                  # ordinary history, then one spike
+    z = shock_series(tone, window=8, min_periods=5)
+    assert z.iloc[:5].isna().all()                             # no baseline yet
+    assert z.iloc[-1] > 3                                      # the spike is a large positive shock
+    assert np.isfinite(z.iloc[10]) and abs(z.iloc[10]) < 3     # an ordinary day is a small shock
+
+
+def _tone_panel(effect: float, seed: int = 4):
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2024-01-01", periods=400)
+    shocks, ars = {}, {}
+    for t in ("A", "B", "C", "D"):
+        sh = pd.Series(rng.normal(size=len(idx)), index=idx)
+        ar = pd.Series(rng.normal(0, 0.01, len(idx)), index=idx)
+        ar.iloc[1:] += effect * sh.iloc[:-1].to_numpy()        # next session reacts to today's shock
+        shocks[t], ars[t] = sh, ar
+    return shocks, ars
+
+
+def test_predict_test_finds_a_planted_tone_effect():
+    shocks, ars = _tone_panel(effect=0.012)
+    out = predict_test(shocks, ars, draws=600, seed=1)
+    nx = out["next"]
+    assert out["n_names"] == 4 and nx["n"] > 1000
+    assert abs(nx["slope"] - 0.012) < 0.004 and nx["p"] < 0.001
+    assert nx["p_placebo"] < 0.05 and nx["corr"] > 0
+    assert nx["hit_rate"] > 0.55                               # one-sigma shocks lean the right way
+
+    null = predict_test(*_tone_panel(effect=0.0), draws=600, seed=1)
+    assert null["next"]["p_placebo"] > 0.05                    # no plant, no predictive signal

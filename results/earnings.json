@@ -1,25 +1,25 @@
 {
  "name": "earnings",
  "title": "Earnings surprises and the drift after",
- "data_through": "2026-12-07",
+ "data_through": "2026-12-09",
  "beats": {
-  "n": 447,
+  "n": 448,
   "windows": {
    "reaction": {
     "window": [
      0,
      1
     ],
-    "caar": 0.01536,
-    "t": 4.260156,
-    "p": 2.5e-05,
-    "t_bmp": 4.41845,
-    "p_bmp": 1.2e-05,
-    "positive_share": 0.574944,
-    "p_sign": 0.001767,
+    "caar": 0.015372,
+    "t": 4.273089,
+    "p": 2.4e-05,
+    "t_bmp": 4.442609,
+    "p_bmp": 1.1e-05,
+    "positive_share": 0.575893,
+    "p_sign": 0.00152,
     "ci90": [
-     0.009318,
-     0.021466
+     0.009566,
+     0.021324
     ]
    },
    "drift": {
@@ -27,16 +27,16 @@
      2,
      20
     ],
-    "caar": -0.003652,
-    "t": -1.050605,
-    "p": 0.294009,
-    "t_bmp": -1.576119,
-    "p_bmp": 0.115707,
-    "positive_share": 0.449664,
-    "p_sign": 0.037304,
+    "caar": -0.003741,
+    "t": -1.078399,
+    "p": 0.281438,
+    "t_bmp": -1.632539,
+    "p_bmp": 0.10327,
+    "positive_share": 0.448661,
+    "p_sign": 0.033383,
     "ci90": [
-     -0.009404,
-     0.002202
+     -0.009394,
+     0.001964
     ]
    }
   },
@@ -69,52 +69,52 @@
    20
   ],
   "caar_path": [
-   0.000943,
-   0.000897,
-   0.001381,
-   0.001002,
-   0.001759,
-   0.014151,
-   0.017118,
-   0.017114,
-   0.017287,
-   0.017215,
-   0.016553,
-   0.015678,
-   0.015744,
-   0.01564,
-   0.015783,
-   0.015815,
-   0.016589,
-   0.016701,
-   0.016137,
-   0.015301,
-   0.013751,
-   0.013821,
-   0.013888,
-   0.013688,
-   0.013998,
-   0.013466
+   0.000942,
+   0.000863,
+   0.001325,
+   0.00095,
+   0.001693,
+   0.014108,
+   0.017065,
+   0.017067,
+   0.01722,
+   0.017158,
+   0.0165,
+   0.015634,
+   0.015701,
+   0.015561,
+   0.015701,
+   0.015723,
+   0.016456,
+   0.016561,
+   0.016006,
+   0.015173,
+   0.013631,
+   0.0137,
+   0.013764,
+   0.013541,
+   0.013836,
+   0.013324
   ]
  },
  "misses": {
-  "n": 106,
+  "n": 107,
   "windows": {
    "reaction": {
     "window": [
      0,
      1
     ],
-    "caar": -0.045402,
-    "t": -6.474722,
+    "caar": -0.045203,
+    "t": -6.504874,
     "p": 0.0,
-    "t_bmp": -6.890363,
+    "t_bmp": -6.944543,
     "p_bmp": 0.0,
-    "positive_share": 0.226415,
+    "positive_share": 0.224299,
     "p_sign": 0.0,
     "ci90": [
-     -0.05691,
-     -0.033786
+     -0.056892,
+     -0.033821
     ]
    },
    "drift": {
@@ -122,16 +122,16 @@
      2,
      20
     ],
-    "caar": -0.002639,
-    "t": -0.44183,
-    "p": 0.659521,
-    "t_bmp": -0.543364,
-    "p_bmp": 0.588031,
-    "positive_share": 0.462264,
-    "p_sign": 0.496754,
+    "caar": -0.001977,
+    "t": -0.332045,
+    "p": 0.740511,
+    "t_bmp": -0.36603,
+    "p_bmp": 0.715072,
+    "positive_share": 0.46729,
+    "p_sign": 0.562093,
     "ci90": [
-     -0.012709,
-     0.007082
+     -0.011692,
+     0.007774
     ]
    }
   },
@@ -164,44 +164,44 @@
    20
   ],
   "caar_path": [
-   -0.002713,
-   -0.00427,
-   -0.00418,
-   -0.003794,
-   -0.004104,
-   -0.046359,
-   -0.049505,
-   -0.051846,
-   -0.05255,
-   -0.0525,
-   -0.054428,
-   -0.054231,
-   -0.053591,
-   -0.05271,
-   -0.054442,
-   -0.054235,
-   -0.053129,
-   -0.052163,
-   -0.052313,
-   -0.050499,
-   -0.050651,
-   -0.050204,
-   -0.052874,
-   -0.052485,
-   -0.053087,
-   -0.052145
+   -0.002738,
+   -0.004378,
+   -0.004099,
+   -0.003739,
+   -0.003965,
+   -0.046012,
+   -0.049168,
+   -0.05146,
+   -0.052216,
+   -0.052224,
+   -0.054137,
+   -0.05399,
+   -0.053363,
+   -0.052458,
+   -0.054085,
+   -0.053874,
+   -0.052754,
+   -0.051775,
+   -0.051807,
+   -0.049996,
+   -0.050126,
+   -0.049626,
+   -0.052048,
+   -0.051516,
+   -0.052057,
+   -0.051145
   ]
  },
  "surprise_slope": {
-  "n": 553,
+  "n": 555,
   "car_per_10pct_surprise": 0.015445,
-  "correlation": 0.353692
+  "correlation": 0.353712
  },
  "img": "docs/img/earnings_paths.png",
  "lines": [
-  "First two sessions after the report: beats +1.5% (n=447, p < 0.001), misses -4.5% (n=106, p < 0.001).",
-  "A miss moves the stock 3.0x as far as a beat: the market punishes bad news harder than it rewards good news.",
-  "The next 19 sessions: beats -0.4% (p = 0.29), misses -0.3% (p = 0.66). No reliable drift: in these large, heavily covered names the news is priced within two days.",
-  "Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553)."
+  "First two sessions after the report: beats +1.5% (n=448, p < 0.001), misses -4.5% (n=107, p < 0.001).",
+  "A miss moves the stock 2.9x as far as a beat: the market punishes bad news harder than it rewards good news.",
+  "The next 19 sessions: beats -0.4% (p = 0.28), misses -0.2% (p = 0.74). No reliable drift: in these large, heavily covered names the news is priced within two days.",
+  "Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=555)."
  ]
 }
