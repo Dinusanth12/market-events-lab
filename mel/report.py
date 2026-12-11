@@ -277,12 +277,56 @@ def news_tone_lines(r: dict) -> list[str]:
     return out
 
 
+def retail_sales_lines(r: dict) -> list[str]:
+    cov = r["coverage"]
+    out = [f"Census advance retail sales vs {r['etf']}, {r.get('n', 0)} monthly releases "
+           f"{cov.get('release_span', cov.get('span', 'n/a'))}. The surprise is the advance month-over-month "
+           f"growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall "
+           f"Street consensus, so it is a noisier read on the true surprise."]
+    off = cov.get("n_offschedule", 0)
+    if off:
+        out.append(f"{off} of the {cov.get('n_scheduled', 0)} months in the span had no release in the normal "
+                   f"mid-month window and are left out, so the sample is the on-schedule prints.")
+    if r.get("n", 0) < 5 or not r.get("reg"):
+        out.append("Still accumulating releases; the test needs about two years of prints.")
+        return out
+    w = r["windows"]["day0"]
+    pm = w.get("p_placebo", w["p"])
+    move = ("an abnormal move bigger than an ordinary session" if real(pm)
+            else "no larger an average move than an ordinary session")
+    out.append(f"Average release-day reaction: {pct(w['caar'])} ({pv(pm)} against ordinary sessions), so on "
+               f"average the sector shows {move}.")
+    rg = r["reg"]["day0"]
+    sl, co, p, pp = rg["slope"], rg["corr"], rg["p"], rg["p_placebo"]
+    verdict = ("an upside surprise lifts the sector that day, so the print carries news the close had not "
+               "priced" if real(pp) and sl > 0 else
+               "an upside surprise drops the sector that day, a fade" if real(pp) else
+               "that slope cannot be told from zero, so the print is priced in or the model surprise is too "
+               "noisy to read")
+    out.append(f"Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to "
+               f"{pct(sl)} of release-day abnormal return (correlation {co:.2f}, {pv(p)} cross-sectional, "
+               f"{pv(pp)} against a shuffled-surprise null, n={rg['n']}); {verdict}.")
+    if rg["n_strong"] >= 8 and rg["hit_rate"] == rg["hit_rate"]:
+        out.append(f"On the {rg['n_strong']} releases that surprised by a full standard deviation or more, the "
+                   f"sector moved the surprise's way {rg['hit_rate'] * 100:.0f}% of the time.")
+    n1 = r["reg"]["day0_1"]
+    tail = ("the move holds into the next session" if real(n1["p_placebo"]) and np.sign(n1["slope"]) == np.sign(sl)
+            else "the next session is not a reliable extension")
+    out.append(f"Through day 0 to 1 the slope is {pct(n1['slope'])} ({pv(n1['p_placebo'])}), so {tail}.")
+    if not r.get("mature"):
+        out.append(f"Preliminary and in sample: {r.get('n', 0)} releases so far; the history extends back over "
+                   f"daily refreshes toward 2015.")
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
-         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "news_tone": news_tone_lines}
+         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
+         "news_tone": news_tone_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
-        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"], "news_tone": ["img_tone", "img_scatter"]}
+        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
+        "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"]}
 
 
 def _jsonable(o):
@@ -355,7 +399,7 @@ a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
-earnings surprises, scheduled Fed decisions, the Santa Claus rally, daily news tone. Market-model event studies, placebo nulls, multiple-testing control.
+earnings surprises, scheduled Fed decisions, the Santa Claus rally, retail-sales releases, daily news tone. Market-model event studies, placebo nulls, multiple-testing control.
 Updated {{STAMP}}, prices through {{THROUGH}}.</p>
 {{SECTIONS}}
 <footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.

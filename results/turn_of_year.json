@@ -3,7 +3,7 @@
  "title": "Santa Claus rally and the turn of the year",
  "data_through": "2026-12-10",
  "santa": {
-  "n": 21,
+  "n": 11,
   "path_days": [
    0,
    1,
@@ -19,81 +19,81 @@
    11
   ],
   "caar_path": [
-   0.001612,
-   0.005113,
-   0.003399,
-   0.00332,
-   0.002081,
-   0.006237,
-   0.00602,
-   0.005355,
-   0.005893,
-   0.007181,
-   0.0072,
-   0.008524
+   0.001186,
+   0.006782,
+   0.005393,
+   0.004673,
+   0.002816,
+   0.002146,
+   0.002806,
+   0.003807,
+   0.0051,
+   0.006812,
+   0.007116,
+   0.010804
   ],
-  "other_mean": 0.000386,
+  "other_mean": 0.000464,
   "windows": {
    "santa": {
     "window": [
      0,
      6
     ],
-    "mean": 0.00602,
-    "t": 1.321674,
-    "p": 0.201197,
-    "p_placebo": 0.6,
-    "placebo_mean": 0.002764,
-    "n": 21,
-    "beat_share": 0.714286
+    "mean": 0.002806,
+    "t": 0.823906,
+    "p": 0.429205,
+    "p_placebo": 0.9085,
+    "placebo_mean": 0.003233,
+    "n": 11,
+    "beat_share": 0.636364
    },
    "after": {
     "window": [
      7,
      11
     ],
-    "mean": 0.002505,
-    "t": 0.452704,
-    "p": 0.655635,
-    "p_placebo": 0.987,
-    "placebo_mean": 0.002226,
-    "n": 21,
-    "beat_share": 0.761905
+    "mean": 0.007998,
+    "t": 1.017692,
+    "p": 0.332814,
+    "p_placebo": 0.401,
+    "placebo_mean": 0.002367,
+    "n": 11,
+    "beat_share": 0.727273
    }
   },
   "placebo_band": {
    "lo": [
-    -0.00413,
-    -0.005399,
-    -0.006117,
-    -0.006866,
-    -0.007221,
-    -0.007373,
-    -0.007821,
-    -0.007699,
-    -0.00821,
-    -0.008426,
-    -0.008442,
-    -0.008682
+    -0.005018,
+    -0.00679,
+    -0.008062,
+    -0.009128,
+    -0.010192,
+    -0.01058,
+    -0.010882,
+    -0.011533,
+    -0.011753,
+    -0.01242,
+    -0.012587,
+    -0.013346
    ],
    "hi": [
-    0.004568,
-    0.006522,
-    0.007959,
-    0.009067,
-    0.010207,
-    0.011226,
-    0.012251,
-    0.013517,
-    0.014219,
-    0.015157,
-    0.01611,
-    0.017193
+    0.005837,
+    0.007948,
+    0.010094,
+    0.011984,
+    0.013405,
+    0.014596,
+    0.015562,
+    0.016964,
+    0.01803,
+    0.019125,
+    0.020182,
+    0.021197
    ]
   }
  },
  "turn": {
-  "n": 21,
+  "n": 11,
   "path_days": [
    -1,
    0,
@@ -108,84 +108,84 @@
    9
   ],
   "caar_path": [
-   -0.001276,
-   -0.000742,
-   -0.000835,
-   -0.00071,
-   -0.000549,
-   -0.000904,
-   -0.000894,
-   -0.000134,
-   -9.1e-05,
-   0.00151,
-   0.000729
+   -0.002234,
+   -0.001851,
+   -1.3e-05,
+   0.000821,
+   0.001122,
+   0.000131,
+   -0.000181,
+   0.001076,
+   0.000493,
+   0.004407,
+   0.002629
   ],
-  "other_mean": -9.7e-05,
+  "other_mean": -0.000176,
   "windows": {
    "turn": {
     "window": [
      -1,
      4
     ],
-    "mean": -0.000904,
-    "t": -0.217011,
-    "p": 0.830398,
-    "p_placebo": 0.9145,
-    "placebo_mean": -0.00054,
-    "n": 21,
-    "beat_share": 0.428571
+    "mean": 0.000131,
+    "t": 0.018801,
+    "p": 0.985369,
+    "p_placebo": 0.8175,
+    "placebo_mean": -0.001116,
+    "n": 11,
+    "beat_share": 0.454545
    },
    "rest": {
     "window": [
      5,
      9
     ],
-    "mean": 0.001633,
-    "t": 0.567806,
-    "p": 0.576486,
-    "p_placebo": 0.527,
-    "placebo_mean": -0.000433,
-    "n": 21,
-    "beat_share": 0.52381
+    "mean": 0.002497,
+    "t": 0.460906,
+    "p": 0.654727,
+    "p_placebo": 0.504,
+    "placebo_mean": -0.00066,
+    "n": 11,
+    "beat_share": 0.454545
    }
   },
   "placebo_band": {
    "lo": [
-    -0.002517,
-    -0.003714,
-    -0.004423,
-    -0.005056,
-    -0.005732,
-    -0.006398,
-    -0.006893,
-    -0.007336,
-    -0.007796,
-    -0.008441,
-    -0.008817
+    -0.003627,
+    -0.005469,
+    -0.006884,
+    -0.008061,
+    -0.008894,
+    -0.009712,
+    -0.010791,
+    -0.011546,
+    -0.012187,
+    -0.012758,
+    -0.013383
    ],
    "hi": [
-    0.002567,
-    0.003367,
-    0.004114,
-    0.004551,
-    0.004999,
-    0.005337,
-    0.005694,
-    0.005798,
-    0.006116,
-    0.006387,
-    0.0066
+    0.003187,
+    0.004578,
+    0.005661,
+    0.006324,
+    0.006953,
+    0.007581,
+    0.008051,
+    0.008344,
+    0.008645,
+    0.009174,
+    0.009578
    ]
   }
  },
- "span_santa": "2005-2025",
- "span_turn": "2006-2026",
+ "span_santa": "2015-2025",
+ "span_turn": "2016-2026",
  "img_santa": "docs/img/santa_spy.png",
  "img_turn": "docs/img/turn_small_cap.png",
  "lines": [
-  "Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.60 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
-  "The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.",
-  "Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.",
-  "The next five January sessions add +0.2% (p = 0.53), so the rest of early January is no different from ordinary sessions."
+  "Santa Claus rally, SPY, 11 windows, 2015-2025. The last five December sessions plus the first two of January return +0.3% on average (p = 0.91 against random seven-session stretches, ahead in 64% of 11), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
+  "The five sessions after the window add +0.8% (p = 0.40), so the five sessions after the window look ordinary.",
+  "Turn of the year, IWM minus SPY, 11 turns, 2016-2026. From the last December session through the first five of January, small caps beat large caps by +0.0% (p = 0.82 against random stretches, ahead in 45% of 11). So there is no reliable small-cap premium at the turn on this sample.",
+  "The next five January sessions add +0.2% (p = 0.50), so the rest of early January is no different from ordinary sessions."
  ]
 }

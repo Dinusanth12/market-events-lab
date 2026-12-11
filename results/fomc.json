@@ -2,11 +2,11 @@
  "name": "fomc",
  "title": "The pre-FOMC drift",
  "data_through": "2026-12-10",
- "n_events": 150,
+ "n_events": 94,
  "span": "2008-2026",
  "per_year": 7.894737,
  "spy": {
-  "n": 150,
+  "n": 94,
   "path_days": [
    -5,
    -4,
@@ -21,17 +21,17 @@
    5
   ],
   "caar_path": [
-   0.000785,
-   0.002873,
-   0.001962,
-   0.002115,
-   0.002719,
-   0.00509,
-   0.003186,
-   0.002778,
-   0.005228,
-   0.006377,
-   0.00577
+   0.001885,
+   0.002692,
+   0.003115,
+   0.003757,
+   0.00479,
+   0.005334,
+   0.004234,
+   0.002984,
+   0.004376,
+   0.005612,
+   0.0057
   ],
   "windows": {
    "pre": {
@@ -39,81 +39,81 @@
      -1,
      -1
     ],
-    "mean": 0.000604,
-    "t": 0.522546,
-    "p": 0.602066,
-    "p_placebo": 0.803,
-    "placebo_mean": 0.000346,
-    "n": 150,
-    "beat_share": 0.533333
+    "mean": 0.001033,
+    "t": 1.291984,
+    "p": 0.199564,
+    "p_placebo": 0.705,
+    "placebo_mean": 0.000594,
+    "n": 94,
+    "beat_share": 0.521277
    },
    "announce": {
     "window": [
      0,
      0
     ],
-    "mean": 0.002371,
-    "t": 2.333017,
-    "p": 0.020985,
-    "p_placebo": 0.0385,
-    "placebo_mean": 0.00036,
-    "n": 150,
-    "beat_share": 0.533333
+    "mean": 0.000544,
+    "t": 0.490018,
+    "p": 0.625275,
+    "p_placebo": 0.964,
+    "placebo_mean": 0.000487,
+    "n": 94,
+    "beat_share": 0.478723
    },
    "run": {
     "window": [
      -1,
      0
     ],
-    "mean": 0.002975,
-    "t": 2.140875,
-    "p": 0.033911,
-    "p_placebo": 0.0815,
-    "placebo_mean": 0.000706,
-    "n": 150,
-    "beat_share": 0.586667
+    "mean": 0.001577,
+    "t": 1.076021,
+    "p": 0.284701,
+    "p_placebo": 0.756,
+    "placebo_mean": 0.001081,
+    "n": 94,
+    "beat_share": 0.56383
    },
    "post": {
     "window": [
      1,
      1
     ],
-    "mean": -0.001904,
-    "t": -1.665459,
-    "p": 0.097922,
-    "p_placebo": 0.0245,
-    "placebo_mean": 0.000409,
-    "n": 150,
-    "beat_share": 0.486667
+    "mean": -0.0011,
+    "t": -0.896256,
+    "p": 0.37243,
+    "p_placebo": 0.1455,
+    "placebo_mean": 0.000588,
+    "n": 94,
+    "beat_share": 0.5
    }
   },
-  "other_mean": 0.000355,
+  "other_mean": 0.000487,
   "placebo_band": {
    "lo": [
-    -0.001409,
-    -0.001593,
-    -0.001624,
-    -0.001682,
-    -0.001573,
-    -0.0015,
-    -0.001387,
-    -0.001173,
-    -0.001049,
-    -0.000942,
-    -0.000849
+    -0.001571,
+    -0.001641,
+    -0.001598,
+    -0.001566,
+    -0.001247,
+    -0.001272,
+    -0.000854,
+    -0.000709,
+    -0.000429,
+    -0.000296,
+    -0.000113
    ],
    "hi": [
-    0.001926,
-    0.002944,
-    0.003741,
-    0.004466,
-    0.005082,
-    0.005709,
-    0.006488,
-    0.007037,
-    0.007684,
-    0.008236,
-    0.008894
+    0.00246,
+    0.003585,
+    0.004854,
+    0.005751,
+    0.00663,
+    0.007409,
+    0.008341,
+    0.009218,
+    0.009959,
+    0.010711,
+    0.011395
    ]
   }
  },
@@ -152,8 +152,8 @@
      -1
     ],
     "mean": 0.001769,
-    "t": 2.461313,
-    "p": 0.014984,
+    "t": 2.461401,
+    "p": 0.014981,
     "p_placebo": 0.0265,
     "placebo_mean": 0.000108,
     "n": 150,
@@ -164,9 +164,9 @@
      0,
      0
     ],
-    "mean": 0.001116,
-    "t": 1.366592,
-    "p": 0.173812,
+    "mean": 0.001115,
+    "t": 1.366533,
+    "p": 0.17383,
     "p_placebo": 0.1865,
     "placebo_mean": 0.000141,
     "n": 150,
@@ -178,7 +178,7 @@
      0
     ],
     "mean": 0.002885,
-    "t": 2.875612,
+    "t": 2.875623,
     "p": 0.004624,
     "p_placebo": 0.011,
     "placebo_mean": 0.000249,
@@ -191,8 +191,8 @@
      1
     ],
     "mean": 0.001141,
-    "t": 1.226432,
-    "p": 0.221971,
+    "t": 1.226383,
+    "p": 0.221989,
     "p_placebo": 0.173,
     "placebo_mean": 0.00012,
     "n": 150,
@@ -215,7 +215,7 @@
     -0.002731
    ],
    "hi": [
-    0.001288,
+    0.001287,
     0.001889,
     0.002201,
     0.002556,
@@ -229,14 +229,14 @@
    ]
   }
  },
- "annual_pre": 0.004781,
- "annual_run": 0.023767,
+ "annual_pre": 0.00819,
+ "annual_run": 0.01253,
  "img_spy": "docs/img/fomc_spy.png",
  "img_tlt": "docs/img/fomc_tlt.png",
  "lines": [
-  "SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.80 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
-  "The announcement session itself returns +0.2% (p = 0.04). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.",
-  "The two sessions through the decision earn +0.3% (p = 0.08, ahead in 59% of 150).",
+  "SPY, 94 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.70 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
+  "The announcement session itself returns +0.1% (p = 0.96). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.",
+  "The two sessions through the decision earn +0.2% (p = 0.76, ahead in 56% of 94).",
   "Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.03), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities."
  ]
 }

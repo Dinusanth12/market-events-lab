@@ -6,11 +6,12 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mel import dates, eventstudy, gdelt, stats  # noqa: E402
+from mel import dates, eventstudy, gdelt, retail, stats  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
+from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies.seasonality import monthly_excess  # noqa: E402
 
@@ -254,3 +255,39 @@ def test_predict_test_finds_a_planted_tone_effect():
 
     null = predict_test(*_tone_panel(effect=0.0), draws=600, seed=1)
     assert null["next"]["p_placebo"] > 0.05                    # no plant, no predictive signal
+
+
+def test_retail_surprise_fields_from_one_vintage_snapshot():
+    # A single as-of snapshot: ordinary noisy history, then an advance month that grows a known +2.0%.
+    # The surprise is that growth minus the trailing-12 average, standardized by its spread.
+    rng = np.random.default_rng(2)
+    idx = pd.date_range("2024-11-01", periods=14, freq="MS")
+    g = list(rng.normal(0.003, 0.004, 12)) + [0.02]
+    lv = [100.0]
+    for gg in g:
+        lv.append(lv[-1] * (1 + gg))
+    levels = pd.Series(lv, index=idx)
+    M = idx[-1]
+    f = retail.surprise_fields(levels, M)
+    assert f["n_hist"] == 12 and abs(f["adv_mom"] - 0.02) < 1e-9
+    assert abs(f["surprise_pp"] - (f["adv_mom"] - f["exp_mom"])) < 1e-12
+    assert f["surprise_z"] > 2 and f["surprise_z"] > 0                 # a clear upside surprise
+    assert retail.surprise_fields(levels, M, lookback=20) is None      # not enough history
+    flat = pd.Series([100.0] * 13 + [102.0], index=idx)                # a flat history, so zero spread
+    assert retail.surprise_fields(flat, idx[-1]) is None               # no spread, no z-score
+
+
+def test_retail_surprise_regression_finds_a_planted_slope():
+    # Release-day abnormal returns that react to the surprise at a known 0.4% per standard deviation,
+    # buried in noise. The regression should recover the slope and a shuffled-surprise null should flag it,
+    # and should find nothing when the reaction is independent of the surprise.
+    rng = np.random.default_rng(6)
+    z = rng.normal(0, 1, 120)
+    car = 0.004 * z + rng.normal(0, 0.01, 120)
+    out = surprise_regression(z, car, draws=1000, seed=1)
+    assert out["n"] == 120 and abs(out["slope"] - 0.004) < 0.0015
+    assert out["p"] < 0.001 and out["p_placebo"] < 0.05 and out["corr"] > 0
+    assert out["hit_rate"] > 0.5                                       # one-sigma surprises lean the right way
+
+    null = surprise_regression(z, rng.normal(0, 0.01, 120), draws=1000, seed=1)
+    assert null["p_placebo"] > 0.05                                    # no link, no signal
