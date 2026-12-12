@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mel import dates, eventstudy, gdelt, retail, stats  # noqa: E402
+from mel import dates, eventstudy, gdelt, retail, stats, tables  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
@@ -291,3 +292,44 @@ def test_retail_surprise_regression_finds_a_planted_slope():
 
     null = surprise_regression(z, rng.normal(0, 0.01, 120), draws=1000, seed=1)
     assert null["p_placebo"] > 0.05                                    # no link, no signal
+
+
+def test_tables_row_reads_effect_p_and_significance():
+    # A placebo p, where it exists, governs significance; the effect is the abnormal return (caar),
+    # the share is read from beat_share, and the event window is carried through for the tooltip.
+    w = {"caar": 0.0123, "p": 0.20, "p_placebo": 0.03, "n": 50, "beat_share": 0.6, "window": [-1, 0]}
+    r = tables.row("Pre", w)
+    assert r["effect"] == 0.0123 and r["unit"] == "pct"
+    assert r["p"] == 0.20 and r["pp"] == 0.03 and r["n"] == 50
+    assert r["share"] == 0.6 and r["share_kind"] == "beat" and r["win"] == [-1, 0]
+    assert r["sig"] is True                                    # 0.03 placebo < 0.05, even though the t-test is 0.20
+
+    # No placebo: the raw t-test p governs, and 0.20 is not significant. mean stands in for caar.
+    r2 = tables.row("Drift", {"mean": -0.01, "p": 0.20, "n": 10})
+    assert r2["effect"] == -0.01 and r2["pp"] is None and r2["sig"] is False
+
+    # A regression slope with a hit-rate share and no window, flagged significant by its placebo p.
+    r3 = tables.row("Slope", {"slope": 0.004, "p": 0.6, "p_placebo": 0.04, "hit_rate": 0.58, "n": 60})
+    assert r3["effect"] == 0.004 and r3["share_kind"] == "hit" and r3["win"] is None and r3["sig"] is True
+
+    # A plain row (an attention multiple) carries a number but no test, so it is never significant.
+    r4 = tables.plain("Gym", 1.23, "x", n=10)
+    assert r4["effect"] == 1.23 and r4["unit"] == "x" and r4["p"] is None and r4["sig"] is False
+
+
+def test_tables_build_covers_every_committed_study():
+    # Every results/*.json builds at least one non-empty table, and each row's significance flag
+    # agrees with the governing-p rule (placebo where present, otherwise the t-test, under 0.05).
+    root = Path(__file__).resolve().parent.parent
+    files = sorted((root / "results").glob("*.json"))
+    assert len(files) >= 10
+    for f in files:
+        res = json.loads(f.read_text(encoding="utf-8"))
+        tabs = tables.build(res)
+        assert isinstance(tabs, list) and tabs, f.name
+        for t in tabs:
+            assert t["caption"] and isinstance(t["rows"], list) and t["rows"]
+            for row in t["rows"]:
+                assert {"label", "effect", "unit", "p", "pp", "n", "share", "sig"} <= set(row)
+                g = row["pp"] if row["pp"] is not None else row["p"]
+                assert row["sig"] == (g is not None and g < 0.05)

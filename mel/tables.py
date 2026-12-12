@@ -1,0 +1,208 @@
+"""Structured result tables for the docs site (roadmap: interactive charts).
+
+report.py turns each study's result dict into the prose bullet lines; this module turns the SAME
+numbers into tidy tables, so the site can show the figures behind every chart and not just the
+picture. There is one uniform row schema across every study (effect, p, n, share, significance),
+assembled by small per-study builders that mirror report.LINES: a new study gets a table the same
+way it gets lines.
+
+Every value is read straight from the result dict, which is exactly what results/<name>.json holds,
+so a table can never drift from the numbers the charts and prose are built from.
+
+Row schema (every field always present):
+  label        the slice or window tested
+  effect       the effect size, or None
+  unit         "pct" | "corr" | "x" | "count"  (how report.py formats effect)
+  p            the cross-sectional t-test p, or None
+  pp           the randomization / placebo p, or None
+  n            sample size, or None
+  share        fraction of events on the expected side, or None
+  share_kind   "beat" | "pos" | "hit" | None
+  win          event-time window [a, b], or None
+  sig          governing p (placebo where it exists, else t-test) is below 0.05
+  note         extra context for the tooltip, or None
+  flag         a short badge for the label cell (e.g. "FDR"), or None
+"""
+from __future__ import annotations
+
+
+def _effect(d: dict):
+    for k in ("caar", "mean", "slope"):
+        v = d.get(k)
+        if v is not None:
+            return v
+    return None
+
+
+def _share(d: dict):
+    for k, kind in (("beat_share", "beat"), ("positive_share", "pos"), ("hit_rate", "hit")):
+        v = d.get(k)
+        if v is not None:
+            return v, kind
+    return None, None
+
+
+def row(label: str, d: dict, unit: str = "pct", note: str | None = None, flag: str | None = None) -> dict:
+    """One table row, pulled from a stat dict (a windows child, a month cell, a regression)."""
+    p, pp = d.get("p"), d.get("p_placebo")
+    gov = pp if pp is not None else p
+    share, kind = _share(d)
+    return {"label": label, "effect": _effect(d), "unit": unit,
+            "p": p, "pp": pp, "n": d.get("n"),
+            "share": share, "share_kind": kind, "win": d.get("window"),
+            "sig": gov is not None and gov < 0.05, "note": note, "flag": flag}
+
+
+def plain(label: str, effect, unit: str, n=None, note: str | None = None) -> dict:
+    """A row that carries a number but no hypothesis test (attention multiples, article counts)."""
+    return {"label": label, "effect": effect, "unit": unit, "p": None, "pp": None, "n": n,
+            "share": None, "share_kind": None, "win": None, "sig": False, "note": note, "flag": None}
+
+
+def seasonality(r: dict) -> list[dict]:
+    rows = [row(f"{c['ticker']} in {c['month']}", c, flag=("FDR" if c.get("survives_fdr") else None))
+            for c in r["cells"]]
+    return [{"caption": "Every ticker and month, abnormal return vs the S&P 500. FDR marks the cells "
+                        "that survive the 10% false discovery rate. Click a header to sort.",
+             "rows": rows, "sort": True, "scroll": True}]
+
+
+def plnt_november(r: dict) -> list[dict]:
+    a, e = r["decomp"], r["event"]
+    rows = [row("Report window, two sessions", a["earn"]),
+            row("Rest of November", a["rest"]),
+            row("Whole November, report-dated years", a["total"])]
+    if e.get("reaction"):
+        rows += [row("Report reaction, market model", e["reaction"]),
+                 row("Ten sessions after the report", e["drift"])]
+    return [{"caption": "Planet Fitness in November, split into the earnings report and the rest of the month",
+             "rows": rows}]
+
+
+def holiday(r: dict) -> list[dict]:
+    us, ca = r["us"]["windows"], r["ca"]["windows"]
+    return [
+        {"caption": f"US retailers vs the market model, {r['us']['n']} ticker-years",
+         "rows": [row("Ten sessions before Black Friday", us["run_up"]),
+                  row("Black Friday weekend, day 0 to 2", us["weekend"]),
+                  row("The four weeks after, day 3 to 20", us["after"])]},
+        {"caption": f"Canadian retailers vs the TSX, {r['ca']['n']} ticker-years",
+         "rows": [row("Ten sessions before Boxing Day", ca["run_up"]),
+                  row("Boxing week, day 0 to 4", ca["boxing_week"]),
+                  row("The weeks after, day 5 to 20", ca["after"])]},
+    ]
+
+
+def resolution(r: dict) -> list[dict]:
+    tabs = [{"caption": "Fitness basket vs the S&P 500, by calendar month. Click a header to sort.",
+             "rows": [row(c["month"], c) for c in r["months"]], "sort": True}]
+    att = r.get("attention") or {}
+    if att:
+        tabs.append({"caption": "January English Wikipedia pageviews vs the average month",
+                     "rows": [plain(k, v["jan_multiple"], "x", n=v.get("years")) for k, v in att.items()]})
+    return tabs
+
+
+def earnings(r: dict) -> list[dict]:
+    b, m = r["beats"]["windows"], r["misses"]["windows"]
+    tabs = [{"caption": "Market-model abnormal return after the report",
+             "rows": [row(f"Beats, first two sessions (n={r['beats']['n']})", b["reaction"]),
+                      row("Beats, next 19 sessions", b["drift"]),
+                      row(f"Misses, first two sessions (n={r['misses']['n']})", m["reaction"]),
+                      row("Misses, next 19 sessions", m["drift"])]}]
+    s = r.get("surprise_slope")
+    if s:
+        tabs.append({"caption": "How far the two-day move scales with the size of the beat or miss",
+                     "rows": [plain("Per 10 points of EPS surprise", s["car_per_10pct_surprise"], "pct",
+                                    n=s["n"], note=f"correlation {s['correlation']:.2f}")]})
+    return tabs
+
+
+def fomc(r: dict) -> list[dict]:
+    def wr(w):
+        return [row("Session before, day minus 1", w["pre"]),
+                row("Announcement day, day 0", w["announce"]),
+                row("Through the decision, day minus 1 to 0", w["run"]),
+                row("Day after, day 1", w["post"])]
+    return [{"caption": f"SPY around {r['spy']['n']} scheduled Fed decisions, {r['span']}",
+             "rows": wr(r["spy"]["windows"])},
+            {"caption": f"Long Treasuries, TLT, around {r['tlt']['n']} of the same decisions",
+             "rows": wr(r["tlt"]["windows"])}]
+
+
+def turn_of_year(r: dict) -> list[dict]:
+    s, t = r["santa"]["windows"], r["turn"]["windows"]
+    return [
+        {"caption": f"SPY, Santa Claus window, {r['santa']['n']} years, {r['span_santa']}",
+         "rows": [row("Santa window, last 5 December plus first 2 January sessions", s["santa"]),
+                  row("The five sessions after", s["after"])]},
+        {"caption": f"Small caps less large caps, IWM minus SPY, {r['turn']['n']} turns, {r['span_turn']}",
+         "rows": [row("Turn window, last December session to day 4", t["turn"]),
+                  row("The next five January sessions", t["rest"])]},
+    ]
+
+
+def prime_day(r: dict) -> list[dict]:
+    a, p = r["amzn"]["windows"], r["peers"]["windows"]
+    tabs = [
+        {"caption": f"Amazon around {r['amzn']['n']} Prime Days, market model vs the S&P 500",
+         "rows": [row("Run-up, five sessions before", a["run_up"]),
+                  row("Prime Day, day 0 to 1", a["event"]),
+                  row("The three weeks after, day 2 to 20", a["after"])]},
+        {"caption": f"Rival retailers ({', '.join(r['peer_names'])}) vs the S&P 500, {r['peers']['n']} ticker-events",
+         "rows": [row("Run-up", p["run_up"]), row("Prime Day", p["event"]), row("After", p["after"])]},
+    ]
+    pt = r.get("per_ticker")
+    if pt:
+        tabs.append({"caption": "Prime Day window average per retailer, day 0 to 1. Click a header to sort.",
+                     "rows": [row(c["ticker"], c) for c in pt], "sort": True})
+    return tabs
+
+
+def retail_sales(r: dict) -> list[dict]:
+    tabs = []
+    w = r.get("windows")
+    if w:
+        tabs.append({"caption": f"XRT release-day abnormal return, {r.get('n', 0)} on-schedule releases",
+                     "rows": [row("Release day, day 0", w["day0"]),
+                              row("Release day plus the next, day 0 to 1", w["day0_1"])]})
+    reg = r.get("reg")
+    if reg:
+        tabs.append({"caption": "Abnormal return per one-standard-deviation upside surprise",
+                     "rows": [row("Day 0", reg["day0"], note=f"correlation {reg['day0']['corr']:.2f}"),
+                              row("Day 0 to 1", reg["day0_1"], note=f"correlation {reg['day0_1']['corr']:.2f}")]})
+    return tabs
+
+
+def news_tone(r: dict) -> list[dict]:
+    cov = r.get("coverage", {})
+    per = cov.get("per_ticker", {})
+    names = r.get("names", {})
+    tabs = []
+    if per:
+        tabs.append({"caption": f"GDELT article coverage, {cov.get('span', '')}",
+                     "rows": [plain(names.get(t, t), per[t]["mean_per_day"], "count",
+                                    n=per[t].get("days_with_news"),
+                                    note=f"{per[t]['total']} articles over {cov.get('n_days', 0)} days")
+                              for t in per]})
+    res = r.get("result") or {}
+    srows = []
+    for key, lab in (("same", "Same session, tone vs that day's return"),
+                     ("next", "Next session, tone vs tomorrow's return")):
+        d = res.get(key)
+        if d and d.get("n"):
+            srows.append(row(lab, d, note=f"correlation {d['corr']:.2f}, {d.get('n_shock', 0)} one-sigma shocks"))
+    if srows:
+        tabs.append({"caption": "Tone shock to abnormal return (preliminary, in sample)", "rows": srows})
+    return tabs
+
+
+BUILD = {"seasonality": seasonality, "plnt_november": plnt_november, "holiday": holiday,
+         "resolution": resolution, "earnings": earnings, "fomc": fomc, "turn_of_year": turn_of_year,
+         "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone}
+
+
+def build(result: dict) -> list[dict]:
+    """Every table for one study's result dict, newest schema. Unknown studies get no tables."""
+    fn = BUILD.get(result.get("name"))
+    return fn(result) if fn else []

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import tables
 from .studies import ALL
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -374,13 +375,116 @@ def _md_inline(s: str) -> str:
     return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
 
 
+# ---- the "Show the numbers" tables under each chart ----------------------------
+# The table view is plain HTML so it works with JavaScript off; the inline script in PAGE only
+# enhances it with hover tooltips and click-to-sort. Every figure comes from tables.build(), which
+# reads the same result dicts the charts and prose are built from.
+
+COLTIP = {
+    "Measure": "the slice or event window tested",
+    "Effect": "cumulative abnormal return vs the market model, unless the row is a correlation, a "
+              "January multiple (x), or articles per day",
+    "p": "the governing p-value: the randomization test against ordinary sessions where one exists, "
+         "otherwise the cross-sectional t-test. Shown in blue below 0.05.",
+    "n": "events, ticker-years, or company-days behind the row",
+    "Ahead": "share of those events on the expected side",
+}
+
+
+def _p_txt(p: float | None) -> str:
+    if p is None or p != p:
+        return ""
+    return "<0.001" if p < 0.001 else f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
+
+
+def _eff_txt(rw: dict) -> str:
+    v, u = rw["effect"], rw["unit"]
+    if v is None:
+        return ""
+    if u == "pct":
+        return pct(v)
+    if u == "corr":
+        return f"{v:+.2f}"
+    if u == "x":
+        return f"{v:.1f}x"
+    if u == "count":
+        return f"{v:.0f}"
+    return f"{v:.3f}"
+
+
+def _gov(rw: dict) -> float | None:
+    return rw["pp"] if rw["pp"] is not None else rw["p"]
+
+
+def _row_tip(rw: dict) -> str:
+    bits = []
+    if rw["win"]:
+        bits.append(f"event window: day {rw['win'][0]} to {rw['win'][1]}")
+    if rw["pp"] is not None:
+        bits.append(f"randomization p = {_p_txt(rw['pp']) or 'n/a'}")
+    if rw["p"] is not None:
+        bits.append(f"cross-sectional t-test p = {_p_txt(rw['p']) or 'n/a'}")
+    if rw["n"] is not None:
+        bits.append(f"n = {rw['n']}")
+    if rw["share"] is not None:
+        kind = {"beat": "beat the benchmark", "pos": "were positive",
+                "hit": "moved the predicted way"}.get(rw["share_kind"], "were on the expected side")
+        bits.append(f"{rw['share'] * 100:.0f}% of events {kind}")
+    if rw.get("note"):
+        bits.append(rw["note"])
+    return "; ".join(bits)
+
+
+def _num_attr(v) -> str:
+    return "" if v is None else repr(float(v))
+
+
+def _table_html(tbl: dict) -> str:
+    srt = ' data-sort="1"' if tbl.get("sort") else ""
+    heads = []
+    for name in ("Measure", "Effect", "p", "n", "Ahead"):
+        cl = "l" if name == "Measure" else "r"
+        tip = html.escape(COLTIP[name], quote=True)
+        heads.append(f'<th class="{cl}" title="{tip}" data-tip="{tip}">{name}</th>')
+    trs = []
+    for rw in tbl["rows"]:
+        tip = _row_tip(rw)
+        attr = f' title="{html.escape(tip, quote=True)}" data-tip="{html.escape(tip, quote=True)}"' if tip else ""
+        label = html.escape(rw["label"])
+        if rw.get("flag"):
+            label += f' <span class="flag">{html.escape(rw["flag"])}</span>'
+        g = _gov(rw)
+        tds = [
+            f'<td class="l m">{label}</td>',
+            f'<td class="r eff" data-v="{_num_attr(rw["effect"])}">{html.escape(_eff_txt(rw))}</td>',
+            f'<td class="r pv" data-v="{_num_attr(g) or "1"}">{html.escape(_p_txt(g))}</td>',
+            f'<td class="r" data-v="{_num_attr(rw["n"]) or "-1"}">{rw["n"] if rw["n"] is not None else ""}</td>',
+            f'<td class="r" data-v="{_num_attr(rw["share"]) or "-1"}">'
+            f'{"" if rw["share"] is None else f"{rw['share'] * 100:.0f}%"}</td>',
+        ]
+        trs.append(f'<tr class="dat{" sig" if rw["sig"] else ""}"{attr}>' + "".join(tds) + "</tr>")
+    wrap = "tblwrap scroll" if tbl.get("scroll") else "tblwrap"
+    return (f'<figure class="tbl"><figcaption>{html.escape(tbl["caption"])}</figcaption>'
+            f'<div class="{wrap}"><table class="num"{srt}><thead><tr>{"".join(heads)}</tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table></div></figure>')
+
+
+def _numbers_html(r: dict) -> str:
+    tabs = tables.build(r)
+    if not tabs:
+        return ""
+    figs = "".join(_table_html(t) for t in tabs)
+    return f'<details class="numbers"><summary>Show the numbers</summary>{figs}</details>'
+
+
 def _site(results: list[dict], stamp: str) -> None:
     sec = []
     for r in results:
         imgs = "".join(f'<img src="{r[k].replace("docs/", "")}" alt="{html.escape(r["title"])} chart" loading="lazy">'
                        for k in IMGS[r["name"]] if r.get(k))
         items = "".join(f"<li>{_md_inline(ln)}</li>" for ln in r["lines"])
-        sec.append(f'<section><h2>{html.escape(r["title"])}</h2><ul>{items}</ul>{imgs}</section>')
+        sec.append(f'<section data-study="{r["name"]}"><h2>{html.escape(r["title"])}</h2>'
+                   f'<ul>{items}</ul>{imgs}{_numbers_html(r)}</section>')
     page = PAGE.replace("{{STAMP}}", stamp).replace("{{THROUGH}}", results[0]["data_through"]).replace(
         "{{SECTIONS}}", "\n".join(sec))
     DOCS.write_text(page, encoding="utf-8")
@@ -396,6 +500,28 @@ main{max-width:860px;margin:0 auto;padding:32px 16px 64px}h1{font-size:30px;marg
 .sub{color:var(--ink2);margin:0 0 28px}h2{font-size:20px;margin:40px 0 10px;padding-top:20px;border-top:1px solid var(--rule)}
 li{margin:6px 0}img{width:100%;height:auto;margin:12px 0;border:1px solid var(--rule);border-radius:6px}
 a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
+details.numbers{margin:8px 0 4px}
+details.numbers>summary{cursor:pointer;color:var(--accent);font-size:14px;list-style:none;user-select:none;display:inline-block}
+details.numbers>summary::-webkit-details-marker{display:none}
+details.numbers>summary::before{content:"\25B8  "}
+details.numbers[open]>summary::before{content:"\25BE  "}
+figure.tbl{margin:14px 0 6px}
+figure.tbl figcaption{color:var(--ink2);font-size:13px;margin:0 0 5px}
+.tblwrap{overflow-x:auto}
+.tblwrap.scroll{max-height:360px;overflow-y:auto;border:1px solid var(--rule);border-radius:6px}
+table.num{border-collapse:collapse;width:100%;font-size:14px}
+table.num th,table.num td{padding:5px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+table.num td.m{white-space:normal}
+table.num th.r,table.num td.r{text-align:right;font-variant-numeric:tabular-nums}
+table.num thead th{position:sticky;top:0;background:var(--bg);color:var(--ink2);font-weight:600}
+table.num[data-sort] thead th{cursor:pointer}
+table.num[data-sort] thead th:hover{color:var(--ink)}
+table.num[data-sort] thead th[data-dir]::after{content:"\25BE";font-size:10px;margin-left:4px}
+table.num[data-sort] thead th[data-dir="asc"]::after{content:"\25B4"}
+table.num tbody tr:hover{background:#f2f1ee}
+table.num tr.sig td.eff,table.num tr.sig td.pv{color:var(--accent);font-weight:600}
+table.num .flag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;margin-left:5px}
+#tip{position:fixed;z-index:50;max-width:280px;background:#0b0b0b;color:#fafafa;font-size:12.5px;line-height:1.4;padding:7px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .08s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
@@ -404,7 +530,37 @@ Updated {{STAMP}}, prices through {{THROUGH}}.</p>
 {{SECTIONS}}
 <footer>Code, method and raw result files: <a href="https://github.com/Dinusanth12/market-events-lab">github.com/Dinusanth12/market-events-lab</a>.
 Research only, not investment advice. Results are historical and in-sample.</footer>
-</main></body></html>
+</main>
+<script>
+(function(){
+ var tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+ document.querySelectorAll('[data-tip][title]').forEach(function(el){el.removeAttribute('title');});
+ function move(x,y){var w=tip.offsetWidth,h=tip.offsetHeight,nx=x+14,ny=y+16;
+  if(nx+w>innerWidth-8)nx=x-w-14; if(ny+h>innerHeight-8)ny=y-h-16;
+  tip.style.left=Math.max(6,nx)+'px';tip.style.top=Math.max(6,ny)+'px';}
+ document.addEventListener('mouseover',function(e){var el=e.target.closest('[data-tip]');
+  if(el){tip.textContent=el.getAttribute('data-tip');tip.style.opacity='1';move(e.clientX,e.clientY);}});
+ document.addEventListener('mousemove',function(e){if(tip.style.opacity!=='1')return;
+  var el=e.target.closest('[data-tip]'); if(el)move(e.clientX,e.clientY); else tip.style.opacity='0';});
+ document.addEventListener('mouseout',function(e){if(e.target.closest('[data-tip]'))tip.style.opacity='0';});
+ document.querySelectorAll('table.num[data-sort]').forEach(function(table){
+  var tb=table.querySelector('tbody');
+  table.querySelectorAll('thead th').forEach(function(th,ci){
+   th.addEventListener('click',function(){
+    var dir=th.getAttribute('data-dir')==='asc'?'desc':'asc';
+    table.querySelectorAll('thead th').forEach(function(h){h.removeAttribute('data-dir');});
+    th.setAttribute('data-dir',dir);
+    var rows=Array.prototype.slice.call(tb.querySelectorAll('tr'));
+    rows.sort(function(a,b){
+     var av=a.children[ci].getAttribute('data-v'),bv=b.children[ci].getAttribute('data-v');
+     var an=parseFloat(av),bn=parseFloat(bv);
+     if(!isNaN(an)&&!isNaN(bn))return dir==='asc'?an-bn:bn-an;
+     var x=a.children[ci].textContent,y=b.children[ci].textContent;
+     return dir==='asc'?x.localeCompare(y):y.localeCompare(x);});
+    rows.forEach(function(r){tb.appendChild(r);});});});});
+})();
+</script>
+</body></html>
 """
 
 
