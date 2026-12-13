@@ -21,6 +21,7 @@ desks, and it refreshes itself every trading day.
 | Santa Claus rally | Do the last December sessions and the first of January beat an ordinary week? Do small caps lead at the turn? | SPY over the seven-session window, and IWM minus SPY at the turn, each vs a randomization null of ordinary stretches |
 | Retail sales | Does a Census retail-sales surprise move the retail sector on the release day, or is it priced in? | XRT market-model abnormal returns on release days, regressed on a vintage-based surprise, with a shuffled-surprise null |
 | News tone | Does today's news tone predict the next session's abnormal return, or is it priced by the close? | Daily GDELT GKG article tone per company, market-model abnormal returns, a permutation null that shuffles the tone |
+| Benchmark robustness | Does any headline result depend on the choice of benchmark? | Every headline event window rerun against the Fama-French three-factor model, side by side with the market model |
 
 ## Method, briefly
 
@@ -30,6 +31,9 @@ desks, and it refreshes itself every trading day.
   event days being more volatile), a sign test and a bootstrap interval.
 - **A placebo null.** Holiday effects are compared with the same statistic on hundreds of random
   ordinary Fridays, so "positive" is not enough; it has to beat a normal week.
+- **More than one benchmark.** The headline windows are rerun against the Fama-French three-factor
+  model (market, size and value) as well as the market model, so a finding has to hold up under a
+  richer benchmark, not just the simplest one.
 - **Multiple testing.** Scan 156 ticker-by-month cells and about 8 look significant by luck. Only
   cells that survive a 10% false discovery rate are called real.
 - **No look-ahead.** A bar from a session that has not closed yet is dropped before any analysis.
@@ -40,12 +44,12 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-12 12:43 UTC from prices through 2026-12-11. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-13 12:44 UTC from prices through 2026-12-11. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
 - 156 ticker-by-month tests: 5 clear p < 0.05, where about 7.8 would by luck alone.
-- Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
+- Still standing after a 10% false discovery rate: **SPY in Jul**, +2.4% vs the S&P 500 on average, ahead in 82% of 22 years; **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
 
 ![Which months each name beats the market](docs/img/seasonality_heatmap.png)
 
@@ -60,7 +64,7 @@ _Auto-generated 2026-12-12 12:43 UTC from prices through 2026-12-11. Every sente
 
 ### Black Friday and Boxing Day
 
-- US retailers, 114 ticker-years. Ten days before Black Friday: +0.5% vs the market model (p = 0.33 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.68 against random Fridays), no different from an ordinary week. The following four weeks: -1.8% vs the market model (p = 0.003 against random Fridays), stands out from an ordinary week.
+- US retailers, 119 ticker-years. Ten days before Black Friday: +0.6% vs the market model (p = 0.23 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.81 against random Fridays), no different from an ordinary week. The following four weeks: -1.9% vs the market model (p = 0.001 against random Fridays), stands out from an ordinary week.
 - Canadian retailers, 65 ticker-years vs the TSX. Ten days before Boxing Day: -0.1% vs the market model (p = 0.83 against random Fridays), no different from an ordinary week. Boxing week: -0.6% vs the market model (p = 0.17 against random Fridays), no different from an ordinary week. The weeks after: +0.6% vs the market model (p = 0.52 against random Fridays), no different from an ordinary week.
 - Read: the shopping weekend itself is priced in; the measurable move is a giveback in the weeks after, a sell-the-news pattern.
 
@@ -78,18 +82,18 @@ _Auto-generated 2026-12-12 12:43 UTC from prices through 2026-12-11. Every sente
 
 ### Earnings surprises and the drift after
 
-- First two sessions after the report: beats +1.5% (n=447, p < 0.001), misses -4.5% (n=106, p < 0.001).
+- First two sessions after the report: beats +1.6% (n=462, p < 0.001), misses -4.6% (n=112, p < 0.001).
 - A miss moves the stock 3.0x as far as a beat: the market punishes bad news harder than it rewards good news.
-- The next 19 sessions: beats -0.4% (p = 0.29), misses -0.3% (p = 0.66). No reliable drift: in these large, heavily covered names the news is priced within two days.
-- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553).
+- The next 19 sessions: beats -0.4% (p = 0.30), misses -0.1% (p = 0.88). No reliable drift: in these large, heavily covered names the news is priced within two days.
+- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=574).
 
 ![Earnings surprises and the drift after](docs/img/earnings_paths.png)
 
 ### The pre-FOMC drift
 
-- SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.80 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
+- SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.77 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
 - The announcement session itself returns +0.2% (p = 0.04). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
-- The two sessions through the decision earn +0.3% (p = 0.08, ahead in 59% of 150).
+- The two sessions through the decision earn +0.3% (p = 0.07, ahead in 59% of 150).
 - Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.03), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities.
 
 ![The pre-FOMC drift](docs/img/fomc_spy.png)
@@ -98,7 +102,7 @@ _Auto-generated 2026-12-12 12:43 UTC from prices through 2026-12-11. Every sente
 ### Santa Claus rally and the turn of the year
 
 - Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.61 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
-- The five sessions after the window add +0.3% (p = 0.98), so the five sessions after the window look ordinary.
+- The five sessions after the window add +0.3% (p = 0.96), so the five sessions after the window look ordinary.
 - Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
 - The next five January sessions add +0.2% (p = 0.52), so the rest of early January is no different from ordinary sessions.
 
@@ -115,26 +119,35 @@ _Auto-generated 2026-12-12 12:43 UTC from prices through 2026-12-11. Every sente
 
 ### Do retail-sales surprises move the retail sector?
 
-- Census advance retail sales vs XRT, 62 monthly releases 2021-04-15 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
-- 6 of the 68 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
-- Average release-day reaction: +0.2% (p = 0.72 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
-- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.2% of release-day abnormal return (correlation 0.12, p = 0.37 cross-sectional, p = 0.39 against a shuffled-surprise null, n=62); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
+- Census advance retail sales vs XRT, 63 monthly releases 2021-03-16 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- 6 of the 69 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
+- Average release-day reaction: +0.2% (p = 0.85 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
+- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.2% of release-day abnormal return (correlation 0.13, p = 0.32 cross-sectional, p = 0.34 against a shuffled-surprise null, n=63); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
 - On the 13 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 46% of the time.
-- Through day 0 to 1 the slope is +0.4% (p = 0.10), so the next session is not a reliable extension.
+- Through day 0 to 1 the slope is +0.4% (p = 0.08), so the next session is not a reliable extension.
 
 ![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_scatter.png)
 ![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_path.png)
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 19 days 2026-11-23 to 2026-12-11, for 5 consumer names. Articles a day on average: Amazon 87, Walmart 242, Costco 76, Best Buy 81, McDonald's 162.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation 0.15 (p = 0.33, n=45 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to +0.1% of abnormal return (correlation 0.17, p = 0.29 cross-sectional, p = 0.34 against a shuffled-tone null, n=40 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
-- On the 17 one-standard-deviation shocks, the next session moved the same way 53% of the time.
-- Preliminary and in-sample: 14 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- News tone from the GDELT GKG daily files, 23 days 2026-11-20 to 2026-12-12, for 5 consumer names. Articles a day on average: Amazon 83, Walmart 223, Costco 75, Best Buy 71, McDonald's 163.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.83, n=50 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to +0.1% of abnormal return (correlation 0.08, p = 0.59 cross-sectional, p = 0.61 against a shuffled-tone null, n=45 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- On the 20 one-standard-deviation shocks, the next session moved the same way 50% of the time.
+- Preliminary and in-sample: 15 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)
+
+### Does the benchmark change the verdict?
+
+- Every headline window is measured twice: against the one-factor market model (the stock less alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad market index plus the size and value factors) from Ken French's daily data, through 2026-10-30. The factor file lags the prices, so a few of the most recent events fall outside it and the three-factor counts run a little lower.
+- 5 of 6 windows keep the same sign and the same 5% verdict under both benchmarks, so the benchmark changes the call on the rest.
+- Where the call changes: Prime Day run-up, day minus 5 to minus 1 (+1.7% market model p = 0.04, +1.3% three-factor p = 0.11).
+- The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample.
+
+![Does the benchmark change the verdict?](docs/img/robustness.png)
 
 <!-- RESULTS:END -->
 
@@ -155,6 +168,7 @@ is Wikipedia pageviews from the Wikimedia API (CC0).
 mel/data.py          prices (cached), Wikipedia pageviews, forming-bar guard
 mel/dates.py         Thanksgiving, Black Friday, Cyber Monday, Boxing Day, placebo Fridays
 mel/eventstudy.py    market model, CAR/CAAR, BMP, sign test, bootstrap, placebo bands
+mel/factormodel.py   Fama-French three-factor event study, same machinery with a richer benchmark
 mel/randtest.py      event-time return path with a randomization null (for an index or a spread)
 mel/stats.py         t-test, Benjamini-Hochberg, bootstrap, empirical p-values
 mel/studies/         one module per question

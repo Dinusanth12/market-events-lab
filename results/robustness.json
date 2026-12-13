@@ -1,0 +1,281 @@
+{
+ "name": "robustness",
+ "title": "Does the benchmark change the verdict?",
+ "data_through": "2026-12-11",
+ "ff_through": "2026-10-30",
+ "cases": [
+  {
+   "label": "Earnings miss, day 0 to 1",
+   "win": "reaction",
+   "mm": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": -0.046443,
+    "t": -6.649692,
+    "p": 0.0,
+    "t_bmp": -7.202227,
+    "p_bmp": 0.0,
+    "positive_share": 0.223214,
+    "p_sign": 0.0,
+    "ci90": [
+     -0.057706,
+     -0.035113
+    ],
+    "n": 112
+   },
+   "ff": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": -0.047886,
+    "t": -6.879277,
+    "p": 0.0,
+    "t_bmp": -7.400122,
+    "p_bmp": 0.0,
+    "positive_share": 0.225225,
+    "p_sign": 0.0,
+    "ci90": [
+     -0.059195,
+     -0.036402
+    ],
+    "n": 111
+   },
+   "live": true,
+   "agree": true
+  },
+  {
+   "label": "Earnings beat, day 0 to 1",
+   "win": "reaction",
+   "mm": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": 0.015598,
+    "t": 4.433039,
+    "p": 1.2e-05,
+    "t_bmp": 4.628229,
+    "p_bmp": 5e-06,
+    "positive_share": 0.582251,
+    "p_sign": 0.000472,
+    "ci90": [
+     0.00993,
+     0.021265
+    ],
+    "n": 462
+   },
+   "ff": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": 0.015632,
+    "t": 4.431061,
+    "p": 1.2e-05,
+    "t_bmp": 4.600439,
+    "p_bmp": 5e-06,
+    "positive_share": 0.578261,
+    "p_sign": 0.000912,
+    "ci90": [
+     0.009875,
+     0.021329
+    ],
+    "n": 460
+   },
+   "live": true,
+   "agree": true
+  },
+  {
+   "label": "Earnings beat, day 2 to 20",
+   "win": "drift",
+   "mm": {
+    "window": [
+     2,
+     20
+    ],
+    "caar": -0.003507,
+    "t": -1.030583,
+    "p": 0.303277,
+    "t_bmp": -1.522468,
+    "p_bmp": 0.128578,
+    "positive_share": 0.450216,
+    "p_sign": 0.036182,
+    "ci90": [
+     -0.009071,
+     0.001968
+    ],
+    "n": 462
+   },
+   "ff": {
+    "window": [
+     2,
+     20
+    ],
+    "caar": -0.00517,
+    "t": -1.581332,
+    "p": 0.114491,
+    "t_bmp": -2.077855,
+    "p_bmp": 0.038278,
+    "positive_share": 0.43913,
+    "p_sign": 0.010259,
+    "ci90": [
+     -0.010456,
+     0.000249
+    ],
+    "n": 460
+   },
+   "live": true,
+   "agree": true
+  },
+  {
+   "label": "Black Friday, day 3 to 20",
+   "win": "after",
+   "mm": {
+    "window": [
+     3,
+     20
+    ],
+    "caar": -0.018764,
+    "t": -2.797541,
+    "p": 0.006015,
+    "t_bmp": -2.949411,
+    "p_bmp": 0.00384,
+    "positive_share": 0.319328,
+    "p_sign": 0.000101,
+    "ci90": [
+     -0.029906,
+     -0.007924
+    ],
+    "p_placebo": 0.001,
+    "placebo_mean": 0.001373,
+    "n": 119
+   },
+   "ff": {
+    "window": [
+     3,
+     20
+    ],
+    "caar": -0.017842,
+    "t": -2.73258,
+    "p": 0.007251,
+    "t_bmp": -2.769627,
+    "p_bmp": 0.00652,
+    "positive_share": 0.361345,
+    "p_sign": 0.003183,
+    "ci90": [
+     -0.028772,
+     -0.00739
+    ],
+    "p_placebo": 0.0,
+    "placebo_mean": 0.001253,
+    "n": 119
+   },
+   "live": true,
+   "agree": true
+  },
+  {
+   "label": "Prime Day run-up, day minus 5 to minus 1",
+   "win": "run_up",
+   "mm": {
+    "window": [
+     -5,
+     -1
+    ],
+    "caar": 0.017109,
+    "t": 1.726663,
+    "p": 0.114932,
+    "t_bmp": 1.618076,
+    "p_bmp": 0.136717,
+    "positive_share": 0.727273,
+    "p_sign": 0.226562,
+    "ci90": [
+     0.000786,
+     0.03188
+    ],
+    "p_placebo": 0.044,
+    "placebo_mean": 0.00225,
+    "n": 11
+   },
+   "ff": {
+    "window": [
+     -5,
+     -1
+    ],
+    "caar": 0.013208,
+    "t": 2.143492,
+    "p": 0.057694,
+    "t_bmp": 2.159632,
+    "p_bmp": 0.056144,
+    "positive_share": 0.818182,
+    "p_sign": 0.06543,
+    "ci90": [
+     0.003003,
+     0.022514
+    ],
+    "p_placebo": 0.112,
+    "placebo_mean": 0.000837,
+    "n": 11
+   },
+   "live": true,
+   "agree": false
+  },
+  {
+   "label": "PLNT November report, day 0 to 1",
+   "win": "reaction",
+   "mm": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": 0.123694,
+    "t": 14.620599,
+    "p": 2e-06,
+    "t_bmp": 9.902901,
+    "p_bmp": 2.3e-05,
+    "positive_share": 1.0,
+    "p_sign": 0.007812,
+    "ci90": [
+     0.109832,
+     0.135812
+    ],
+    "p_placebo": 0.0,
+    "placebo_mean": -0.001782,
+    "n": 8
+   },
+   "ff": {
+    "window": [
+     0,
+     1
+    ],
+    "caar": 0.124094,
+    "t": 14.374636,
+    "p": 2e-06,
+    "t_bmp": 9.342347,
+    "p_bmp": 3.3e-05,
+    "positive_share": 1.0,
+    "p_sign": 0.007812,
+    "ci90": [
+     0.109823,
+     0.136278
+    ],
+    "p_placebo": 0.0,
+    "placebo_mean": -0.002942,
+    "n": 8
+   },
+   "live": true,
+   "agree": true
+  }
+ ],
+ "n_cases": 6,
+ "n_agree": 5,
+ "img": "docs/img/robustness.png",
+ "lines": [
+  "Every headline window is measured twice: against the one-factor market model (the stock less alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad market index plus the size and value factors) from Ken French's daily data, through 2026-10-30. The factor file lags the prices, so a few of the most recent events fall outside it and the three-factor counts run a little lower.",
+  "5 of 6 windows keep the same sign and the same 5% verdict under both benchmarks, so the benchmark changes the call on the rest.",
+  "Where the call changes: Prime Day run-up, day minus 5 to minus 1 (+1.7% market model p = 0.04, +1.3% three-factor p = 0.11).",
+  "The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample."
+ ]
+}

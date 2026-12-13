@@ -8,10 +8,13 @@ under data/attention/ so the attention charts are reproducible without a network
 from __future__ import annotations
 
 import datetime as dt
+import io
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -21,6 +24,8 @@ CACHE = ROOT / "data" / "cache"
 ATTN = ROOT / "data" / "attention"
 UA = "market-events-lab/0.1 (open research script)"
 MAX_AGE_H = 12
+FF_URL = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
+          "F-F_Research_Data_Factors_daily_CSV.zip")
 
 
 def _read(f: Path) -> pd.Series:
@@ -88,6 +93,43 @@ def pageviews(article: str, start: str = "2015070100") -> pd.Series:
         return s
     except Exception:
         return _read(f) if f.exists() else pd.Series(dtype=float, name=article)
+
+
+def ff_factors(refresh: bool = False) -> pd.DataFrame:
+    """Daily Fama-French three factors and the risk-free rate (Ken French data library), as decimals.
+
+    Columns Mkt-RF, SMB, HML, RF; the library reports them in percent, so everything is divided by 100.
+    Cached under data/cache/ and NOT committed, like the prices: the library is free for research but
+    this repo does not redistribute the vendor file, and anyone can rebuild it with `python -m mel.report`.
+    """
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / "ff_factors.csv"
+    if f.exists() and not refresh and time.time() - f.stat().st_mtime < MAX_AGE_H * 3600:
+        return pd.read_csv(f, index_col=0, parse_dates=True)
+    try:
+        req = urllib.request.Request(FF_URL, headers={"User-Agent": UA})
+        blob = urllib.request.urlopen(req, timeout=60).read()
+        z = zipfile.ZipFile(io.BytesIO(blob))
+        raw = z.read(z.namelist()[0]).decode("latin-1")
+        rows = []
+        for ln in raw.splitlines():                 # the one daily block: rows keyed by an 8-digit date
+            m = re.match(r"\s*(\d{8})\s*,(.*)", ln)
+            if not m:
+                continue
+            vals = [v.strip() for v in m.group(2).split(",")]
+            try:
+                nums = [float(v) for v in vals[:4]]
+            except ValueError:
+                continue
+            if len(nums) == 4:
+                rows.append((pd.Timestamp(m.group(1)), *nums))
+        df = pd.DataFrame(rows, columns=["date", "Mkt-RF", "SMB", "HML", "RF"]).set_index("date").sort_index()
+        df = df / 100.0
+        df.to_csv(f)
+        return df
+    except Exception:                               # offline: fall back to the cache if there is one
+        return pd.read_csv(f, index_col=0, parse_dates=True) if f.exists() else \
+            pd.DataFrame(columns=["Mkt-RF", "SMB", "HML", "RF"])
 
 
 def data_date(px: pd.DataFrame) -> str:

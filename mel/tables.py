@@ -197,9 +197,20 @@ def news_tone(r: dict) -> list[dict]:
     return tabs
 
 
+def robustness(r: dict) -> list[dict]:
+    cases = r["cases"]
+    return [
+        {"caption": "Each headline window against the one-factor market model (S&P 500)",
+         "rows": [row(c["label"], c["mm"]) for c in cases]},
+        {"caption": f"The same windows against the Fama-French three-factor model, through {r.get('ff_through', '')}",
+         "rows": [row(c["label"], c["ff"]) for c in cases]},
+    ]
+
+
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "turn_of_year": turn_of_year,
-         "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone}
+         "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone,
+         "robustness": robustness}
 
 
 def build(result: dict) -> list[dict]:

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mel import dates, eventstudy, gdelt, retail, stats, tables  # noqa: E402
+from mel import dates, eventstudy, factormodel, gdelt, retail, stats, tables  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
@@ -83,6 +83,53 @@ def test_event_study_null_and_placebo():
     w = out["windows"]["d0"]
     assert abs(w["caar"]) < 0.01 and w["p_placebo"] > 0.05
     assert len(out["placebo_band"]["lo"]) == 16
+
+
+def test_factormodel_reduces_to_market_model_when_the_extra_factors_are_zero():
+    # With the size and value factors set to zero and a zero risk-free rate, the three-factor fit is
+    # the one-factor market model, so its abnormal returns must equal eventstudy's to the float.
+    px, events = _synthetic(0.05)
+    mkt = np.log(px["MKT"]).diff()
+    fac = pd.DataFrame({"Mkt-RF": mkt, "SMB": 0.0, "HML": 0.0}, index=px.index)
+    rf = pd.Series(0.0, index=px.index)
+    win = {"d0": (0, 0), "after": (1, 5)}
+    mm = eventstudy.run(px, "MKT", events, win, path=(-5, 10))
+    ff = factormodel.run(px, fac, rf, events, win, path=(-5, 10))
+    assert ff["n"] == mm["n"] == 20
+    assert abs(ff["windows"]["d0"]["caar"] - mm["windows"]["d0"]["caar"]) < 1e-8
+    assert abs(ff["windows"]["after"]["caar"] - mm["windows"]["after"]["caar"]) < 1e-8
+    assert ff["windows"]["d0"]["p"] < 0.001
+
+
+def test_factormodel_strips_size_and_value_exposure_and_finds_a_planted_jump():
+    # A stock with real loadings on the market, size and value factors, plus a +5% jump planted on
+    # day 0 of every event. The three-factor fit should remove the factor exposure and still recover
+    # the jump at day 0, leave the days after looking ordinary, and find nothing on unplanted noise.
+    rng = np.random.default_rng(7)
+    idx = pd.bdate_range("2010-01-01", periods=3000)
+    mkt = rng.normal(0.0004, 0.01, len(idx))
+    smb = rng.normal(0.0, 0.006, len(idx))
+    hml = rng.normal(0.0, 0.006, len(idx))
+    rf0 = 0.00005
+    stk = rf0 + 1.1 * mkt + 0.8 * smb - 0.5 * hml + rng.normal(0, 0.008, len(idx))
+    days = idx[400::120][:20]
+    for d in days:
+        stk[idx.get_loc(d)] += 0.05
+    P = pd.DataFrame({"STK": 100 * np.exp(np.cumsum(stk))}, index=idx)
+    fac = pd.DataFrame({"Mkt-RF": mkt, "SMB": smb, "HML": hml}, index=idx)
+    rf = pd.Series(rf0, index=idx)
+    ev = [("STK", d) for d in days]
+    win = {"d0": (0, 0), "after": (1, 5)}
+    out = factormodel.run(P, fac, rf, ev, win, path=(-5, 10))
+    assert out["n"] == 20
+    assert abs(out["windows"]["d0"]["caar"] - 0.05) < 0.01 and out["windows"]["d0"]["p"] < 0.001
+    assert out["windows"]["after"]["p"] > 0.01
+
+    flat = P.copy()                                         # same loadings, no planted jump
+    s2 = rf0 + 1.1 * mkt + 0.8 * smb - 0.5 * hml + rng.normal(0, 0.008, len(idx))
+    flat["STK"] = 100 * np.exp(np.cumsum(s2))
+    null = factormodel.run(flat, fac, rf, ev, win, path=(-5, 10))
+    assert null["windows"]["d0"]["p"] > 0.01               # no jump, no day-0 effect
 
 
 def test_decompose_reconciles_and_isolates_a_planted_window():

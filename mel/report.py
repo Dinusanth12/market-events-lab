@@ -320,14 +320,54 @@ def retail_sales_lines(r: dict) -> list[str]:
     return out
 
 
+def _rg(w: dict) -> float | None:
+    """Governing p-value of a robustness window: the placebo p where it exists, else the t-test p."""
+    pp = w.get("p_placebo")
+    return pp if pp is not None else w.get("p")
+
+
+def robustness_lines(r: dict) -> list[str]:
+    live = [c for c in r["cases"] if c["live"]]
+    out = [f"Every headline window is measured twice: against the one-factor market model (the stock less "
+           f"alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad "
+           f"market index plus the size and value factors) from Ken French's daily data, through "
+           f"{r['ff_through']}."]
+    if not live:
+        out.append("The factor file was not reachable on this run, so the comparison is skipped; it rebuilds "
+                   "on the next refresh that reaches the Ken French data library.")
+        return out
+    if any((c["ff"].get("n") or 0) < (c["mm"].get("n") or 0) for c in live):
+        out[0] += (" The factor file lags the prices, so a few of the most recent events fall outside it and "
+                   "the three-factor counts run a little lower.")
+    tail = "." if r["n_agree"] == r["n_cases"] else ", so the benchmark changes the call on the rest."
+    out.append(f"{r['n_agree']} of {r['n_cases']} windows keep the same sign and the same 5% verdict under both "
+               f"benchmarks{tail}")
+    flips = [c for c in live if not c["agree"]]
+    if flips:
+        out.append("Where the call changes: " + "; ".join(
+            f"{c['label']} ({pct(c['mm']['caar'])} market model {pv(_rg(c['mm']))}, "
+            f"{pct(c['ff']['caar'])} three-factor {pv(_rg(c['ff']))})" for c in flips) + ".")
+    else:
+        out.append("No window changes its verdict, so these findings do not hinge on using the simple market "
+                   "model rather than a size- and value-adjusted benchmark.")
+    stable = [c for c in live if c["agree"] and _rg(c["mm"]) is not None and _rg(c["mm"]) < 0.05]
+    if stable:
+        s = max(stable, key=lambda c: abs(c["mm"]["caar"]))
+        out.append(f"The strongest effect, {s['label']}, is unmoved: {pct(s['mm']['caar'])} under the market "
+                   f"model and {pct(s['ff']['caar'])} under the three-factor model ({pv(_rg(s['ff']))}), so it "
+                   f"is not an artifact of the benchmark. In sample.")
+    return out
+
+
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
-         "news_tone": news_tone_lines}
+         "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
         "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
-        "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"]}
+        "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
+        "robustness": ["img"]}
 
 
 def _jsonable(o):
