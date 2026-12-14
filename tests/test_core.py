@@ -14,7 +14,8 @@ from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
-from mel.studies.seasonality import monthly_excess  # noqa: E402
+from mel.studies.earnings_vs_calendar import classify, decompose_month  # noqa: E402
+from mel.studies.seasonality import UNIVERSE, monthly_excess, scan  # noqa: E402
 
 
 def test_thanksgiving_and_friends():
@@ -152,6 +153,71 @@ def test_decompose_reconciles_and_isolates_a_planted_window():
     t_rest, p_rest = stats.tstat(df["rest"].to_numpy())
     assert abs(df["earn"].mean() - 0.04) < 0.01 and p_earn < 0.001   # the planted jump is found
     assert p_rest > 0.05                                             # the rest of the month is just noise
+
+
+def _june_excess(seed: int = 5):
+    """Daily SPY-relative excess that is pure noise, 2012 through 2024, for decompose_month tests."""
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2012-01-01", "2024-12-31")
+    return pd.Series(rng.normal(0, 0.004, len(idx)), index=idx)
+
+
+def test_decompose_month_reconciles_and_isolates_a_planted_window():
+    # A +4% jump planted on the second June session of every year, with that day as the report window.
+    # The decomposition should put the whole June effect in "earn" and leave "rest" near zero, and the
+    # pieces must add back to the month total year by year.
+    ex = _june_excess()
+    win = set()
+    for y in range(2012, 2025):
+        jun = ex.index[(ex.index.year == y) & (ex.index.month == 6)]
+        ex.loc[jun[1]] += 0.04
+        win.add(jun[1])
+    df = decompose_month(ex, 6, win)
+    assert len(df) == 13 and (df["n_win"] == 1).all()
+    assert np.allclose(df["earn"] + df["rest"], df["total"])        # exact reconstruction, year by year
+    _, p_earn = stats.tstat(df["earn"].to_numpy())
+    _, p_rest = stats.tstat(df["rest"].to_numpy())
+    assert abs(df["earn"].mean() - 0.04) < 0.01 and p_earn < 0.001   # the planted jump is found
+    assert p_rest > 0.05                                             # the rest of June is just noise
+    assert classify(p_rest, int((df["n_win"] > 0).sum())) == "earnings"
+
+
+def test_decompose_month_with_no_report_leaves_the_month_whole():
+    # No report window at all: every session is "rest", earn is zero, and the verdict is no_report.
+    ex = _june_excess(seed=6)
+    for y in range(2012, 2025):
+        jun = ex.index[(ex.index.year == y) & (ex.index.month == 6)]
+        ex.loc[jun[1]] += 0.04                                      # a real June effect, but not on a report day
+    df = decompose_month(ex, 6, set())
+    assert (df["n_win"] == 0).all() and (df["earn"] == 0).all()
+    assert np.allclose(df["rest"], df["total"])
+    assert classify(stats.tstat(df["rest"].to_numpy())[1], 0) == "no_report"
+
+
+def test_decompose_month_survives_when_the_rest_of_the_month_also_pays():
+    # The jump sits on the window day, but every other June session also earns a steady premium, so the
+    # rest of the month stays significant on its own and the verdict is that the calendar effect survives.
+    ex = _june_excess(seed=7)
+    win = set()
+    for y in range(2012, 2025):
+        jun = ex.index[(ex.index.year == y) & (ex.index.month == 6)]
+        ex.loc[jun[1]] += 0.04
+        ex.loc[jun.drop(jun[1])] += 0.01
+        win.add(jun[1])
+    df = decompose_month(ex, 6, win)
+    _, p_rest = stats.tstat(df["rest"].to_numpy())
+    assert df["rest"].mean() > 0.05 and p_rest < 0.05
+    assert classify(p_rest, int((df["n_win"] > 0).sum())) == "survives"
+
+
+def test_scan_returns_one_cell_per_ticker_month():
+    idx = pd.bdate_range("2010-01-01", "2026-11-30")
+    rng = np.random.default_rng(3)
+    cols = {t: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx)))) for t in UNIVERSE}
+    px = pd.DataFrame(cols, index=idx)
+    cells = scan(monthly_excess(px, today=pd.Timestamp("2026-11-30")))
+    assert len(cells) == 12 * len(UNIVERSE)
+    assert {"ticker", "month", "mean", "t", "p", "n", "beat_share"} <= set(cells[0])
 
 
 def test_fomc_dates_are_clean():

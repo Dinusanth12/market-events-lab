@@ -31,7 +31,7 @@
    0.002778,
    0.005228,
    0.006377,
-   0.005771
+   0.00577
   ],
   "windows": {
    "pre": {
@@ -40,10 +40,10 @@
      -1
     ],
     "mean": 0.000604,
-    "t": 0.522531,
-    "p": 0.602077,
-    "p_placebo": 0.767,
-    "placebo_mean": 0.000335,
+    "t": 0.522539,
+    "p": 0.602071,
+    "p_placebo": 0.803,
+    "placebo_mean": 0.000346,
     "n": 150,
     "beat_share": 0.533333
    },
@@ -53,10 +53,10 @@
      0
     ],
     "mean": 0.002371,
-    "t": 2.332989,
-    "p": 0.020986,
-    "p_placebo": 0.0425,
-    "placebo_mean": 0.000344,
+    "t": 2.333024,
+    "p": 0.020984,
+    "p_placebo": 0.0385,
+    "placebo_mean": 0.00036,
     "n": 150,
     "beat_share": 0.533333
    },
@@ -66,10 +66,10 @@
      0
     ],
     "mean": 0.002975,
-    "t": 2.140844,
-    "p": 0.033914,
-    "p_placebo": 0.0665,
-    "placebo_mean": 0.000679,
+    "t": 2.140872,
+    "p": 0.033911,
+    "p_placebo": 0.0815,
+    "placebo_mean": 0.000706,
     "n": 150,
     "beat_share": 0.586667
    },
@@ -79,41 +79,41 @@
      1
     ],
     "mean": -0.001904,
-    "t": -1.665414,
-    "p": 0.097931,
-    "p_placebo": 0.022,
-    "placebo_mean": 0.000405,
+    "t": -1.665434,
+    "p": 0.097927,
+    "p_placebo": 0.0245,
+    "placebo_mean": 0.000409,
     "n": 150,
     "beat_share": 0.486667
    }
   },
-  "other_mean": 0.000352,
+  "other_mean": 0.000355,
   "placebo_band": {
    "lo": [
-    -0.00139,
-    -0.001613,
-    -0.001519,
-    -0.001569,
-    -0.001475,
-    -0.001571,
-    -0.001483,
-    -0.001216,
-    -0.001055,
-    -0.000892,
-    -0.000887
+    -0.001409,
+    -0.001593,
+    -0.001625,
+    -0.001682,
+    -0.001573,
+    -0.0015,
+    -0.001387,
+    -0.001174,
+    -0.001049,
+    -0.000942,
+    -0.000849
    ],
    "hi": [
-    0.001889,
-    0.002816,
-    0.003668,
-    0.004467,
-    0.005054,
-    0.005661,
-    0.006287,
-    0.006929,
-    0.007566,
-    0.008134,
-    0.008703
+    0.001926,
+    0.002944,
+    0.003741,
+    0.004466,
+    0.005082,
+    0.005709,
+    0.006488,
+    0.007037,
+    0.007684,
+    0.008236,
+    0.008894
    ]
   }
  },
@@ -141,7 +141,7 @@
    0.000425,
    0.001566,
    0.002096,
-   0.000695,
+   0.000694,
    7.5e-05,
    2.7e-05
   ],
@@ -152,8 +152,8 @@
      -1
     ],
     "mean": 0.001769,
-    "t": 2.461409,
-    "p": 0.01498,
+    "t": 2.461344,
+    "p": 0.014983,
     "p_placebo": 0.0265,
     "placebo_mean": 0.000108,
     "n": 150,
@@ -164,9 +164,9 @@
      0,
      0
     ],
-    "mean": 0.001115,
-    "t": 1.366552,
-    "p": 0.173825,
+    "mean": 0.001116,
+    "t": 1.366597,
+    "p": 0.17381,
     "p_placebo": 0.1865,
     "placebo_mean": 0.000141,
     "n": 150,
@@ -178,7 +178,7 @@
      0
     ],
     "mean": 0.002885,
-    "t": 2.87567,
+    "t": 2.87564,
     "p": 0.004623,
     "p_placebo": 0.011,
     "placebo_mean": 0.000249,
@@ -191,8 +191,8 @@
      1
     ],
     "mean": 0.001141,
-    "t": 1.226403,
-    "p": 0.221982,
+    "t": 1.226373,
+    "p": 0.221993,
     "p_placebo": 0.173,
     "placebo_mean": 0.00012,
     "n": 150,
@@ -234,9 +234,9 @@
  "img_spy": "docs/img/fomc_spy.png",
  "img_tlt": "docs/img/fomc_tlt.png",
  "lines": [
-  "SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.77 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
+  "SPY, 150 scheduled Fed decisions, 2008-2026. The session before the announcement returns +0.1% on average (p = 0.80 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
   "The announcement session itself returns +0.2% (p = 0.04). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.",
-  "The two sessions through the decision earn +0.3% (p = 0.07, ahead in 59% of 150).",
+  "The two sessions through the decision earn +0.3% (p = 0.08, ahead in 59% of 150).",
   "Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.03), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities."
  ]
 }

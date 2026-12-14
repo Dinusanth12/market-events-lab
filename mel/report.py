@@ -84,6 +84,63 @@ def plnt_november_lines(r: dict) -> list[str]:
     return out
 
 
+def earnings_vs_calendar_lines(r: dict) -> list[str]:
+    s, cells = r["summary"], r["cells"]
+    cmp = ("fewer than" if s["raw_p05"] < s["expected_by_chance"] - 0.5
+           else "about" if abs(s["raw_p05"] - s["expected_by_chance"]) <= 0.5 else "more than")
+    out = [f"Study 1's scan flags {s['raw_p05']} ticker-by-month cells at p < 0.05 across {s['tests']} tests, "
+           f"{cmp} the {s['expected_by_chance']} expected by chance, and {s['n_fdr']} "
+           f"{'survives' if s['n_fdr'] == 1 else 'survive'} a 10% false discovery rate. Stripping the two-session "
+           f"earnings window from each asks how many of the rest are an earnings date wearing a calendar costume."]
+    idx = [c for c in cells if c["kind"] == "index"]
+    if idx:
+        names = ", ".join(f"{c['ticker']} in {c['month']}" for c in idx)
+        out.append(f"{s['n_index']} of the {s['raw_p05']} are the S&P 500 or a sector ETF ({names}), with no "
+                   f"single company reporting, so there is nothing to strip; {s['n_single']} are single stocks.")
+    no_rep = [c for c in cells if c.get("verdict") == "no_report"]
+    if no_rep:
+        names = ", ".join(f"{c['ticker']} in {c['month']} ({pct(c['cell_mean'])}, {pv(c['cell_p'])})" for c in no_rep)
+        plural = s["n_no_report"] != 1
+        out.append(f"{s['n_no_report']} single-stock cell{'s' if plural else ''} {'do' if plural else 'does'} not "
+                   f"sit on any earnings report that month, so the edge cannot be an earnings date: {names}.")
+    decomp = [c for c in cells if c["kind"] == "single" and c["n_report_years"] > 0]
+    one = s["n_decomp"] == 1
+    if decomp and s["n_earnings"]:
+        out.append(f"Of the {s['n_decomp']} single-stock cell{'' if one else 's'} that "
+                   f"{'contains' if one else 'do contain'} a report, {s['n_earnings']} "
+                   f"{'loses' if s['n_earnings'] == 1 else 'lose'} the p < 0.05 edge once the two report sessions "
+                   f"come out: the apparent monthly effect was the earnings date, not the calendar.")
+        top = max((c for c in decomp if c["verdict"] == "earnings"), key=lambda c: abs(c["total"]["mean"]))
+        out.append(f"{top['ticker']} in {top['month']}: {pct(top['total']['mean'])} over the month "
+                   f"({pv(top['total']['p'])}), but {pct(top['rest']['mean'])} ({pv(top['rest']['p'])}) outside the "
+                   f"report window, with the two report sessions carrying {pct(top['earn']['mean'])} "
+                   f"({pv(top['earn']['p'])}).")
+    elif decomp:
+        out.append(f"None of the {s['n_decomp']} single-stock cell{'' if one else 's'} with a report "
+                   f"{'loses' if one else 'lose'} significance when the report window is stripped, so the earnings "
+                   f"date does not explain {'it' if one else 'them'}.")
+    surv = [c for c in decomp if c["verdict"] == "survives"]
+    if surv:
+        names = ", ".join(f"{c['ticker']} in {c['month']} ({pct(c['rest']['mean'])} outside the window, "
+                          f"{pv(c['rest']['p'])})" for c in surv)
+        out.append(f"{s['n_survives']} keep{'s' if s['n_survives'] == 1 else ''} a reliable rest-of-month "
+                   f"return: {names}.")
+    if decomp:
+        if s["n_rest_fdr"]:
+            tail = (f"{s['n_rest_fdr']} rest-of-month return{' survives' if s['n_rest_fdr'] == 1 else 's survive'} a "
+                    f"10% false discovery rate across the {s['n_decomp']} decomposed "
+                    f"cell{'s' if s['n_decomp'] != 1 else ''}, a calendar effect that outlasts its earnings date.")
+        else:
+            tail = (f"No rest-of-month return survives a 10% false discovery rate across the {s['n_decomp']} "
+                    f"decomposed cell{'s' if s['n_decomp'] != 1 else ''}, so no calendar effect here outlasts its "
+                    f"earnings date.")
+        out.append(tail + " In sample.")
+    else:
+        out.append("No single-stock cell sits on a report in its flagged month, so there is no earnings window to "
+                   "strip here. In sample.")
+    return out
+
+
 def holiday_lines(r: dict) -> list[str]:
     us, ca = r["us"]["windows"], r["ca"]["windows"]
     out = [f"US retailers, {r['us']['n']} ticker-years. " + " ".join([
@@ -359,11 +416,13 @@ def robustness_lines(r: dict) -> list[str]:
     return out
 
 
-LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines, "holiday": holiday_lines,
+LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
+         "earnings_vs_calendar": earnings_vs_calendar_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
-IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "holiday": ["img_us", "img_ca"],
+IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
+        "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
         "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
         "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],

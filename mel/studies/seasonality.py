@@ -29,9 +29,9 @@ def monthly_excess(px: pd.DataFrame, today: pd.Timestamp | None = None) -> pd.Da
     return ex
 
 
-def run() -> dict:
-    px = prices(list(UNIVERSE), start="2005-12-01")
-    ex = monthly_excess(px)
+def scan(ex: pd.DataFrame) -> list[dict]:
+    """One cell per ticker-month: the SPY-relative monthly excess, its t-test, and the beat share.
+    The earnings-vs-calendar study reuses this so both read the same 156 cells from one path."""
     cells = []
     for tk in UNIVERSE:
         for mo in range(1, 13):
@@ -39,6 +39,13 @@ def run() -> dict:
             t, p = tstat(x)
             cells.append({"ticker": tk, "month": MONTHS[mo - 1], "mean": float(np.mean(x)) if len(x) else np.nan,
                           "t": t, "p": p, "n": int(len(x)), "beat_share": float((x > 0).mean()) if len(x) else np.nan})
+    return cells
+
+
+def run() -> dict:
+    px = prices(list(UNIVERSE), start="2005-12-01")
+    ex = monthly_excess(px)
+    cells = scan(ex)
     for c, keep in zip(cells, bh([c["p"] for c in cells], q=0.10)):
         c["survives_fdr"] = bool(keep)
     raw = sum(1 for c in cells if c["p"] < 0.05)

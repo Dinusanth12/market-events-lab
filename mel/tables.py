@@ -79,6 +79,34 @@ def plnt_november(r: dict) -> list[dict]:
              "rows": rows}]
 
 
+_EVC_FLAG = {"earnings": "earnings", "survives": "calendar", "no_report": "no report", "index": "index"}
+_EVC_NOTE = {"earnings": "significant over the month, but not once the two report sessions are stripped",
+             "survives": "still significant outside the report window",
+             "no_report": "no earnings report in this month, so nothing to strip",
+             "index": "the S&P 500 or a sector ETF, so no single company to report"}
+
+
+def earnings_vs_calendar(r: dict) -> list[dict]:
+    cells = r["cells"]
+    summary = [row(f"{c['ticker']} in {c['month']}",
+                   {"mean": c["cell_mean"], "p": c["cell_p"], "n": c["cell_n"], "beat_share": c.get("cell_beat")},
+                   flag=_EVC_FLAG.get(c["verdict"]), note=_EVC_NOTE.get(c["verdict"]))
+               for c in cells]
+    tabs = [{"caption": "Every cell study 1 flags at p < 0.05, and whether an earnings date explains it. "
+                        "Click a header to sort.", "rows": summary, "sort": True}]
+    split = [c for c in cells if c["kind"] == "single" and c["n_report_years"] > 0]
+    if split:
+        rows = []
+        for c in split:
+            tag = f"{c['ticker']} {c['month']}"
+            rows += [row(f"{tag}: full month", c["total"]),
+                     row(f"{tag}: outside the report window", c["rest"]),
+                     row(f"{tag}: the two report sessions", c["earn"])]
+        tabs.append({"caption": "The report-window split for each single-stock cell that reports that month",
+                     "rows": rows})
+    return tabs
+
+
 def holiday(r: dict) -> list[dict]:
     us, ca = r["us"]["windows"], r["ca"]["windows"]
     return [
@@ -207,7 +235,8 @@ def robustness(r: dict) -> list[dict]:
     ]
 
 
-BUILD = {"seasonality": seasonality, "plnt_november": plnt_november, "holiday": holiday,
+BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
+         "earnings_vs_calendar": earnings_vs_calendar, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "turn_of_year": turn_of_year,
          "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone,
          "robustness": robustness}
