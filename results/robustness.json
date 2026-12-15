@@ -169,8 +169,8 @@
      -0.02902,
      -0.006809
     ],
-    "p_placebo": 0.002,
-    "placebo_mean": 0.001139,
+    "p_placebo": 0.001,
+    "placebo_mean": 0.001194,
     "n": 114
    },
    "live": true,

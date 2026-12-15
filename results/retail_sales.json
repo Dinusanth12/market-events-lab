@@ -4,77 +4,79 @@
  "data_through": "2026-12-14",
  "etf": "XRT",
  "coverage": {
-  "n": 77,
-  "span": "2019-12-01 to 2026-10-01",
-  "release_span": "2020-01-16 to 2026-11-17",
-  "n_scheduled": 83,
+  "n": 79,
+  "span": "2019-10-01 to 2026-10-01",
+  "release_span": "2019-11-15 to 2026-11-17",
+  "n_scheduled": 85,
   "n_offschedule": 6
  },
  "mature_events": 24,
  "mature": true,
- "n": 77,
+ "n": 79,
  "windows": {
   "day0": {
    "window": [
     0,
     0
    ],
-   "caar": 0.001332,
-   "t": 0.886953,
-   "p": 0.377902,
-   "t_bmp": 1.345962,
-   "p_bmp": 0.182316,
-   "positive_share": 0.545455,
-   "p_sign": 0.494382,
+   "caar": 0.001098,
+   "t": 0.739102,
+   "p": 0.462064,
+   "t_bmp": 1.11792,
+   "p_bmp": 0.267033,
+   "positive_share": 0.544304,
+   "p_sign": 0.499897,
    "ci90": [
-    -0.00112,
-    0.003822
+    -0.001334,
+    0.003612
    ],
-   "p_placebo": 0.584,
-   "placebo_mean": 0.002423
+   "p_placebo": 0.392,
+   "placebo_mean": 0.002521
   },
   "day0_1": {
    "window": [
     0,
     1
    ],
-   "caar": 0.001112,
-   "t": 0.548254,
-   "p": 0.585124,
-   "t_bmp": 0.884708,
-   "p_bmp": 0.379104,
-   "positive_share": 0.506494,
+   "caar": 0.000781,
+   "t": 0.38928,
+   "p": 0.69813,
+   "t_bmp": 0.65328,
+   "p_bmp": 0.515497,
+   "positive_share": 0.506329,
    "p_sign": 1.0,
    "ci90": [
-    -0.002162,
-    0.004417
+    -0.002438,
+    0.004096
    ],
-   "p_placebo": 0.559,
-   "placebo_mean": 9.6e-05
+   "p_placebo": 0.948,
+   "placebo_mean": 0.000695
   }
  },
  "reg": {
   "day0": {
-   "n": 77,
-   "slope": 0.000995,
-   "corr": 0.16172,
-   "p": 0.159978,
-   "p_placebo": 0.163,
+   "n": 79,
+   "slope": 0.000985,
+   "corr": 0.157628,
+   "p": 0.165324,
+   "p_placebo": 0.18,
    "hit_rate": 0.555556,
    "n_strong": 18
   },
   "day0_1": {
-   "n": 77,
-   "slope": 0.001432,
-   "corr": 0.172296,
-   "p": 0.134031,
-   "p_placebo": 0.143,
+   "n": 79,
+   "slope": 0.001417,
+   "corr": 0.167961,
+   "p": 0.138978,
+   "p_placebo": 0.148,
    "hit_rate": 0.555556,
    "n_strong": 18
   }
  },
  "scatter": {
   "z": [
+   -0.0731,
+   -0.08,
    0.0583,
    -0.2801,
    -2.0243,
@@ -154,6 +156,8 @@
    -0.4586
   ],
   "car": [
+   0.003045,
+   -0.018849,
    0.004183,
    -0.003492,
    -0.00893,
@@ -236,11 +240,11 @@
  "img_scatter": "docs/img/retail_sales_scatter.png",
  "img_path": "docs/img/retail_sales_path.png",
  "lines": [
-  "Census advance retail sales vs XRT, 77 monthly releases 2020-01-16 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.",
-  "6 of the 83 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.",
-  "Average release-day reaction: +0.1% (p = 0.58 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.",
-  "Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.16, p = 0.16 cross-sectional, p = 0.16 against a shuffled-surprise null, n=77); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.",
+  "Census advance retail sales vs XRT, 79 monthly releases 2019-11-15 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.",
+  "6 of the 85 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.",
+  "Average release-day reaction: +0.1% (p = 0.39 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.",
+  "Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.16, p = 0.17 cross-sectional, p = 0.18 against a shuffled-surprise null, n=79); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.",
   "On the 18 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 56% of the time.",
-  "Through day 0 to 1 the slope is +0.1% (p = 0.14), so the next session is not a reliable extension."
+  "Through day 0 to 1 the slope is +0.1% (p = 0.15), so the next session is not a reliable extension."
  ]
 }
