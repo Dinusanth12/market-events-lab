@@ -79,6 +79,26 @@ def plnt_november(r: dict) -> list[dict]:
              "rows": rows}]
 
 
+def plnt_quarters(r: dict) -> list[dict]:
+    rows = []
+    for q in r["quarters"]:
+        note = (f"mean EPS surprise {q['mean_surprise']:+.1f}%, beat {q['beat_share'] * 100:.0f}% of {q['n']}"
+                if q["mean_surprise"] == q["mean_surprise"] else None)
+        rows.append(row(q["label"], q, note=note, flag=("November" if q["is_nov"] else None)))
+    tabs = [{"caption": "Planet Fitness report-day reaction by quarter, day 0 to 1, market model vs the "
+                        "S&P 500. November is the Q3 report. Click a header to sort.", "rows": rows, "sort": True}]
+    sg, ag = r["signed"], r["absolute"]
+    gap = [row("November minus other quarters, signed", {"mean": sg["gap"], "p": sg["p"], "n": r["n_events"]},
+               note=f"{sg['nov_mean'] * 100:+.1f}% November vs {sg['rest_mean'] * 100:+.1f}% the rest, "
+                    f"{sg['n_nov']} vs {sg['n_rest']} reports, label-permutation p"),
+           row("November minus other quarters, absolute size", {"mean": ag["gap"], "p": ag["p"], "n": r["n_events"]},
+               note=f"{ag['nov_mean'] * 100:.1f}% November vs {ag['rest_mean'] * 100:.1f}% the rest, "
+                    f"label-permutation p")]
+    tabs.append({"caption": "Is November's reaction different from the other quarters'? A label permutation "
+                            "reshuffles which reports are the November ones.", "rows": gap})
+    return tabs
+
+
 _EVC_FLAG = {"earnings": "earnings", "survives": "calendar", "no_report": "no report", "index": "index"}
 _EVC_NOTE = {"earnings": "significant over the month, but not once the two report sessions are stripped",
              "survives": "still significant outside the report window",
@@ -236,7 +256,7 @@ def robustness(r: dict) -> list[dict]:
 
 
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
-         "earnings_vs_calendar": earnings_vs_calendar, "holiday": holiday,
+         "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "turn_of_year": turn_of_year,
          "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone,
          "robustness": robustness}

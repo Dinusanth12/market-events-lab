@@ -84,6 +84,49 @@ def plnt_november_lines(r: dict) -> list[str]:
     return out
 
 
+def plnt_quarters_lines(r: dict) -> list[str]:
+    qs = {q["q"]: q for q in r["quarters"]}
+    nov, sg, ag = qs["Q3"], r["signed"], r["absolute"]
+    gov = lambda q: q["p_placebo"] if q.get("p_placebo") is not None else q["p"]
+    out = [f"Planet Fitness reports its third quarter in November, the one cell study 1 flags. If every "
+           f"quarter's report moved the stock the same, that November edge would be only 'Planet Fitness "
+           f"reports in November'. Report-day reaction by quarter (day 0 to 1, market model vs the S&P 500), "
+           f"{r['span']}: " + "; ".join(
+               f"{q['label']} {pct(q['caar'])} (n={q['n']}, {pv(gov(q))})" for q in r["quarters"]) + "."]
+    pp = f"{sg['gap'] * 100:.1f}"
+    if real(sg["p"]) and sg["gap"] > 0:
+        out.append(f"November's reaction runs {pp} percentage points above the other quarters' "
+                   f"({pct(sg['nov_mean'])} vs {pct(sg['rest_mean'])}), and a label permutation that reshuffles "
+                   f"which reports are the November ones puts that gap past chance ({pv(sg['p'])}), so the "
+                   f"direction belongs to the Q3 report, not to every quarter.")
+    elif real(sg["p"]):
+        out.append(f"November's reaction ({pct(sg['nov_mean'])}) sits {pp} percentage points from the other "
+                   f"quarters' ({pct(sg['rest_mean'])}), a gap the label permutation flags ({pv(sg['p'])}) but "
+                   f"on the wrong side for a November premium.")
+    else:
+        out.append(f"November's reaction ({pct(sg['nov_mean'])}) against {pct(sg['rest_mean'])} for the other "
+                   f"quarters is a gap a label permutation cannot tell from chance ({pv(sg['p'])}), so no "
+                   f"quarter's direction stands apart.")
+    if real(ag["p"]) and ag["gap"] > 0:
+        out.append(f"By absolute size the Q3 report moves the stock {pct(ag['nov_mean'])} against "
+                   f"{pct(ag['rest_mean'])} for the average other quarter ({pv(ag['p'])}), so it is a bigger "
+                   f"news event, not just a report that happens to land in November.")
+    else:
+        out.append(f"By absolute size the Q3 report moves {pct(ag['nov_mean'])} against {pct(ag['rest_mean'])} "
+                   f"for the other quarters, a difference within chance ({pv(ag['p'])}), so November's report "
+                   f"is no larger a news event than any other quarter's.")
+    if real(sg["p"]) and sg["gap"] > 0:
+        out.append(f"Read: November is special in this sample, but as a run of beats, not a calendar catalyst. "
+                   f"Planet Fitness's Q3 reports beat {nov['beat_share'] * 100:.0f}% of the time "
+                   f"(mean surprise {nov['mean_surprise']:+.1f}% vs {r['rest_surprise']:+.1f}% elsewhere) and "
+                   f"all {nov['n']} were positive; the surprise is what moved the stock, and a surprise is not "
+                   f"knowable in advance. In sample.")
+    else:
+        out.append("Read: every quarter's report moves Planet Fitness about the same, so the November edge is "
+                   "only that a report lands in November. In sample.")
+    return out
+
+
 def earnings_vs_calendar_lines(r: dict) -> list[str]:
     s, cells = r["summary"], r["cells"]
     cmp = ("fewer than" if s["raw_p05"] < s["expected_by_chance"] - 0.5
@@ -417,11 +460,13 @@ def robustness_lines(r: dict) -> list[str]:
 
 
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
-         "earnings_vs_calendar": earnings_vs_calendar_lines, "holiday": holiday_lines,
+         "earnings_vs_calendar": earnings_vs_calendar_lines, "plnt_quarters": plnt_quarters_lines,
+         "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
+        "plnt_quarters": ["img"],
         "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
         "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],

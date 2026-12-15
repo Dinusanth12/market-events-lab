@@ -1,0 +1,41 @@
+# Planet Fitness (PLNT) non-Q3 quarterly earnings report dates, free yfinance earnings
+# feed (Ticker.get_earnings_dates). These are the fiscal Q4 (full-year, reported Feb-Mar),
+# Q1 (reported May) and Q2 (reported Aug-Sep) reports. The fiscal Q3 report lands in
+# Oct-Nov and lives in plnt_reports.csv; together the two files are PLNT's full report
+# calendar. Kept apart so each announcement date is committed exactly once.
+# Columns match plnt_reports.csv: after_close is true when the report hit at or after
+# 16:00 New York time (first trading reaction the next session), false for a pre-open
+# report (same-session reaction); surprise is the reported EPS surprise percent.
+# Committed because an announcement date is public calendar data, like the Fed dates:
+# it lets the quarter comparison rebuild with no network call.
+report_date,after_close,surprise
+2015-09-02,True,8.33
+2016-03-03,True,11.11
+2016-05-10,True,14.17
+2016-08-11,True,11.72
+2017-03-01,True,5.78
+2017-05-02,True,15.62
+2017-08-09,True,17.96
+2018-02-22,True,2.46
+2018-05-08,True,0.56
+2018-08-09,True,8.60
+2019-02-26,True,4.87
+2019-05-02,True,2.83
+2019-08-06,True,9.15
+2020-02-25,True,6.70
+2020-05-05,True,-53.60
+2020-08-04,True,-84.59
+2021-02-18,True,-23.91
+2021-05-06,True,-47.78
+2021-08-09,True,-8.64
+2022-02-24,False,0.44
+2022-05-10,False,17.76
+2022-08-09,False,0.23
+2023-02-23,False,11.64
+2023-05-04,False,-11.40
+2023-08-03,False,19.29
+2024-02-22,False,3.41
+2024-05-09,False,5.25
+2024-08-06,False,7.85
+2025-02-25,False,13.38
+2025-05-08,False,-4.10

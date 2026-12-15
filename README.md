@@ -45,7 +45,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-14 23:30 UTC from prices through 2026-12-11. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-15 19:11 UTC from prices through 2026-12-14. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -73,6 +73,15 @@ _Auto-generated 2026-12-14 23:30 UTC from prices through 2026-12-11. Every sente
 - No rest-of-month return survives a 10% false discovery rate across the 1 decomposed cell, so no calendar effect here outlasts its earnings date. In sample.
 
 ![Which seasonal edges are really earnings dates](docs/img/earnings_vs_calendar.png)
+
+### Is Planet Fitness's November report special, or is every quarter?
+
+- Planet Fitness reports its third quarter in November, the one cell study 1 flags. If every quarter's report moved the stock the same, that November edge would be only 'Planet Fitness reports in November'. Report-day reaction by quarter (day 0 to 1, market model vs the S&P 500), 2016-2026: Q4 report (Feb) -1.3% (n=9, p = 0.25); Q1 report (May) -1.6% (n=10, p = 0.17); Q2 report (Aug) -0.2% (n=9, p = 0.99); Q3 report (Nov) +11.5% (n=9, p < 0.001).
+- November's reaction runs 12.5 percentage points above the other quarters' (+11.5% vs -1.0%), and a label permutation that reshuffles which reports are the November ones puts that gap past chance (p < 0.001), so the direction belongs to the Q3 report, not to every quarter.
+- By absolute size the Q3 report moves the stock +11.5% against +5.8% for the average other quarter (p < 0.001), so it is a bigger news event, not just a report that happens to land in November.
+- Read: November is special in this sample, but as a run of beats, not a calendar catalyst. Planet Fitness's Q3 reports beat 89% of the time (mean surprise +4.1% vs -1.9% elsewhere) and all 9 were positive; the surprise is what moved the stock, and a surprise is not knowable in advance. In sample.
+
+![Is Planet Fitness's November report special, or is every quarter?](docs/img/plnt_quarters.png)
 
 ### Black Friday and Boxing Day
 
@@ -113,8 +122,8 @@ _Auto-generated 2026-12-14 23:30 UTC from prices through 2026-12-11. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.61 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
-- The five sessions after the window add +0.3% (p = 0.98), so the five sessions after the window look ordinary.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.62 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
 - Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
 - The next five January sessions add +0.2% (p = 0.52), so the rest of early January is no different from ordinary sessions.
 
@@ -131,23 +140,23 @@ _Auto-generated 2026-12-14 23:30 UTC from prices through 2026-12-11. Every sente
 
 ### Do retail-sales surprises move the retail sector?
 
-- Census advance retail sales vs XRT, 75 monthly releases 2020-03-17 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
-- 6 of the 81 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
-- Average release-day reaction: +0.1% (p = 0.57 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
-- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.16, p = 0.17 cross-sectional, p = 0.15 against a shuffled-surprise null, n=75); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
+- Census advance retail sales vs XRT, 77 monthly releases 2020-01-16 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- 6 of the 83 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
+- Average release-day reaction: +0.1% (p = 0.58 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
+- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.16, p = 0.16 cross-sectional, p = 0.16 against a shuffled-surprise null, n=77); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
 - On the 18 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 56% of the time.
-- Through day 0 to 1 the slope is +0.1% (p = 0.16), so the next session is not a reliable extension.
+- Through day 0 to 1 the slope is +0.1% (p = 0.14), so the next session is not a reliable extension.
 
 ![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_scatter.png)
 ![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_path.png)
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 43 days 2026-11-01 to 2026-12-13, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 223, Costco 70, Best Buy 49, McDonald's 163.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.71, n=120 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to -0.1% of abnormal return (correlation -0.08, p = 0.38 cross-sectional, p = 0.44 against a shuffled-tone null, n=115 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
-- On the 45 one-standard-deviation shocks, the next session moved the same way 47% of the time.
-- Preliminary and in-sample: 29 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- News tone from the GDELT GKG daily files, 44 days 2026-11-01 to 2026-12-14, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 222, Costco 70, Best Buy 49, McDonald's 164.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.77, n=125 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to -0.0% of abnormal return (correlation -0.01, p = 0.91 cross-sectional, p = 0.94 against a shuffled-tone null, n=120 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- On the 49 one-standard-deviation shocks, the next session moved the same way 49% of the time.
+- Preliminary and in-sample: 30 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, factormodel, gdelt, retail, stats, tables  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
-from mel.studies import fomc, prime_day, turn_of_year  # noqa: E402
+from mel.studies import fomc, plnt_quarters, prime_day, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
@@ -208,6 +208,54 @@ def test_decompose_month_survives_when_the_rest_of_the_month_also_pays():
     _, p_rest = stats.tstat(df["rest"].to_numpy())
     assert df["rest"].mean() > 0.05 and p_rest < 0.05
     assert classify(p_rest, int((df["n_win"] > 0).sum())) == "survives"
+
+
+def test_fiscal_quarter_maps_report_month_to_reported_quarter():
+    fq = plnt_quarters.fiscal_quarter
+    assert fq(pd.Timestamp("2024-02-22")) == "Q4"       # the full-year report lands in February
+    assert fq(pd.Timestamp("2016-03-03")) == "Q4"       # a March full-year report, still Q4
+    assert fq(pd.Timestamp("2024-05-09")) == "Q1"
+    assert fq(pd.Timestamp("2024-08-06")) == "Q2"
+    assert fq(pd.Timestamp("2015-09-02")) == "Q2"       # a September Q2 report
+    assert fq(pd.Timestamp("2024-11-07")) == "Q3"       # November, the study-1 cell
+    assert fq(pd.Timestamp("2016-10-26")) == "Q3"       # the October Q3 report groups with November
+
+
+def test_plnt_report_files_carry_each_date_once_and_split_on_q3():
+    # The two committed calendar files together are PLNT's full report calendar with no overlap, and
+    # the split is exactly fiscal Q3 (Oct-Nov) in plnt_reports.csv, everything else in the other file.
+    df = plnt_quarters.load_reports()
+    assert df["report_date"].is_unique
+    assert set(df["quarter"]) == {"Q1", "Q2", "Q3", "Q4"}
+    nov = pd.read_csv(plnt_quarters.EVENTS / "plnt_reports.csv", comment="#")
+    other = pd.read_csv(plnt_quarters.EVENTS / "plnt_other_reports.csv", comment="#")
+    nov["report_date"] = pd.to_datetime(nov["report_date"])
+    other["report_date"] = pd.to_datetime(other["report_date"])
+    assert all(plnt_quarters.fiscal_quarter(d) == "Q3" for d in nov["report_date"])
+    assert all(plnt_quarters.fiscal_quarter(d) != "Q3" for d in other["report_date"])
+    assert not (set(nov["report_date"]) & set(other["report_date"]))
+
+
+def test_label_permutation_flags_a_planted_quarter_gap():
+    # Forty report reactions that are noise, except the ten "November" ones react a planted +10% more.
+    # The label permutation should recover the gap and flag it, and find nothing when the November
+    # label is assigned to ordinary noise.
+    rng = np.random.default_rng(1)
+    n = 40
+    is_nov = np.zeros(n, dtype=bool)
+    is_nov[:10] = True
+    vals = rng.normal(0.0, 0.03, n)
+    vals[is_nov] += 0.10
+    out = plnt_quarters.label_permutation(vals, is_nov, draws=5000, seed=2)
+    assert out["n_nov"] == 10 and out["n_rest"] == 30
+    assert abs(out["gap"] - 0.10) < 0.03 and out["p"] < 0.01
+    assert out["nov_mean"] > out["rest_mean"]
+
+    null = plnt_quarters.label_permutation(rng.normal(0.0, 0.03, n), is_nov, draws=5000, seed=2)
+    assert null["p"] > 0.05                              # no plant, no gap
+
+    tiny = plnt_quarters.label_permutation([0.1, 0.2, 0.3], [True, False, False])
+    assert tiny["p"] != tiny["p"] and tiny["n_nov"] == 1  # too few to permute, NaN not a crash
 
 
 def test_scan_returns_one_cell_per_ticker_month():
