@@ -254,6 +254,20 @@ def fomc_lines(r: dict) -> list[str]:
     if spy_pre:
         out.append(f"Holding SPY only on the pre-decision session, about {r['per_year']:.0f} days a year, would have "
                    f"captured roughly {pct(r['annual_pre'])} a year in price return, in sample.")
+    e = r.get("eras")
+    if e:
+        ep, lp = e["pre"]["windows"]["pre"], e["post"]["windows"]["pre"]
+        ep_real, lp_real = real(ep["p_placebo"]) and ep["mean"] > 0, real(lp["p_placebo"]) and lp["mean"] > 0
+        era_tail = (f" So on daily closes the pre-FOMC equity drift is a vanished regime: reliable before "
+                    f"{e['split_year']}, not since." if ep_real and not lp_real else
+                    f" So the drift holds on both sides of {e['split_year']}." if ep_real and lp_real else
+                    f" Here the reliable session-before move is the later one, not the earlier." if lp_real else
+                    f" On daily closes neither era shows a reliable session-before drift, not even the earlier "
+                    f"window where the intraday effect was strongest.")
+        out.append(f"Split at {e['split_year']} (where the intraday effect was strongest early): the session before "
+                   f"the announcement earns {pct(ep['mean'])} over {e['pre']['span']} ({pv(ep['p_placebo'])}, "
+                   f"n={ep['n']}) and {pct(lp['mean'])} over {e['post']['span']} ({pv(lp['p_placebo'])}, "
+                   f"n={lp['n']})." + era_tail)
     tpre, tann = tlt["pre"], tlt["announce"]
     tlt_pre = real(tpre["p_placebo"])
     bond = (" So the pre-FOMC drift shows up in bonds too." if spy_pre and tlt_pre else
@@ -468,7 +482,8 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
         "plnt_quarters": ["img"],
         "holiday": ["img_us", "img_ca"],
-        "resolution": ["img_attention", "img_months"], "earnings": ["img"], "fomc": ["img_spy", "img_tlt"],
+        "resolution": ["img_attention", "img_months"], "earnings": ["img"],
+        "fomc": ["img_spy", "img_eras", "img_tlt"],
         "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
         "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}

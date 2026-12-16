@@ -172,10 +172,16 @@ def fomc(r: dict) -> list[dict]:
                 row("Announcement day, day 0", w["announce"]),
                 row("Through the decision, day minus 1 to 0", w["run"]),
                 row("Day after, day 1", w["post"])]
-    return [{"caption": f"SPY around {r['spy']['n']} scheduled Fed decisions, {r['span']}",
-             "rows": wr(r["spy"]["windows"])},
-            {"caption": f"Long Treasuries, TLT, around {r['tlt']['n']} of the same decisions",
-             "rows": wr(r["tlt"]["windows"])}]
+    tabs = [{"caption": f"SPY around {r['spy']['n']} scheduled Fed decisions, {r['span']}",
+             "rows": wr(r["spy"]["windows"])}]
+    e = r.get("eras")
+    if e:
+        tabs.append({"caption": f"The session before the decision, SPY split at {e['split_year']}",
+                     "rows": [row(f"{e['pre']['span']} ({e['pre']['n']} announcements)", e["pre"]["windows"]["pre"]),
+                              row(f"{e['post']['span']} ({e['post']['n']} announcements)", e["post"]["windows"]["pre"])]})
+    tabs.append({"caption": f"Long Treasuries, TLT, around {r['tlt']['n']} of the same decisions",
+                 "rows": wr(r["tlt"]["windows"])})
+    return tabs
 
 
 def turn_of_year(r: dict) -> list[dict]:

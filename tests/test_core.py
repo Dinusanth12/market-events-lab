@@ -276,6 +276,47 @@ def test_fomc_dates_are_clean():
     assert dt.date(2020, 3, 18) not in ds               # the cancelled March 2020 meeting is out
     assert dt.date(2025, 8, 22) not in ds               # a notation vote is not a scheduled decision
     assert len([d for d in ds if d.year == 2015]) == 8  # a normal year has eight scheduled meetings
+    assert dt.date(1994, 2, 4) in ds                    # the first-ever FOMC policy announcement
+    assert min(ds).year == 1994                         # sample now reaches back to 1994
+    assert len([d for d in ds if d.year == 1994]) == 8  # 1994 had eight scheduled meetings too
+    assert dt.date(2001, 9, 17) not in ds               # the post-9/11 intermeeting cut is unscheduled
+
+
+def test_fomc_era_split_isolates_a_vanished_drift():
+    # Pre-announcement bump of +0.4% planted only before the split year and nothing after it: the
+    # early era should flag the session-before window, the late era should look ordinary, and a
+    # shared ban list keeps every FOMC window out of both nulls.
+    rng = np.random.default_rng(5)
+    idx = pd.bdate_range("2000-01-03", periods=5200)      # about 2000 through 2020
+    r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    pos = list(range(200, len(idx) - 200, 45))
+    dates_ = [idx[p].date() for p in pos]
+    split = dt.date(2011, 1, 1)
+    for p in pos:
+        if idx[p].date() < split:
+            r.iloc[p - 1] += 0.004
+    pre = [d for d in dates_ if d < split]
+    post = [d for d in dates_ if d >= split]
+    pre_out = fomc.drift(r, pre, draws=1500, seed=1, ban=dates_)
+    post_out = fomc.drift(r, post, draws=1500, seed=1, ban=dates_)
+    assert pre_out["windows"]["pre"]["mean"] > 0.002 and pre_out["windows"]["pre"]["p_placebo"] < 0.05
+    assert post_out["windows"]["pre"]["p_placebo"] > 0.05
+
+    # ban defaults to the event dates, so a plain call is unchanged by the new parameter.
+    assert fomc.drift(r, pre, draws=500, seed=1)["n"] == fomc.drift(r, pre, draws=500, seed=1, ban=pre)["n"]
+
+
+def test_prices_tag_reads_its_own_cache_and_leaves_the_shared_one(tmp_path, monkeypatch):
+    # A tagged read hits {ticker}.{tag}.csv, so the pre-FOMC study's deep SPY history cannot change
+    # the shared SPY.csv every other study reads. A fresh cache file means no network call.
+    import mel.data as data
+    monkeypatch.setattr(data, "CACHE", tmp_path)
+    s = pd.Series([1.0, 2.0, 3.0], name="SPY",
+                  index=pd.to_datetime(["1994-02-04", "1994-02-07", "1994-02-08"]))
+    (tmp_path / "SPY.deep.csv").write_text(s.to_frame().to_csv())
+    got = data.prices(["SPY"], start="1994-01-01", tag="deep")
+    assert list(got.columns) == ["SPY"] and len(got) == 3
+    assert not (tmp_path / "SPY.csv").exists()
 
 
 def test_fomc_drift_finds_a_planted_pre_announcement_bump():

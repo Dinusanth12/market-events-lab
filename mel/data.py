@@ -43,12 +43,20 @@ def settled(s: pd.Series, now: pd.Timestamp | None = None) -> pd.Series:
     return s
 
 
-def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False) -> pd.DataFrame:
-    """Adjusted daily closes, one column per ticker (dates are the ticker's own trading days)."""
+def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False,
+           tag: str = "") -> pd.DataFrame:
+    """Adjusted daily closes, one column per ticker (dates are the ticker's own trading days).
+
+    `tag` gives a study its own cache file ({ticker}.{tag}.csv) instead of the shared {ticker}.csv.
+    The caches are keyed by ticker alone, so the earliest `start` any study requests sets how far
+    back the shared file reaches; a study that needs a deeper history (the pre-FOMC study back to
+    1994) takes a tagged cache so it cannot quietly change the sample every other study reads.
+    """
     CACHE.mkdir(parents=True, exist_ok=True)
+    suffix = f".{tag}" if tag else ""
     out, need = {}, []
     for t in tickers:
-        f = CACHE / f"{t}.csv"
+        f = CACHE / f"{t}{suffix}.csv"
         if f.exists() and not refresh and time.time() - f.stat().st_mtime < MAX_AGE_H * 3600:
             out[t] = _read(f)
         else:
@@ -62,7 +70,7 @@ def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False)
         except Exception:                           # network down: fall back to whatever is cached
             df = pd.DataFrame()
         for t in need:
-            f = CACHE / f"{t}.csv"
+            f = CACHE / f"{t}{suffix}.csv"
             if t in df.columns and df[t].notna().sum() > 50:
                 s = df[t].dropna()
                 s.index = pd.DatetimeIndex(s.index).tz_localize(None)
