@@ -45,7 +45,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-16 12:43 UTC from prices through 2026-12-14. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -142,10 +142,10 @@ _Auto-generated 2026-12-16 12:43 UTC from prices through 2026-12-14. Every sente
 
 ### Do retail-sales surprises move the retail sector?
 
-- Census advance retail sales vs XRT, 81 monthly releases 2019-09-13 to 2026-11-17. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
-- 6 of the 87 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
-- Average release-day reaction: +0.1% (p = 0.44 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
-- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.16, p = 0.16 cross-sectional, p = 0.17 against a shuffled-surprise null, n=81); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
+- Census advance retail sales vs XRT, 82 monthly releases 2019-08-15 to 2026-12-16. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- 6 of the 89 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
+- Average release-day reaction: +0.1% (p = 0.36 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
+- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.15, p = 0.18 cross-sectional, p = 0.18 against a shuffled-surprise null, n=82); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
 - On the 18 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 56% of the time.
 - Through day 0 to 1 the slope is +0.1% (p = 0.15), so the next session is not a reliable extension.
 
