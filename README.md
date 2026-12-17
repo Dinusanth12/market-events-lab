@@ -45,7 +45,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-17 23:32 UTC from prices through 2026-12-17. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -112,11 +112,11 @@ _Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sente
 
 ### The pre-FOMC drift
 
-- SPY, 262 scheduled Fed decisions, 1994-2026. The session before the announcement returns +0.1% on average (p = 0.20 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
+- SPY, 263 scheduled Fed decisions, 1994-2026. The session before the announcement returns +0.1% on average (p = 0.19 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
 - The announcement session itself returns +0.2% (p = 0.009). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
-- The two sessions through the decision earn +0.4% (p = 0.005, ahead in 61% of 262).
-- Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.08, n=136) and +0.0% over 2011-2026 (p = 0.98, n=126). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.
-- Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.19). Here the reliable pre-decision move is in bonds, not equities.
+- The two sessions through the decision earn +0.4% (p = 0.004, ahead in 62% of 263).
+- Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.08, n=136) and +0.0% over 2011-2026 (p = 0.95, n=127). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.
+- Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.17). Here the reliable pre-decision move is in bonds, not equities.
 
 ![The pre-FOMC drift](docs/img/fomc_spy.png)
 ![The pre-FOMC drift](docs/img/fomc_eras.png)
@@ -127,7 +127,7 @@ _Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sente
 - Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.62 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
 - The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
 - Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
-- The next five January sessions add +0.2% (p = 0.52), so the rest of early January is no different from ordinary sessions.
+- The next five January sessions add +0.2% (p = 0.51), so the rest of early January is no different from ordinary sessions.
 
 ![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
 ![Santa Claus rally and the turn of the year](docs/img/turn_small_cap.png)
@@ -142,10 +142,10 @@ _Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sente
 
 ### Do retail-sales surprises move the retail sector?
 
-- Census advance retail sales vs XRT, 82 monthly releases 2019-08-15 to 2026-12-16. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
-- 6 of the 89 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
-- Average release-day reaction: +0.1% (p = 0.36 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
-- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.15, p = 0.18 cross-sectional, p = 0.18 against a shuffled-surprise null, n=82); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
+- Census advance retail sales vs XRT, 84 monthly releases 2019-06-14 to 2026-12-16. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- 6 of the 91 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
+- Average release-day reaction: +0.1% (p = 0.37 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
+- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.15, p = 0.18 cross-sectional, p = 0.18 against a shuffled-surprise null, n=84); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
 - On the 18 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 56% of the time.
 - Through day 0 to 1 the slope is +0.1% (p = 0.15), so the next session is not a reliable extension.
 
@@ -154,11 +154,11 @@ _Auto-generated 2026-12-16 23:31 UTC from prices through 2026-12-14. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 45 days 2026-11-01 to 2026-12-15, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 221, Costco 71, Best Buy 48, McDonald's 163.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.77, n=125 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to -0.0% of abnormal return (correlation -0.01, p = 0.91 cross-sectional, p = 0.94 against a shuffled-tone null, n=120 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
-- On the 49 one-standard-deviation shocks, the next session moved the same way 49% of the time.
-- Preliminary and in-sample: 30 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- News tone from the GDELT GKG daily files, 46 days 2026-11-01 to 2026-12-16, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 222, Costco 71, Best Buy 48, McDonald's 163.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.01 (p = 0.89, n=135 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.00, p = 0.99 cross-sectional, p = 0.94 against a shuffled-tone null, n=135 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.
+- Preliminary and in-sample: 32 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)
