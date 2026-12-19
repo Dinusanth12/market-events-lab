@@ -279,6 +279,54 @@ def fomc_lines(r: dict) -> list[str]:
     return out
 
 
+def fomc_predict_lines(r: dict) -> list[str]:
+    g, gap, pooled, corr = r["groups"], r["gap"], r["pooled"], r["corr"]
+    cut, hold, hike = g["cut"], g["hold"], g["hike"]
+    c = r["counts"]
+    gname = {"cut": "cuts", "hold": "holds", "hike": "hikes"}
+    pooled_up = real(pooled["p"]) and pooled["mean"] > 0
+    lvl = ("rallies into the average decision" if pooled_up
+           else "sells off into the average decision" if real(pooled["p"])
+           else "shows no reliable move into the average decision")
+    out = [f"TLT, {r['n_events']} scheduled Fed decisions {r['span']} ({c['cut']} cuts, {c['hold']} holds, "
+           f"{c['hike']} hikes). The session before the announcement, long Treasuries {lvl}: "
+           f"{pct(pooled['mean'])} on average ({pv(pooled['p'])})."]
+    out.append(f"Split by what the Fed went on to do: {pct(cut['mean'])} before cuts ({pv(cut['p'])}, n={cut['n']}), "
+               f"{pct(hold['mean'])} before holds ({pv(hold['p'])}, n={hold['n']}), "
+               f"{pct(hike['mean'])} before hikes ({pv(hike['p'])}, n={hike['n']}).")
+    gap_pred = real(gap["p"]) and gap["diff"] > 0
+    if gap_pred:
+        tail = ("so the move leans the way the decision lands: bonds rally harder before cuts than before "
+                "hikes, and the pre-decision move carries directional information about the outcome.")
+    elif real(gap["p"]):
+        tail = ("a reliable gap, but the wrong way for a cut-predicting rally: Treasuries were firmer before "
+                "hikes in this sample.")
+    else:
+        tail = ("a gap a label permutation cannot tell from chance, so the move is about the same whatever the "
+                "Fed does.")
+    out.append(f"Cuts earn {pct(gap['cut_mean'])} and hikes {pct(gap['hike_mean'])} the day before, a gap of "
+               f"{gap['diff'] * 100:+.2f} points ({pv(gap['p'])} by a label permutation that reshuffles which "
+               f"decisions were cuts) - " + tail)
+    corr_real = real(corr["p"])
+    tie = ("dovish decisions see bigger pre-decision rallies" if corr_real and corr["rho"] > 0
+           else "hawkish decisions see bigger pre-decision rallies" if corr_real
+           else "the pre-decision move and how dovish the decision turned out are not reliably linked")
+    out.append(f"Across all {corr['n']} decisions the move correlates {corr['rho']:+.2f} with how dovish the "
+               f"outcome was ({pv(corr['p'])} against reshuffled labels); {tie}.")
+    best = max(("cut", "hold", "hike"), key=lambda k: g[k]["mean"])
+    if gap_pred:
+        out.append("Read: the pre-decision bond move leans toward the outcome, a rally that anticipates cuts. "
+                   "In sample.")
+    elif pooled_up:
+        out.append(f"Read: the pre-FOMC bond rally is a hedge into the event, not a forecast of the decision. "
+                   f"The move is largest before {gname[best]} and the cut-minus-hike gap is within chance, so "
+                   f"duration gets bid into the meeting whatever the Fed does. In sample.")
+    else:
+        out.append("Read: on daily closes the pre-decision bond move neither reliably rallies nor leans toward "
+                   "the decision on this sample. In sample.")
+    return out
+
+
 def turn_of_year_lines(r: dict) -> list[str]:
     s, t = r["santa"], r["turn"]
     sw, sa = s["windows"]["santa"], s["windows"]["after"]
@@ -477,6 +525,7 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "earnings_vs_calendar": earnings_vs_calendar_lines, "plnt_quarters": plnt_quarters_lines,
          "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
+         "fomc_predict": fomc_predict_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
@@ -484,6 +533,7 @@ IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar"
         "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"],
         "fomc": ["img_spy", "img_eras", "img_tlt"],
+        "fomc_predict": ["img_path", "img_bars"],
         "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
         "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, factormodel, gdelt, retail, stats, tables  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
-from mel.studies import fomc, plnt_quarters, prime_day, turn_of_year  # noqa: E402
+from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
@@ -340,6 +340,58 @@ def test_fomc_drift_finds_a_planted_pre_announcement_bump():
     flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
     null = fomc.drift(flat, dates_, draws=1500, seed=1)
     assert null["windows"]["pre"]["p_placebo"] > 0.05        # no bump, no signal
+
+
+def test_fomc_predict_classifies_decisions_from_the_target_step():
+    # A target-rate step series spliced DFEDTAR (single target) -> DFEDTARU (range upper bound) the way
+    # run() builds it: a cut across the splice, a hike, a hold and a later cut all read off the step,
+    # and a meeting past the last observation left unclassified rather than read as a phantom hold.
+    target = pd.Series({pd.Timestamp("2008-10-29"): 1.00, pd.Timestamp("2008-12-16"): 0.25,
+                        pd.Timestamp("2015-12-16"): 0.50, pd.Timestamp("2019-07-31"): 2.25,
+                        pd.Timestamp("2019-09-18"): 2.00, pd.Timestamp("2019-11-01"): 2.00}).sort_index()
+    meetings = [dt.date(2008, 12, 16), dt.date(2015, 12, 16), dt.date(2016, 3, 16),
+                dt.date(2019, 9, 18), dt.date(2025, 1, 1)]
+    dec = fomc_predict.classify_decisions(target, meetings)
+    assert dec[dt.date(2008, 12, 16)]["decision"] == "cut"    # 1.00 -> 0.25 across the splice
+    assert dec[dt.date(2015, 12, 16)]["decision"] == "hike"   # 0.25 -> 0.50
+    assert dec[dt.date(2016, 3, 16)]["decision"] == "hold"    # no change between meetings
+    assert dec[dt.date(2019, 9, 18)]["decision"] == "cut"     # 2.25 -> 2.00
+    assert dt.date(2025, 1, 1) not in dec                     # after-window runs past the data: no phantom hold
+
+
+def test_fomc_predict_recovers_a_planted_pre_decision_lean():
+    # Noise daily returns with a lean planted the session before each decision: bonds rally (+0.6%)
+    # before cuts and sell off (-0.6%) before hikes, holds left as noise. The cut-minus-hike label
+    # permutation should recover the gap and flag it, and the all-decisions correlation should be
+    # positive; pure noise should send both back to chance.
+    rng = np.random.default_rng(4)
+    idx = pd.bdate_range("2006-01-03", periods=3000)
+    r = pd.Series(rng.normal(0.0, 0.004, len(idx)), index=idx)
+    pos = list(range(100, len(idx) - 100, 40))
+    decisions = {}
+    for i, p in enumerate(pos):
+        lab = ["cut", "hike", "hold"][i % 3]
+        if lab == "cut":
+            r.iloc[p - 1] += 0.006
+        elif lab == "hike":
+            r.iloc[p - 1] -= 0.006
+        decisions[idx[p].date()] = {"decision": lab}
+    rows = fomc_predict.event_rows(r, decisions)
+    ch = [row for row in rows if row["decision"] in ("cut", "hike")]
+    gap = plnt_quarters.label_permutation(np.array([row["pre"] for row in ch]),
+                                          np.array([row["decision"] == "cut" for row in ch]),
+                                          draws=5000, seed=2)
+    assert gap["gap"] > 0.008 and gap["p"] < 0.01 and gap["nov_mean"] > gap["rest_mean"]
+    corr = fomc_predict._perm_corr(np.array([row["pre"] for row in rows]),
+                                   np.array([row["ease"] for row in rows]), draws=3000, seed=2)
+    assert corr["rho"] > 0 and corr["p"] < 0.05
+
+    flat = pd.Series(rng.normal(0.0, 0.004, len(idx)), index=idx)
+    ch0 = [row for row in fomc_predict.event_rows(flat, decisions) if row["decision"] in ("cut", "hike")]
+    null = plnt_quarters.label_permutation(np.array([row["pre"] for row in ch0]),
+                                           np.array([row["decision"] == "cut" for row in ch0]),
+                                           draws=5000, seed=2)
+    assert null["p"] > 0.05
 
 
 def test_path_test_finds_a_planted_window():

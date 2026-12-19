@@ -184,6 +184,25 @@ def fomc(r: dict) -> list[dict]:
     return tabs
 
 
+def fomc_predict(r: dict) -> list[dict]:
+    g, c = r["groups"], r["counts"]
+    pre = [row("Before cuts", g["cut"]), row("Before holds", g["hold"]), row("Before hikes", g["hike"]),
+           row("All decisions", r["pooled"])]
+    tabs = [{"caption": f"TLT the session before the decision (day -1), by what the Fed did, {r['span']} "
+                        f"({c['cut']} cuts, {c['hold']} holds, {c['hike']} hikes)", "rows": pre}]
+    gap, corr = r["gap"], r["corr"]
+    test = [row("Cuts minus hikes, day before", {"mean": gap["diff"], "p": gap["p"], "n": r["n_events"]},
+                note=f"{gap['cut_mean'] * 100:+.2f}% before cuts vs {gap['hike_mean'] * 100:+.2f}% before hikes, "
+                     f"{gap['n_cut']} vs {gap['n_hike']} decisions, label-permutation p"),
+            row("Move vs how dovish, correlation",
+                {"slope": corr["rho"], "p": corr["p"], "n": corr["n"]}, unit="corr",
+                note="correlation of the day-before move with the decision scored +1 cut, 0 hold, -1 hike; "
+                     "permutation p against reshuffled labels")]
+    tabs.append({"caption": "Does the pre-decision move lean toward the outcome? The cut-minus-hike gap and "
+                            "the correlation with how dovish the decision turned out.", "rows": test})
+    return tabs
+
+
 def turn_of_year(r: dict) -> list[dict]:
     s, t = r["santa"]["windows"], r["turn"]["windows"]
     return [
@@ -263,9 +282,9 @@ def robustness(r: dict) -> list[dict]:
 
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
          "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters, "holiday": holiday,
-         "resolution": resolution, "earnings": earnings, "fomc": fomc, "turn_of_year": turn_of_year,
-         "prime_day": prime_day, "retail_sales": retail_sales, "news_tone": news_tone,
-         "robustness": robustness}
+         "resolution": resolution, "earnings": earnings, "fomc": fomc, "fomc_predict": fomc_predict,
+         "turn_of_year": turn_of_year, "prime_day": prime_day, "retail_sales": retail_sales,
+         "news_tone": news_tone, "robustness": robustness}
 
 
 def build(result: dict) -> list[dict]:

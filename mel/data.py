@@ -83,6 +83,34 @@ def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False,
     return pd.DataFrame(out).sort_index()
 
 
+def fred_series(series_id: str, refresh: bool = False) -> pd.Series:
+    """A FRED series by its id, as a date-indexed Series, cached under data/cache/ and NOT committed.
+
+    FRED's public fredgraph.csv endpoint needs no key and returns the latest vintage, which is the
+    right choice for series that are never revised (a policy target rate, an index level). A study
+    that needs the number the market saw on a past date must use the vintage-aware ALFRED path in
+    mel/retail.py instead; this is the plain latest-value read, shared across studies.
+    """
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / f"fred_{series_id}.csv"
+    if f.exists() and not refresh and time.time() - f.stat().st_mtime < MAX_AGE_H * 3600:
+        return _read(f)
+    try:
+        req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
+                                     headers={"User-Agent": UA})
+        txt = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+        df = pd.read_csv(io.StringIO(txt))
+        df.columns = ["date", "val"]
+        df["date"] = pd.to_datetime(df["date"], errors="coerce")
+        df["val"] = pd.to_numeric(df["val"], errors="coerce")
+        s = df.dropna().set_index("date")["val"].sort_index()
+        s.name = series_id
+        s.to_frame().to_csv(f)
+        return s
+    except Exception:                               # offline or FRED unreachable: fall back to the cache
+        return _read(f) if f.exists() else pd.Series(dtype=float, name=series_id)
+
+
 def pageviews(article: str, start: str = "2015070100") -> pd.Series:
     """Monthly English Wikipedia pageviews by people (bots excluded), full months only."""
     ATTN.mkdir(parents=True, exist_ok=True)

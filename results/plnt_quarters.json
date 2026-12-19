@@ -12,20 +12,20 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.013349,
-   "p": 0.577157,
+   "p": 0.577158,
    "p_placebo": 0.246667,
    "positive_share": 0.444444,
    "window": [
     0,
     1
    ],
-   "drift_caar": -0.04058,
-   "drift_p": 0.261119,
+   "drift_caar": -0.040579,
+   "drift_p": 0.261121,
    "mean_surprise": 2.752222,
    "beat_share": 0.888889,
    "ci90": [
     -0.049208,
-    0.022335
+    0.022334
    ]
   },
   {
@@ -35,7 +35,7 @@
    "is_nov": false,
    "n": 10,
    "caar": -0.015682,
-   "p": 0.530688,
+   "p": 0.530687,
    "p_placebo": 0.167333,
    "positive_share": 0.5,
    "window": [
@@ -43,7 +43,7 @@
     1
    ],
    "drift_caar": 0.02087,
-   "drift_p": 0.408952,
+   "drift_p": 0.40895,
    "mean_surprise": -6.069,
    "beat_share": 0.6,
    "ci90": [
@@ -58,7 +58,7 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.001725,
-   "p": 0.937907,
+   "p": 0.937912,
    "p_placebo": 0.990667,
    "positive_share": 0.555556,
    "window": [
@@ -89,7 +89,7 @@
     1
    ],
    "drift_caar": 0.023665,
-   "drift_p": 0.413875,
+   "drift_p": 0.41387,
    "mean_surprise": 4.096667,
    "beat_share": 0.888889,
    "ci90": [

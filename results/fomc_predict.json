@@ -1,0 +1,134 @@
+{
+ "name": "fomc_predict",
+ "title": "Does the pre-FOMC bond rally predict the decision?",
+ "data_through": "2026-12-17",
+ "span": "2006-2026",
+ "n_events": 167,
+ "counts": {
+  "cut": 17,
+  "hold": 124,
+  "hike": 26
+ },
+ "pre_window": [
+  -1,
+  -1
+ ],
+ "groups": {
+  "cut": {
+   "mean": -0.000968,
+   "t": -0.433908,
+   "p": 0.670149,
+   "n": 17,
+   "beat_share": 0.647059,
+   "ci90": [
+    -0.004901,
+    0.002264
+   ],
+   "window": [
+    -1,
+    -1
+   ]
+  },
+  "hold": {
+   "mean": 0.002134,
+   "t": 2.780734,
+   "p": 0.006277,
+   "n": 124,
+   "beat_share": 0.596774,
+   "ci90": [
+    0.000893,
+    0.003421
+   ],
+   "window": [
+    -1,
+    -1
+   ]
+  },
+  "hike": {
+   "mean": 0.000422,
+   "t": 0.286145,
+   "p": 0.777125,
+   "n": 26,
+   "beat_share": 0.423077,
+   "ci90": [
+    -0.001866,
+    0.002914
+   ],
+   "window": [
+    -1,
+    -1
+   ]
+  }
+ },
+ "pooled": {
+  "mean": 0.001551,
+  "t": 2.364611,
+  "p": 0.019205,
+  "n": 167,
+  "beat_share": 0.57485,
+  "ci90": [
+   0.000491,
+   0.002659
+  ],
+  "window": [
+   -1,
+   -1
+  ]
+ },
+ "gap": {
+  "diff": -0.001391,
+  "cut_mean": -0.000968,
+  "hike_mean": 0.000422,
+  "n_cut": 17,
+  "n_hike": 26,
+  "p": 0.587671
+ },
+ "corr": {
+  "rho": -0.018927,
+  "p": 0.80551,
+  "n": 167
+ },
+ "path": {
+  "days": [
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0
+  ],
+  "cut": [
+   0.00212,
+   -0.002228,
+   -0.005208,
+   -0.003444,
+   -0.004412,
+   -0.002989
+  ],
+  "hold": [
+   -0.00146,
+   -0.001994,
+   -0.001228,
+   -0.001328,
+   0.000806,
+   0.001114
+  ],
+  "hike": [
+   9e-06,
+   -0.002327,
+   -0.002515,
+   -0.007761,
+   -0.007339,
+   -0.002422
+  ]
+ },
+ "img_path": "docs/img/fomc_predict_path.png",
+ "img_bars": "docs/img/fomc_predict_bars.png",
+ "lines": [
+  "TLT, 167 scheduled Fed decisions 2006-2026 (17 cuts, 124 holds, 26 hikes). The session before the announcement, long Treasuries rallies into the average decision: +0.2% on average (p = 0.02).",
+  "Split by what the Fed went on to do: -0.1% before cuts (p = 0.67, n=17), +0.2% before holds (p = 0.006, n=124), +0.0% before hikes (p = 0.78, n=26).",
+  "Cuts earn -0.1% and hikes +0.0% the day before, a gap of -0.14 points (p = 0.59 by a label permutation that reshuffles which decisions were cuts) - a gap a label permutation cannot tell from chance, so the move is about the same whatever the Fed does.",
+  "Across all 167 decisions the move correlates -0.02 with how dovish the outcome was (p = 0.81 against reshuffled labels); the pre-decision move and how dovish the decision turned out are not reliably linked.",
+  "Read: the pre-FOMC bond rally is a hedge into the event, not a forecast of the decision. The move is largest before holds and the cut-minus-hike gap is within chance, so duration gets bid into the meeting whatever the Fed does. In sample."
+ ]
+}
