@@ -1,5 +1,7 @@
 # Market Events Lab
 
+[![ci](https://github.com/Dinusanth12/market-events-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Dinusanth12/market-events-lab/actions/workflows/ci.yml)
+
 How do calendar events and news move stocks and ETFs? Do gym stocks rise when everyone signs up in
 January? Does Amazon pop on Black Friday? How hard does an earnings miss hit compared to a beat?
 
