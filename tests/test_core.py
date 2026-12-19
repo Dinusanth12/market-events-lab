@@ -283,9 +283,11 @@ def test_fomc_dates_are_clean():
 
 
 def test_fomc_era_split_isolates_a_vanished_drift():
-    # Pre-announcement bump of +0.4% planted only before the split year and nothing after it: the
-    # early era should flag the session-before window, the late era should look ordinary, and a
-    # shared ban list keeps every FOMC window out of both nulls.
+    # The pre-FOMC era split runs each era through randtest.path_test with ban= set to every FOMC
+    # date, so both eras are scored against the same event-free null pool. Pre-announcement bump of
+    # +0.4% planted only before the split year and nothing after it: the early era should flag the
+    # session-before window, the late era should look ordinary, and the shared ban keeps every FOMC
+    # window out of both nulls.
     rng = np.random.default_rng(5)
     idx = pd.bdate_range("2000-01-03", periods=5200)      # about 2000 through 2020
     r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
@@ -297,13 +299,14 @@ def test_fomc_era_split_isolates_a_vanished_drift():
             r.iloc[p - 1] += 0.004
     pre = [d for d in dates_ if d < split]
     post = [d for d in dates_ if d >= split]
-    pre_out = fomc.drift(r, pre, draws=1500, seed=1, ban=dates_)
-    post_out = fomc.drift(r, post, draws=1500, seed=1, ban=dates_)
+    pre_out = path_test(r, pre, fomc.OFFS, fomc.WINDOWS, draws=1500, seed=1, ban=dates_)
+    post_out = path_test(r, post, fomc.OFFS, fomc.WINDOWS, draws=1500, seed=1, ban=dates_)
     assert pre_out["windows"]["pre"]["mean"] > 0.002 and pre_out["windows"]["pre"]["p_placebo"] < 0.05
     assert post_out["windows"]["pre"]["p_placebo"] > 0.05
 
-    # ban defaults to the event dates, so a plain call is unchanged by the new parameter.
-    assert fomc.drift(r, pre, draws=500, seed=1)["n"] == fomc.drift(r, pre, draws=500, seed=1, ban=pre)["n"]
+    # ban defaults to the anchors, so a plain call is unchanged by the new parameter.
+    assert (path_test(r, pre, fomc.OFFS, fomc.WINDOWS, draws=500, seed=1)["n"]
+            == path_test(r, pre, fomc.OFFS, fomc.WINDOWS, draws=500, seed=1, ban=pre)["n"])
 
 
 def test_prices_tag_reads_its_own_cache_and_leaves_the_shared_one(tmp_path, monkeypatch):
@@ -319,10 +322,11 @@ def test_prices_tag_reads_its_own_cache_and_leaves_the_shared_one(tmp_path, monk
     assert not (tmp_path / "SPY.csv").exists()
 
 
-def test_fomc_drift_finds_a_planted_pre_announcement_bump():
-    # Pure-noise daily returns with a +0.4% bump planted on the session BEFORE each announcement.
-    # The "pre" window is exactly that session, so the randomization test should flag it and leave
-    # the announcement day and the day after looking ordinary.
+def test_fomc_windows_isolate_a_planted_pre_announcement_bump():
+    # The pre-FOMC study feeds its own OFFS/WINDOWS config through randtest.path_test. Pure-noise
+    # daily returns with a +0.4% bump planted on the session BEFORE each announcement: the "pre"
+    # window is exactly that session, so the randomization test should flag it and leave the
+    # announcement day and the day after looking ordinary.
     rng = np.random.default_rng(9)
     idx = pd.bdate_range("2000-01-03", periods=4000)
     r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
@@ -330,7 +334,7 @@ def test_fomc_drift_finds_a_planted_pre_announcement_bump():
     for p in pos:
         r.iloc[p - 1] += 0.004
     dates_ = [idx[p].date() for p in pos]
-    out = fomc.drift(r, dates_, draws=1500, seed=1)
+    out = path_test(r, dates_, fomc.OFFS, fomc.WINDOWS, draws=1500, seed=1)
     assert out["n"] == len(pos)
     assert len(out["caar_path"]) == 2 * fomc.WIN + 1 and len(out["placebo_band"]["lo"]) == 2 * fomc.WIN + 1
     pre = out["windows"]["pre"]
@@ -338,7 +342,7 @@ def test_fomc_drift_finds_a_planted_pre_announcement_bump():
     assert out["windows"]["post"]["p_placebo"] > 0.05        # nothing planted the day after
 
     flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
-    null = fomc.drift(flat, dates_, draws=1500, seed=1)
+    null = path_test(flat, dates_, fomc.OFFS, fomc.WINDOWS, draws=1500, seed=1)
     assert null["windows"]["pre"]["p_placebo"] > 0.05        # no bump, no signal
 
 

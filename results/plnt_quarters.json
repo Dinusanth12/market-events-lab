@@ -1,7 +1,7 @@
 {
  "name": "plnt_quarters",
  "title": "Is Planet Fitness's November report special, or is every quarter?",
- "data_through": "2026-12-17",
+ "data_through": "2026-12-18",
  "span": "2016-2026",
  "n_events": 37,
  "quarters": [
@@ -19,13 +19,13 @@
     0,
     1
    ],
-   "drift_caar": -0.040579,
+   "drift_caar": -0.04058,
    "drift_p": 0.261121,
    "mean_surprise": 2.752222,
    "beat_share": 0.888889,
    "ci90": [
     -0.049208,
-    0.022334
+    0.022335
    ]
   },
   {
@@ -35,7 +35,7 @@
    "is_nov": false,
    "n": 10,
    "caar": -0.015682,
-   "p": 0.530687,
+   "p": 0.530686,
    "p_placebo": 0.167333,
    "positive_share": 0.5,
    "window": [
@@ -43,12 +43,12 @@
     1
    ],
    "drift_caar": 0.02087,
-   "drift_p": 0.40895,
+   "drift_p": 0.408955,
    "mean_surprise": -6.069,
    "beat_share": 0.6,
    "ci90": [
     -0.054177,
-    0.019727
+    0.019726
    ]
   },
   {
@@ -58,7 +58,7 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.001725,
-   "p": 0.937912,
+   "p": 0.937904,
    "p_placebo": 0.990667,
    "positive_share": 0.555556,
    "window": [
@@ -66,11 +66,11 @@
     1
    ],
    "drift_caar": -0.032478,
-   "drift_p": 0.243542,
+   "drift_p": 0.243543,
    "mean_surprise": -2.047778,
    "beat_share": 0.777778,
    "ci90": [
-    -0.035013,
+    -0.035014,
     0.032627
    ]
   },
@@ -88,8 +88,8 @@
     0,
     1
    ],
-   "drift_caar": 0.023665,
-   "drift_p": 0.41387,
+   "drift_caar": 0.023666,
+   "drift_p": 0.413868,
    "mean_surprise": 4.096667,
    "beat_share": 0.888889,
    "ci90": [

@@ -45,7 +45,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-19 04:34 UTC from prices through 2026-12-17. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-19 12:40 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -165,11 +165,11 @@ _Auto-generated 2026-12-19 04:34 UTC from prices through 2026-12-17. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 47 days 2026-11-01 to 2026-12-17, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 224, Costco 70, Best Buy 47, McDonald's 162.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.01 (p = 0.91, n=140 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.00, p = 0.99 cross-sectional, p = 0.94 against a shuffled-tone null, n=135 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- News tone from the GDELT GKG daily files, 48 days 2026-11-01 to 2026-12-18, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 226, Costco 70, Best Buy 47, McDonald's 163.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.
-- Preliminary and in-sample: 33 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- Preliminary and in-sample: 34 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)

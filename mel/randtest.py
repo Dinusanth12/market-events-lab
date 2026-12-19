@@ -36,8 +36,13 @@ def _event_matrix(r: np.ndarray, positions, offsets: np.ndarray) -> np.ndarray:
 
 
 def path_test(returns: pd.Series, anchors: list, offsets, windows: dict[str, tuple[int, int]],
-              draws: int = 4000, seed: int = 11) -> dict:
-    """Event-time return path around each anchor date, with a randomization null from ordinary windows."""
+              draws: int = 4000, seed: int = 11, ban: list | None = None) -> dict:
+    """Event-time return path around each anchor date, with a randomization null from ordinary windows.
+
+    `ban` is the set of dates whose windows are kept out of the null pool; it defaults to the anchors
+    themselves. An era sub-sample passes the full date list here, so every era is tested against the
+    same event-free pool of ordinary sessions and the only thing that changes between eras is which
+    anchors are scored (the pre-FOMC era split relies on this)."""
     r = returns.to_numpy()
     idx = returns.index
     offs = np.array(sorted(offsets))
@@ -45,7 +50,8 @@ def path_test(returns: pd.Series, anchors: list, offsets, windows: dict[str, tup
     mat = _event_matrix(r, ev_pos, offs)
     out = {"n": int(len(mat)), "path_days": [int(o) for o in offs], "caar_path": [],
            "other_mean": float("nan"), "windows": {}}
-    banned = {p + o for p in ev_pos for o in range(int(offs[0]), int(offs[-1]) + 1)}
+    ban_pos = ev_pos if ban is None else [p for d in ban if (p := first_on_or_after(idx, d)) is not None]
+    banned = {p + o for p in ban_pos for o in range(int(offs[0]), int(offs[-1]) + 1)}
     pool = [p for p in range(max(0, -int(offs[0])), len(r) - int(offs[-1])) if p not in banned]
     null_mat = _event_matrix(r, pool, offs)
     if not len(mat) or not len(null_mat):

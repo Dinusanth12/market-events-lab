@@ -32,11 +32,11 @@ import pandas as pd
 from .. import charts
 from ..data import data_date, prices
 from ..dates import first_on_or_after
-from ..randtest import _cols, _event_matrix
-from ..stats import empirical_p, tstat
+from ..randtest import path_test
 
 DATES_CSV = Path(__file__).resolve().parent.parent.parent / "data" / "fomc_dates.csv"
 WIN = 5                                                      # event-time half-window for the chart
+OFFS = range(-WIN, WIN + 1)                                  # event-time grid passed to path_test
 WINDOWS = {"pre": (-1, -1), "announce": (0, 0), "run": (-1, 0), "post": (1, 1)}
 TICKERS = {"SPY": "the S&P 500 (SPY)", "TLT": "long Treasuries (TLT)"}
 # SPY goes back to the first FOMC announcements (February 1994) in its own deep cache; TLT (launched
@@ -58,43 +58,6 @@ def _returns(px: pd.DataFrame, ticker: str) -> pd.Series:
     return np.log(s).diff().dropna()
 
 
-def drift(returns: pd.Series, dates: list, draws: int = 4000, seed: int = 11,
-          ban: list | None = None) -> dict:
-    """Event-time return path around each date, with a randomization null from ordinary sessions.
-
-    `ban` is the set of dates whose windows are kept out of the null pool; it defaults to the event
-    dates. An era sub-sample passes the full date list here, so every era is tested against the same
-    FOMC-free pool of ordinary sessions and the only thing that changes between eras is the events."""
-    r = returns.to_numpy()
-    idx = returns.index
-    offsets = np.arange(-WIN, WIN + 1)
-    ev_pos = [p for d in dates if (p := first_on_or_after(idx, d)) is not None]
-    mat = _event_matrix(r, ev_pos, offsets)
-    out = {"n": int(len(mat)), "path_days": list(range(-WIN, WIN + 1)), "caar_path": [], "windows": {}}
-    ban_pos = ev_pos if ban is None else [p for d in ban if (p := first_on_or_after(idx, d)) is not None]
-    banned = {p + o for p in ban_pos for o in range(-WIN, WIN + 1)}
-    pool = [p for p in range(WIN, len(r) - WIN) if p not in banned]
-    null_mat = _event_matrix(r, pool, offsets)
-    if not len(mat) or not len(null_mat):
-        return out
-    out["caar_path"] = np.cumsum(mat.mean(axis=0)).tolist()
-    out["other_mean"] = float(null_mat[:, _cols(offsets, (0, 0))].mean())
-    rng = np.random.default_rng(seed)
-    pick = null_mat[rng.integers(0, len(null_mat), size=(draws, len(mat)))]   # draws x n x offsets
-    sims_path = np.cumsum(pick.mean(axis=1), axis=1)
-    out["placebo_band"] = {"lo": np.quantile(sims_path, 0.05, axis=0).tolist(),
-                           "hi": np.quantile(sims_path, 0.95, axis=0).tolist()}
-    for name, w in WINDOWS.items():
-        obs = mat[:, _cols(offsets, w)].sum(axis=1)
-        sims = pick[:, :, _cols(offsets, w)].sum(axis=2).mean(axis=1)
-        t, p = tstat(obs)
-        out["windows"][name] = {"window": list(w), "mean": float(obs.mean()), "t": t, "p": p,
-                                "p_placebo": empirical_p(float(obs.mean()), sims),
-                                "placebo_mean": float(sims.mean()), "n": int(len(obs)),
-                                "beat_share": float((obs > 0).mean())}
-    return out
-
-
 def _span(returns: pd.Series, dates: list) -> str:
     """Year range of the dates that land a full event window inside this return series."""
     idx = returns.index
@@ -108,7 +71,8 @@ def run() -> dict:
     spy_px = prices(["SPY"], start=STARTS["SPY"], tag="deep")     # isolated deep cache (data.prices)
     tlt_px = prices(["TLT"], start=STARTS["TLT"])
     spy_ret, tlt_ret = _returns(spy_px, "SPY"), _returns(tlt_px, "TLT")
-    legs = {"SPY": drift(spy_ret, dates), "TLT": drift(tlt_ret, dates)}
+    legs = {"SPY": path_test(spy_ret, dates, OFFS, WINDOWS),
+            "TLT": path_test(tlt_ret, dates, OFFS, WINDOWS)}
     spy = legs["SPY"]
     spy_idx = spy_ret.index
     used = [d for d in dates if (p := first_on_or_after(spy_idx, d)) is not None and WIN <= p < len(spy_idx) - WIN]
@@ -119,8 +83,8 @@ def run() -> dict:
     pre_dates = [d for d in dates if d.year < SPLIT_YEAR]
     post_dates = [d for d in dates if d.year >= SPLIT_YEAR]
     eras = {"split_year": SPLIT_YEAR,
-            "pre": {**drift(spy_ret, pre_dates, ban=dates), "span": _span(spy_ret, pre_dates)},
-            "post": {**drift(spy_ret, post_dates, ban=dates), "span": _span(spy_ret, post_dates)}}
+            "pre": {**path_test(spy_ret, pre_dates, OFFS, WINDOWS, ban=dates), "span": _span(spy_ret, pre_dates)},
+            "post": {**path_test(spy_ret, post_dates, OFFS, WINDOWS, ban=dates), "span": _span(spy_ret, post_dates)}}
     out = {"name": "fomc", "title": "The pre-FOMC drift", "data_through": data_date(spy_px),
            "n_events": spy["n"], "span": f"{years[0]}-{years[-1]}" if years else "n/a",
            "per_year": per_year, "spy": spy, "tlt": legs["TLT"], "eras": eras,

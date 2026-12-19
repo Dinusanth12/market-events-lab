@@ -10,57 +10,57 @@
   "MCD": "McDonald's"
  },
  "coverage": {
-  "n_days": 47,
-  "span": "2026-11-01 to 2026-12-17",
+  "n_days": 48,
+  "span": "2026-11-01 to 2026-12-18",
   "per_ticker": {
    "AMZN": {
-    "total": 3539,
-    "mean_per_day": 75.297872,
-    "days_with_news": 47
+    "total": 3663,
+    "mean_per_day": 76.3125,
+    "days_with_news": 48
    },
    "WMT": {
-    "total": 10523,
-    "mean_per_day": 223.893617,
-    "days_with_news": 47
+    "total": 10851,
+    "mean_per_day": 226.0625,
+    "days_with_news": 48
    },
    "COST": {
-    "total": 3308,
-    "mean_per_day": 70.382979,
-    "days_with_news": 47
+    "total": 3366,
+    "mean_per_day": 70.125,
+    "days_with_news": 48
    },
    "BBY": {
-    "total": 2208,
-    "mean_per_day": 46.978723,
-    "days_with_news": 47
+    "total": 2242,
+    "mean_per_day": 46.708333,
+    "days_with_news": 48
    },
    "MCD": {
-    "total": 7624,
-    "mean_per_day": 162.212766,
-    "days_with_news": 47
+    "total": 7847,
+    "mean_per_day": 163.479167,
+    "days_with_news": 48
    }
   }
  },
  "mature_days": 60,
  "mature": false,
- "trading_days": 33,
+ "trading_days": 34,
  "result": {
   "next": {
-   "n": 135,
-   "slope": 7e-06,
-   "corr": 0.000694,
-   "p": 0.993629,
-   "p_placebo": 0.941,
+   "n": 140,
+   "slope": 7.9e-05,
+   "corr": 0.007237,
+   "p": 0.932373,
+   "p_placebo": 0.944,
    "hit_rate": 0.480769,
    "n_shock": 52
   },
   "same": {
-   "n": 140,
-   "slope": -0.000115,
-   "corr": -0.010168,
-   "p": 0.905086,
-   "p_placebo": 0.918,
-   "hit_rate": 0.538462,
-   "n_shock": 52
+   "n": 145,
+   "slope": -0.00036,
+   "corr": -0.032326,
+   "p": 0.699502,
+   "p_placebo": 0.703,
+   "hit_rate": 0.518519,
+   "n_shock": 54
   },
   "n_names": 5,
   "scatter": {
@@ -92,6 +92,7 @@
     0.5377,
     0.0691,
     0.3887,
+    -0.8731,
     0.5884,
     -0.3187,
     1.7996,
@@ -119,6 +120,7 @@
     -0.6919,
     0.3867,
     -1.4018,
+    0.0873,
     -0.196,
     1.5237,
     1.0363,
@@ -146,6 +148,7 @@
     -0.8421,
     -2.1706,
     1.9804,
+    -0.4295,
     -0.1545,
     1.0625,
     0.2226,
@@ -173,6 +176,7 @@
     0.0622,
     -0.5119,
     -0.6778,
+    0.12,
     -0.9039,
     -1.882,
     0.0737,
@@ -199,7 +203,8 @@
     -1.002,
     -0.6579,
     0.1886,
-    0.24
+    0.24,
+    0.83
    ],
    "y": [
     0.020404,
@@ -229,6 +234,7 @@
     0.009552,
     -0.018057,
     -0.011513,
+    -0.002295,
     -0.001825,
     0.001728,
     0.003194,
@@ -256,6 +262,7 @@
     -0.020323,
     -0.007205,
     0.008522,
+    0.014658,
     -0.00111,
     0.021891,
     0.003173,
@@ -283,6 +290,7 @@
     -0.026879,
     0.003243,
     0.011535,
+    0.022926,
     -0.01974,
     0.003423,
     -0.01586,
@@ -310,6 +318,7 @@
     -0.019704,
     0.020209,
     -0.014844,
+    0.018772,
     0.003322,
     -0.025745,
     -0.003535,
@@ -336,17 +345,18 @@
     0.013829,
     -0.016134,
     -0.012487,
-    0.003144
+    0.003144,
+    0.011107
    ]
   }
  },
  "img_tone": "docs/img/news_tone_series.png",
  "img_scatter": "docs/img/news_tone_scatter.png",
  "lines": [
-  "News tone from the GDELT GKG daily files, 47 days 2026-11-01 to 2026-12-17, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 224, Costco 70, Best Buy 47, McDonald's 162.",
-  "Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.01 (p = 0.91, n=140 company-days).",
-  "Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.00, p = 0.99 cross-sectional, p = 0.94 against a shuffled-tone null, n=135 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.",
+  "News tone from the GDELT GKG daily files, 48 days 2026-11-01 to 2026-12-18, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 226, Costco 70, Best Buy 47, McDonald's 163.",
+  "Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).",
+  "Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.",
   "On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.",
-  "Preliminary and in-sample: 33 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh."
+  "Preliminary and in-sample: 34 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh."
  ]
 }
