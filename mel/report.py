@@ -327,10 +327,36 @@ def fomc_predict_lines(r: dict) -> list[str]:
     return out
 
 
+def _turn_tail(w: dict, label: str) -> str:
+    """One clause on a leg's turn-window result: a premium, a reliable reversal, or nothing."""
+    if real(w["p_placebo"]) and w["mean"] > 0:
+        return f"a real {label} premium at the turn"
+    if real(w["p_placebo"]):
+        return f"large caps, not {label}, reliably led at the turn here"
+    return f"no reliable {label} premium over an ordinary stretch"
+
+
+def _era_tail(pre: dict, post: dict, label: str, split: int) -> str:
+    """Did the leg's turn premium decay across split? Judged from each era's placebo p and sign."""
+    ep, lp = pre["windows"]["turn"], post["windows"]["turn"]
+    ep_up, lp_up = real(ep["p_placebo"]) and ep["mean"] > 0, real(lp["p_placebo"]) and lp["mean"] > 0
+    ep_real, lp_real = real(ep["p_placebo"]), real(lp["p_placebo"])
+    thin = f" The early era is only {ep['n']} turns, too few to read on its own." if ep["n"] < 6 else ""
+    if ep_up and not lp_up:
+        return f" So any {label} premium was an early-era thing and has faded since {split}." + thin
+    if ep_up and lp_up:
+        return f" So the {label} premium holds on both sides of {split}." + thin
+    if ep_real and not ep_up and not lp_real:
+        return (f" So far from a premium, {label} caps reliably lagged large caps at the turn before {split} "
+                f"and are indistinguishable from an ordinary stretch since." + thin)
+    if lp_up and not ep_up:
+        return f" Here the reliable {label} premium is the later era, not the earlier." + thin
+    return f" Neither era shows a reliable {label} premium at the turn." + thin
+
+
 def turn_of_year_lines(r: dict) -> list[str]:
-    s, t = r["santa"], r["turn"]
+    s, split = r["santa"], r["split_year"]
     sw, sa = s["windows"]["santa"], s["windows"]["after"]
-    tw, tr = t["windows"]["turn"], t["windows"]["rest"]
     santa_up = real(sw["p_placebo"]) and sw["mean"] > 0
     verdict = (" That beats an ordinary week and a half." if santa_up
                else " That reliable move is a negative one." if real(sw["p_placebo"])
@@ -343,22 +369,33 @@ def turn_of_year_lines(r: dict) -> list[str]:
             else " so the window gives some of it back after." if real(sa["p_placebo"])
             else " so the five sessions after the window look ordinary.")
     out.append(f"The five sessions after the window add {pct(sa['mean'])} ({pv(sa['p_placebo'])})," + cont)
-    turn_up = real(tw["p_placebo"]) and tw["mean"] > 0
-    tv = (" So the small-firm January premium is there at the turn." if turn_up
-          else " So large caps, not small, lead at the turn on this sample." if real(tw["p_placebo"])
-          else " So there is no reliable small-cap premium at the turn on this sample.")
-    out.append(f"Turn of the year, IWM minus SPY, {t['n']} turns, {r['span_turn']}. From the last December session "
-               f"through the first five of January, small caps beat large caps by {pct(tw['mean'])} "
-               f"({pv(tw['p_placebo'])} against random stretches, ahead in {tw['beat_share'] * 100:.0f}% of {tw['n']})." + tv)
-    if turn_up and not real(tr["p_placebo"]):
-        rest = "so the premium sits in the first days and does not keep building"
-    elif real(tr["p_placebo"]) and tr["mean"] > 0:
-        rest = "so small caps keep leading through mid-January"
-    elif real(tr["p_placebo"]):
-        rest = "so small caps give some of it back later in January"
+    out.append(f"Turn of the year, the last December session through the first five of January (day -1 to 4), small "
+               f"minus large and micro minus large, each against the same randomization null as the Santa window. "
+               f"The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the "
+               f"closer test.")
+    short = {"IWM": "small", "IWC": "micro"}
+    for leg in r["legs"]:
+        w = leg["full"]["windows"]["turn"]
+        lab = short.get(leg["ticker"], leg["ticker"])
+        out.append(f"{leg['label']} minus SPY, {leg['full']['n']} turns, {leg['span']}: {pct(w['mean'])} over the "
+                   f"turn window ({pv(w['p_placebo'])} against random stretches, ahead in {w['beat_share'] * 100:.0f}% "
+                   f"of {w['n']}), so {_turn_tail(w, lab)}.")
+    for leg in r["legs"]:
+        ep, lp = leg["pre"]["windows"]["turn"], leg["post"]["windows"]["turn"]
+        lab = short.get(leg["ticker"], leg["ticker"])
+        out.append(f"{leg['label']}, split at {split}: {pct(ep['mean'])} over {leg['pre']['span']} "
+                   f"({pv(ep['p_placebo'])}, n={ep['n']}) vs {pct(lp['mean'])} over {leg['post']['span']} "
+                   f"({pv(lp['p_placebo'])}, n={lp['n']})." + _era_tail(leg["pre"], leg["post"], lab, split))
+    any_premium = any(real(leg["full"]["windows"]["turn"]["p_placebo"]) and leg["full"]["windows"]["turn"]["mean"] > 0
+                      or real(leg["post"]["windows"]["turn"]["p_placebo"]) and leg["post"]["windows"]["turn"]["mean"] > 0
+                      for leg in r["legs"])
+    if any_premium:
+        out.append("Read: a small-firm turn-of-year premium is still measurable in these ETFs. In sample.")
     else:
-        rest = "so the rest of early January is no different from ordinary sessions"
-    out.append(f"The next five January sessions add {pct(tr['mean'])} ({pv(tr['p_placebo'])}), {rest}.")
+        out.append("Read: the small-firm turn-of-year premium does not survive in these tradeable ETFs. Neither the "
+                   "small-cap nor the micro-cap spread beats an ordinary stretch at the turn, in the full sample or "
+                   "since 2010; a once-real effect found in the smallest deciles decades ago is gone where it could "
+                   "actually be traded. In sample.")
     return out
 
 
@@ -534,7 +571,7 @@ IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar"
         "resolution": ["img_attention", "img_months"], "earnings": ["img"],
         "fomc": ["img_spy", "img_eras", "img_tlt"],
         "fomc_predict": ["img_path", "img_bars"],
-        "turn_of_year": ["img_santa", "img_turn"], "prime_day": ["img"],
+        "turn_of_year": ["img_santa", "img_turn", "img_eras"], "prime_day": ["img"],
         "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}
 

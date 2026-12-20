@@ -204,15 +204,25 @@ def fomc_predict(r: dict) -> list[dict]:
 
 
 def turn_of_year(r: dict) -> list[dict]:
-    s, t = r["santa"]["windows"], r["turn"]["windows"]
-    return [
+    s = r["santa"]["windows"]
+    tabs = [
         {"caption": f"SPY, Santa Claus window, {r['santa']['n']} years, {r['span_santa']}",
          "rows": [row("Santa window, last 5 December plus first 2 January sessions", s["santa"]),
                   row("The five sessions after", s["after"])]},
-        {"caption": f"Small caps less large caps, IWM minus SPY, {r['turn']['n']} turns, {r['span_turn']}",
-         "rows": [row("Turn window, last December session to day 4", t["turn"]),
-                  row("The next five January sessions", t["rest"])]},
     ]
+    split = r["split_year"]
+    for leg in r["legs"]:
+        f = leg["full"]["windows"]
+        tabs.append({
+            "caption": f"{leg['label']} less large caps, {leg['ticker']} minus SPY, "
+                       f"{leg['full']['n']} turns, {leg['span']}",
+            "rows": [row("Turn window, last December session to day 4", f["turn"]),
+                     row("The next five January sessions", f["rest"]),
+                     row(f"Turn window, before {split}", leg["pre"]["windows"]["turn"],
+                         note=f"the {leg['ticker']} spread over {leg['pre']['span']}"),
+                     row(f"Turn window, {split} on", leg["post"]["windows"]["turn"],
+                         note=f"the {leg['ticker']} spread over {leg['post']['span']}")]})
+    return tabs
 
 
 def prime_day(r: dict) -> list[dict]:

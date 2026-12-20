@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-19 12:40 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-20 12:47 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -139,11 +139,16 @@ _Auto-generated 2026-12-19 12:40 UTC from prices through 2026-12-18. Every sente
 
 - Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.62 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
 - The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
-- Turn of the year, IWM minus SPY, 21 turns, 2006-2026. From the last December session through the first five of January, small caps beat large caps by -0.1% (p = 0.91 against random stretches, ahead in 43% of 21). So there is no reliable small-cap premium at the turn on this sample.
-- The next five January sessions add +0.2% (p = 0.51), so the rest of early January is no different from ordinary sessions.
+- Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.
+- small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
+- micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.
+- small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.93, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.
+- micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.59, n=4) vs +0.2% over 2010-2026 (p = 0.59, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.
+- Read: the small-firm turn-of-year premium does not survive in these tradeable ETFs. Neither the small-cap nor the micro-cap spread beats an ordinary stretch at the turn, in the full sample or since 2010; a once-real effect found in the smallest deciles decades ago is gone where it could actually be traded. In sample.
 
 ![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
 ![Santa Claus rally and the turn of the year](docs/img/turn_small_cap.png)
+![Santa Claus rally and the turn of the year](docs/img/turn_eras.png)
 
 ### Amazon Prime Day
 
@@ -167,7 +172,7 @@ _Auto-generated 2026-12-19 12:40 UTC from prices through 2026-12-18. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 48 days 2026-11-01 to 2026-12-18, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 226, Costco 70, Best Buy 47, McDonald's 163.
+- News tone from the GDELT GKG daily files, 49 days 2026-11-01 to 2026-12-19, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 226, Costco 70, Best Buy 46, McDonald's 164.
 - Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).
 - Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.

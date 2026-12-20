@@ -438,6 +438,31 @@ def test_turn_of_year_anchors():
         assert pd.Timestamp(d) == jan[0]
 
 
+def test_turn_era_split_isolates_a_decayed_premium():
+    # The turn-of-year era split feeds each era through randtest.path_test with ban= set to every turn
+    # anchor, so the early and late eras share one event-free null pool (the pre-FOMC trick, on the
+    # turn-window config). A +1.2% small-minus-large bump planted on the first January session only
+    # before 2010: the early era should flag the turn window, the late era should look ordinary.
+    rng = np.random.default_rng(7)
+    idx = pd.bdate_range("2001-01-01", "2026-12-31")
+    spread = pd.Series(rng.normal(0.0, 0.004, len(idx)), index=idx)
+    anchors = turn_of_year.turn_anchors(idx)
+    split = turn_of_year.SPLIT_YEAR
+    for d in anchors:
+        if pd.Timestamp(d).year < split:
+            spread.iloc[idx.get_loc(pd.Timestamp(d))] += 0.012
+    pre = [d for d in anchors if pd.Timestamp(d).year < split]
+    post = [d for d in anchors if pd.Timestamp(d).year >= split]
+    pre_out = path_test(spread, pre, turn_of_year.TURN_OFFS, turn_of_year.TURN_WIN,
+                        draws=1500, seed=1, ban=anchors)
+    post_out = path_test(spread, post, turn_of_year.TURN_OFFS, turn_of_year.TURN_WIN,
+                         draws=1500, seed=1, ban=anchors)
+    tw = turn_of_year.TURN_WIN
+    assert "turn" in tw and tw["turn"] == (-1, 4)           # the config the finding rests on
+    assert pre_out["windows"]["turn"]["mean"] > 0.004 and pre_out["windows"]["turn"]["p_placebo"] < 0.05
+    assert post_out["windows"]["turn"]["p_placebo"] > 0.05
+
+
 def test_prime_day_dates_are_clean():
     ds = prime_day.load_prime_days()
     assert ds == sorted(set(ds))                        # sorted and de-duplicated
