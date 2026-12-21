@@ -1,11 +1,14 @@
 """Study 8: does Amazon's Prime Day move the stock, or is it already priced in?
 
 Prime Day is Amazon's engineered shopping holiday, announced weeks ahead and run every year since
-2015 (pushed to October in 2020 by the pandemic, moved to June in 2021, stretched to four days in
-2025). A pre-announced, recurring promotion is public information, so the efficient-market prior is
-no abnormal return. This is a market-model event study of AMZN against the S&P 500 around each Prime
-Day, with the same ordinary-session placebo null the holiday study uses, plus a basket of competing
-retailers (Walmart, Target, Best Buy, eBay) that launch rival sales the same week.
+2015 (pushed to October in 2020 by the pandemic, moved to June in 2021 and again in 2026, stretched
+to four days in 2025). Since 2022 Amazon also runs a second, fall sale in October (the Prime Early
+Access Sale in 2022, Prime Big Deal Days since). A pre-announced, recurring promotion is public
+information, so the efficient-market prior is no abnormal return. This is a market-model event study
+of AMZN against the S&P 500 around each sale, with the same ordinary-session placebo null the holiday
+study uses, plus a basket of competing retailers (Walmart, Target, Best Buy, eBay) that launch rival
+sales the same week. The flagship (summer) Prime Day and the fall Prime Big Deal Days are run as two
+separate event studies so the fall event is not pooled with a different promotion.
 
 Day 0 is the first trading session on or after the announced start date. Windows: the run-up
 (-5..-1), the event itself (0..1), and the three weeks after (2..10). Dates are committed in
@@ -30,9 +33,10 @@ PATH = (-10, 20)
 PLACEBO_MONTHS = [2, 3, 4, 5, 8, 9]
 
 
-def load_prime_days() -> list[dt.date]:
+def load_prime_days(season: str = "main") -> list[dt.date]:
+    """Committed sale start dates for one season: "main" (the flagship Prime Day) or "fall"."""
     df = pd.read_csv(ROOT / "data" / "events" / "prime_day.csv", parse_dates=["start"])
-    return sorted(df["start"].dt.date)
+    return sorted(df.loc[df["season"] == season, "start"].dt.date)
 
 
 def placebo_days(years: range) -> list[dt.date]:
@@ -40,18 +44,33 @@ def placebo_days(years: range) -> list[dt.date]:
     return [dt.date(y, m, 15) for y in years for m in PLACEBO_MONTHS]
 
 
-def run() -> dict:
-    px = prices([AMZN] + list(PEERS) + ["SPY"], start="2005-01-01")
-    days = [d for d in load_prime_days() if d <= px.index.max().date()]
-    years = range(min(d.year for d in days), max(d.year for d in days) + 1)
-    pool = placebo_days(years)
+def _season(px: pd.DataFrame, days: list[dt.date], pool: list[dt.date]) -> tuple[dict, dict]:
+    """The AMZN and rival-retailer event studies for one set of sale start dates."""
     amzn = event_study(px, "SPY", [(AMZN, d) for d in days], WIN, path=PATH, placebo_days=pool)
     peers = event_study(px, "SPY", [(t, d) for d in days for t in PEERS], WIN, path=PATH, placebo_days=pool)
+    return amzn, peers
+
+
+def run() -> dict:
+    px = prices([AMZN] + list(PEERS) + ["SPY"], start="2005-01-01")
+    last = px.index.max().date()
+    main = [d for d in load_prime_days("main") if d <= last]
+    fall = [d for d in load_prime_days("fall") if d <= last]
+    years = range(min(d.year for d in main), max(d.year for d in main) + 1)
+    pool = placebo_days(years)
+    a_main, p_main = _season(px, main, pool)
+    a_fall, p_fall = _season(px, fall, pool)
+    main_span = f"{min(d.year for d in main)}-{max(d.year for d in main)}"
+    fall_span = f"{min(d.year for d in fall)}-{max(d.year for d in fall)}"
     out = {"name": "prime_day", "title": "Amazon Prime Day", "data_through": data_date(px),
-           "span": f"{years.start}-{years.stop - 1}", "n_events": len(days),
-           "amzn": _strip(amzn), "peers": _strip(peers), "peer_names": list(PEERS.values()),
-           "per_ticker": _per_ticker(peers, "event")}
-    out["img"] = _chart(amzn, peers, out["span"])
+           "span": main_span, "n_events": len(main),
+           "amzn": _strip(a_main), "peers": _strip(p_main), "peer_names": list(PEERS.values()),
+           "per_ticker": _per_ticker(p_main, "event"),
+           "fall_span": fall_span, "fall_n": len(fall),
+           "fall_amzn": _strip(a_fall), "fall_peers": _strip(p_fall),
+           "fall_per_ticker": _per_ticker(p_fall, "event")}
+    out["img"] = _chart(a_main, p_main, main_span, "Prime Day", "prime_day.png")
+    out["img_fall"] = _chart(a_fall, p_fall, fall_span, "Prime Big Deal Days", "prime_day_fall.png")
     return out
 
 
@@ -68,7 +87,7 @@ def _per_ticker(r: dict, win: str) -> list[dict]:
             for k, v in g]
 
 
-def _chart(amzn: dict, peers: dict, span: str) -> str:
+def _chart(amzn: dict, peers: dict, span: str, event_name: str, fname: str) -> str:
     f, ax = charts.fig()
     days = amzn["path_days"]
     if "placebo_band" in amzn:
@@ -80,10 +99,11 @@ def _chart(amzn: dict, peers: dict, span: str) -> str:
                 label=f"rival retailers (n={peers['n']})")
     ax.axvline(0, color=charts.INK2, lw=0.8, ls=(0, (3, 3)))
     ax.axhline(0, color=charts.GRID, lw=1)
-    ax.set_xlabel("trading days from day 0 (first session on or after Prime Day's start)", color=charts.INK2, fontsize=9)
+    ax.set_xlabel(f"trading days from day 0 (first session on or after {event_name}'s start)", color=charts.INK2, fontsize=9)
     ax.set_ylabel("cumulative abnormal return (%)", color=charts.INK2, fontsize=9)
     ax.legend(frameon=False, fontsize=8.5, loc="upper left", labelcolor=charts.INK2)
-    charts.title(ax, "Amazon and rival retailers around Prime Day (day 0)",
-                 f"{amzn['n']} Prime Days, {span}. Market-model abnormal returns vs the S&P 500. "
+    plural = event_name if event_name.endswith("s") else event_name + "s"
+    charts.title(ax, f"Amazon and rival retailers around {event_name} (day 0)",
+                 f"{amzn['n']} {plural}, {span}. Market-model abnormal returns vs the S&P 500. "
                  "Shaded: 90% range on ordinary sessions.")
-    return charts.save(f, "prime_day.png")
+    return charts.save(f, fname)

@@ -225,21 +225,26 @@ def turn_of_year(r: dict) -> list[dict]:
     return tabs
 
 
-def prime_day(r: dict) -> list[dict]:
-    a, p = r["amzn"]["windows"], r["peers"]["windows"]
+def _prime_tables(amzn: dict, peers: dict, peer_names: list, per_ticker: list, label: str) -> list[dict]:
+    a, p = amzn["windows"], peers["windows"]
     tabs = [
-        {"caption": f"Amazon around {r['amzn']['n']} Prime Days, market model vs the S&P 500",
+        {"caption": f"Amazon around {amzn['n']} {label}, market model vs the S&P 500",
          "rows": [row("Run-up, five sessions before", a["run_up"]),
-                  row("Prime Day, day 0 to 1", a["event"]),
+                  row("The sale, day 0 to 1", a["event"]),
                   row("The three weeks after, day 2 to 20", a["after"])]},
-        {"caption": f"Rival retailers ({', '.join(r['peer_names'])}) vs the S&P 500, {r['peers']['n']} ticker-events",
-         "rows": [row("Run-up", p["run_up"]), row("Prime Day", p["event"]), row("After", p["after"])]},
+        {"caption": f"Rival retailers ({', '.join(peer_names)}) vs the S&P 500, {peers['n']} ticker-events",
+         "rows": [row("Run-up", p["run_up"]), row("The sale", p["event"]), row("After", p["after"])]},
     ]
-    pt = r.get("per_ticker")
-    if pt:
-        tabs.append({"caption": "Prime Day window average per retailer, day 0 to 1. Click a header to sort.",
-                     "rows": [row(c["ticker"], c) for c in pt], "sort": True})
+    if per_ticker:
+        tabs.append({"caption": f"{label} window average per retailer, day 0 to 1. Click a header to sort.",
+                     "rows": [row(c["ticker"], c) for c in per_ticker], "sort": True})
     return tabs
+
+
+def prime_day(r: dict) -> list[dict]:
+    return (_prime_tables(r["amzn"], r["peers"], r["peer_names"], r.get("per_ticker"), "summer Prime Days") +
+            _prime_tables(r["fall_amzn"], r["fall_peers"], r["peer_names"], r.get("fall_per_ticker"),
+                          "fall Prime Big Deal Days"))
 
 
 def retail_sales(r: dict) -> list[dict]:

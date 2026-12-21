@@ -464,12 +464,22 @@ def test_turn_era_split_isolates_a_decayed_premium():
 
 
 def test_prime_day_dates_are_clean():
-    ds = prime_day.load_prime_days()
+    ds = prime_day.load_prime_days()                    # the flagship (summer) Prime Day
     assert ds == sorted(set(ds))                        # sorted and de-duplicated
     assert all(d.weekday() < 5 for d in ds)             # Prime Day starts on a weekday
-    assert [d.year for d in ds] == list(range(2015, 2026))   # one per year, 2015 through 2025
+    assert [d.year for d in ds] == list(range(2015, 2027))   # one per year, 2015 through 2026
     assert dt.date(2020, 10, 13) in ds                  # the pandemic-delayed October Prime Day
     assert dt.date(2021, 6, 21) in ds                   # the June 2021 Prime Day
+    assert dt.date(2026, 6, 23) in ds                   # moved to June again in 2026
+
+
+def test_prime_day_fall_events_are_clean():
+    fall = prime_day.load_prime_days("fall")            # the second, fall sale (Prime Big Deal Days)
+    assert fall == sorted(set(fall))                    # sorted and de-duplicated
+    assert all(d.weekday() < 5 for d in fall)           # the fall sale starts on a weekday
+    assert all(d.month == 10 for d in fall)             # every fall event is in October
+    assert [d.year for d in fall] == list(range(2022, 2027))  # one per year since 2022
+    assert not (set(fall) & set(prime_day.load_prime_days("main")))  # the two seasons never overlap
 
 
 def test_prime_day_placebo_avoids_event_months():

@@ -405,18 +405,28 @@ def _pd_win(label: str, w: dict) -> str:
     return f"{label}: {pct(w['caar'])} ({pv(p)}), {tail}."
 
 
-def prime_day_lines(r: dict) -> list[str]:
-    a, p = r["amzn"]["windows"], r["peers"]["windows"]
-    out = [f"Amazon, {r['n_events']} Prime Days {r['span']}, market model vs the S&P 500. " + " ".join([
+def _pd_section(lead: str, n: int, span: str, amzn: dict, peers: dict, peer_names: list,
+                event_label: str) -> list[str]:
+    a, p = amzn["windows"], peers["windows"]
+    return [lead + f"Amazon, {n} events {span}, market model vs the S&P 500. " + " ".join([
         _pd_win("Run-up, the five sessions before", a["run_up"]),
-        _pd_win("Prime Day itself, day 0 to 1", a["event"]),
-        _pd_win("The three weeks after", a["after"])])]
-    out.append(f"Rival retailers ({', '.join(r['peer_names'])}), {r['peers']['n']} ticker-events vs the S&P 500. " +
-               " ".join([_pd_win("Run-up", p["run_up"]), _pd_win("Prime Day", p["event"]),
-                         _pd_win("After", p["after"])]))
-    lab = {"run_up": "run-up", "event": "Prime Day", "after": "aftermath"}
-    tested = [("Amazon's", r["amzn"]["n"], k, a[k]) for k in lab] + \
-             [("the rivals'", r["peers"]["n"], k, p[k]) for k in lab]
+        _pd_win(f"{event_label} itself, day 0 to 1", a["event"]),
+        _pd_win("The three weeks after", a["after"])]),
+        f"Rival retailers ({', '.join(peer_names)}), {peers['n']} ticker-events vs the S&P 500. " +
+        " ".join([_pd_win("Run-up", p["run_up"]), _pd_win(event_label, p["event"]), _pd_win("After", p["after"])])]
+
+
+def prime_day_lines(r: dict) -> list[str]:
+    out = _pd_section(f"Summer Prime Day, the flagship sale: ", r["n_events"], r["span"],
+                      r["amzn"], r["peers"], r["peer_names"], "Prime Day")
+    out += _pd_section("Fall Prime Big Deal Days, Amazon's second sale each October since 2022: ",
+                       r["fall_n"], r["fall_span"], r["fall_amzn"], r["fall_peers"], r["peer_names"], "The sale")
+    lab = {"run_up": "run-up", "event": "event window", "after": "aftermath"}
+    tested = []
+    for season, amzn, peers in (("summer Prime Day", r["amzn"], r["peers"]),
+                                ("fall Prime Big Deal Days", r["fall_amzn"], r["fall_peers"])):
+        tested += [(f"Amazon's {season}", amzn["n"], k, amzn["windows"][k]) for k in lab]
+        tested += [(f"the rivals' {season}", peers["n"], k, peers["windows"][k]) for k in lab]
     hits = [(who, n, k, w) for who, n, k, w in tested if real(w.get("p_placebo", w["p"]))]
     strong = [(who, n, k, w) for who, n, k, w in hits if real(w["p"])]
     if not hits:
@@ -425,16 +435,20 @@ def prime_day_lines(r: dict) -> list[str]:
     elif strong:
         where = ", ".join(f"{who} {lab[k]} ({pct(w['caar'])}, {pv(w.get('p_placebo', w['p']))})"
                           for who, n, k, w in strong)
+        many = len(strong) == 1 and len(tested) > len(strong)
+        tail = (f", though with {len(tested)} windows tested a single survivor is weak evidence" if many else "")
         out.append(f"Read: the abnormal move that survives both the placebo null and the cross-sectional t-test sits "
-                   f"in {where}; the event itself is otherwise priced in.")
+                   f"in {where}{tail}; the event itself is otherwise priced in for Amazon and its rivals.")
     else:
         who, n, k, w = hits[0]
         pos = int(round(w["positive_share"] * n))
-        out.append(f"Read: of the {len(tested)} windows tested, one clears the placebo null, {who} {lab[k]} at "
-                   f"{pv(w.get('p_placebo', w['p']))} ({pct(w['caar'])}); but the t-test on the same {n} events does "
-                   f"not ({pv(w['p'])}) and only {pos} of {n} were positive, so with {len(tested)} windows tested this "
-                   f"lone marginal hit is about what chance delivers. For Amazon and its rivals the event itself and "
-                   f"the days after are priced in.")
+        count = ("one window clears" if len(hits) == 1 else f"{len(hits)} windows clear")
+        lead_hit = ("the one that clears it, " if len(hits) == 1 else "the strongest, ")
+        out.append(f"Read: of the {len(tested)} windows tested, {count} the placebo null but none also clears the "
+                   f"cross-sectional t-test; {lead_hit}{who} {lab[k]}, is {pct(w['caar'])} at "
+                   f"{pv(w.get('p_placebo', w['p']))} on the placebo null yet only {pv(w['p'])} on the t-test, with "
+                   f"{pos} of {n} positive, so with {len(tested)} windows tested this is about what chance delivers. "
+                   f"For Amazon and its rivals the event itself and the days after are priced in.")
     return out
 
 
@@ -571,7 +585,7 @@ IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar"
         "resolution": ["img_attention", "img_months"], "earnings": ["img"],
         "fomc": ["img_spy", "img_eras", "img_tlt"],
         "fomc_predict": ["img_path", "img_bars"],
-        "turn_of_year": ["img_santa", "img_turn", "img_eras"], "prime_day": ["img"],
+        "turn_of_year": ["img_santa", "img_turn", "img_eras"], "prime_day": ["img", "img_fall"],
         "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}
 

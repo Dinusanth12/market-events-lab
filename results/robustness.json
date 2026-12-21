@@ -13,9 +13,9 @@
      1
     ],
     "caar": -0.045402,
-    "t": -6.474725,
+    "t": -6.474722,
     "p": 0.0,
-    "t_bmp": -6.890364,
+    "t_bmp": -6.890362,
     "p_bmp": 0.0,
     "positive_share": 0.226415,
     "p_sign": 0.0,
@@ -33,7 +33,7 @@
     "caar": -0.046876,
     "t": -6.707941,
     "p": 0.0,
-    "t_bmp": -7.077095,
+    "t_bmp": -7.077098,
     "p_bmp": 0.0,
     "positive_share": 0.228571,
     "p_sign": 0.0,
@@ -55,9 +55,9 @@
      1
     ],
     "caar": 0.01536,
-    "t": 4.260165,
+    "t": 4.260167,
     "p": 2.5e-05,
-    "t_bmp": 4.418461,
+    "t_bmp": 4.418458,
     "p_bmp": 1.2e-05,
     "positive_share": 0.574944,
     "p_sign": 0.001767,
@@ -73,9 +73,9 @@
      1
     ],
     "caar": 0.01542,
-    "t": 4.265621,
+    "t": 4.265624,
     "p": 2.4e-05,
-    "t_bmp": 4.395896,
+    "t_bmp": 4.395897,
     "p_bmp": 1.4e-05,
     "positive_share": 0.573034,
     "p_sign": 0.002377,
@@ -97,10 +97,10 @@
      20
     ],
     "caar": -0.003652,
-    "t": -1.050622,
-    "p": 0.294001,
-    "t_bmp": -1.576142,
-    "p_bmp": 0.115702,
+    "t": -1.050611,
+    "p": 0.294006,
+    "t_bmp": -1.576125,
+    "p_bmp": 0.115706,
     "positive_share": 0.449664,
     "p_sign": 0.037304,
     "ci90": [
@@ -115,9 +115,9 @@
      20
     ],
     "caar": -0.005342,
-    "t": -1.598027,
-    "p": 0.110748,
-    "t_bmp": -2.125806,
+    "t": -1.598024,
+    "p": 0.110749,
+    "t_bmp": -2.125804,
     "p_bmp": 0.034071,
     "positive_share": 0.435955,
     "p_sign": 0.007868,
@@ -139,9 +139,9 @@
      20
     ],
     "caar": -0.017835,
-    "t": -2.572907,
+    "t": -2.572911,
     "p": 0.01138,
-    "t_bmp": -2.727371,
+    "t_bmp": -2.727376,
     "p_bmp": 0.007404,
     "positive_share": 0.333333,
     "p_sign": 0.000475,
@@ -159,9 +159,9 @@
      20
     ],
     "caar": -0.01788,
-    "t": -2.640498,
+    "t": -2.640497,
     "p": 0.009449,
-    "t_bmp": -2.666725,
+    "t_bmp": -2.666723,
     "p_bmp": 0.008784,
     "positive_share": 0.359649,
     "p_sign": 0.003505,
@@ -169,8 +169,8 @@
      -0.02902,
      -0.006809
     ],
-    "p_placebo": 0.001,
-    "placebo_mean": 0.001089,
+    "p_placebo": 0.0,
+    "placebo_mean": 0.001229,
     "n": 114
    },
    "live": true,
@@ -184,43 +184,43 @@
      -5,
      -1
     ],
-    "caar": 0.017109,
-    "t": 1.72663,
-    "p": 0.114938,
-    "t_bmp": 1.618045,
-    "p_bmp": 0.136723,
-    "positive_share": 0.727273,
-    "p_sign": 0.226562,
+    "caar": 0.012982,
+    "t": 1.305772,
+    "p": 0.218278,
+    "t_bmp": 1.226788,
+    "p_bmp": 0.245513,
+    "positive_share": 0.666667,
+    "p_sign": 0.387695,
     "ci90": [
-     0.000785,
-     0.03188
+     -0.002999,
+     0.027785
     ],
-    "p_placebo": 0.044,
-    "placebo_mean": 0.00225,
-    "n": 11
+    "p_placebo": 0.149,
+    "placebo_mean": 0.001653,
+    "n": 12
    },
    "ff": {
     "window": [
      -5,
      -1
     ],
-    "caar": 0.013208,
-    "t": 2.143492,
-    "p": 0.057694,
-    "t_bmp": 2.159632,
-    "p_bmp": 0.056144,
-    "positive_share": 0.818182,
-    "p_sign": 0.06543,
+    "caar": 0.009092,
+    "t": 1.304451,
+    "p": 0.218712,
+    "t_bmp": 1.404785,
+    "p_bmp": 0.187689,
+    "positive_share": 0.75,
+    "p_sign": 0.145996,
     "ci90": [
-     0.003003,
-     0.022514
+     -0.002175,
+     0.019525
     ],
-    "p_placebo": 0.112,
-    "placebo_mean": 0.000837,
-    "n": 11
+    "p_placebo": 0.263,
+    "placebo_mean": 0.000164,
+    "n": 12
    },
    "live": true,
-   "agree": false
+   "agree": true
   },
   {
    "label": "PLNT November report, day 0 to 1",
@@ -230,16 +230,16 @@
      0,
      1
     ],
-    "caar": 0.123694,
-    "t": 14.620679,
+    "caar": 0.123695,
+    "t": 14.620669,
     "p": 2e-06,
-    "t_bmp": 9.902907,
+    "t_bmp": 9.902912,
     "p_bmp": 2.3e-05,
     "positive_share": 1.0,
     "p_sign": 0.007812,
     "ci90": [
      0.109832,
-     0.135812
+     0.135813
     ],
     "p_placebo": 0.0,
     "placebo_mean": -0.001782,
@@ -270,12 +270,12 @@
   }
  ],
  "n_cases": 6,
- "n_agree": 5,
+ "n_agree": 6,
  "img": "docs/img/robustness.png",
  "lines": [
   "Every headline window is measured twice: against the one-factor market model (the stock less alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad market index plus the size and value factors) from Ken French's daily data, through 2026-10-30. The factor file lags the prices, so a few of the most recent events fall outside it and the three-factor counts run a little lower.",
-  "5 of 6 windows keep the same sign and the same 5% verdict under both benchmarks, so the benchmark changes the call on the rest.",
-  "Where the call changes: Prime Day run-up, day minus 5 to minus 1 (+1.7% market model p = 0.04, +1.3% three-factor p = 0.11).",
+  "6 of 6 windows keep the same sign and the same 5% verdict under both benchmarks.",
+  "No window changes its verdict, so these findings do not hinge on using the simple market model rather than a size- and value-adjusted benchmark.",
   "The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample."
  ]
 }
