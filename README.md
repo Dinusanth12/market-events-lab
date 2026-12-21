@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-20 12:47 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-21 12:43 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -152,11 +152,14 @@ _Auto-generated 2026-12-20 12:47 UTC from prices through 2026-12-18. Every sente
 
 ### Amazon Prime Day
 
-- Amazon, 11 Prime Days 2015-2025, market model vs the S&P 500. Run-up, the five sessions before: +1.7% (p = 0.04), stands out from an ordinary session. Prime Day itself, day 0 to 1: -0.3% (p = 0.56), no different from an ordinary session. The three weeks after: -0.3% (p = 0.79), no different from an ordinary session.
-- Rival retailers (Walmart, Target, Best Buy, eBay), 44 ticker-events vs the S&P 500. Run-up: -0.0% (p = 0.86), no different from an ordinary session. Prime Day: +0.7% (p = 0.20), no different from an ordinary session. After: +0.6% (p = 0.28), no different from an ordinary session.
-- Read: of the 6 windows tested, one clears the placebo null, Amazon's run-up at p = 0.04 (+1.7%); but the t-test on the same 11 events does not (p = 0.11) and only 8 of 11 were positive, so with 6 windows tested this lone marginal hit is about what chance delivers. For Amazon and its rivals the event itself and the days after are priced in.
+- Summer Prime Day, the flagship sale: Amazon, 12 events 2015-2026, market model vs the S&P 500. Run-up, the five sessions before: +1.3% (p = 0.15), no different from an ordinary session. Prime Day itself, day 0 to 1: -0.1% (p = 0.85), no different from an ordinary session. The three weeks after: -0.2% (p = 0.85), no different from an ordinary session.
+- Rival retailers (Walmart, Target, Best Buy, eBay), 48 ticker-events vs the S&P 500. Run-up: -0.3% (p = 0.61), no different from an ordinary session. Prime Day: +1.1% (p = 0.02), stands out from an ordinary session. After: +0.3% (p = 0.49), no different from an ordinary session.
+- Fall Prime Big Deal Days, Amazon's second sale each October since 2022: Amazon, 5 events 2022-2026, market model vs the S&P 500. Run-up, the five sessions before: -0.8% (p = 0.44), no different from an ordinary session. The sale itself, day 0 to 1: +1.4% (p = 0.18), no different from an ordinary session. The three weeks after: -0.1% (p = 0.97), no different from an ordinary session.
+- Rival retailers (Walmart, Target, Best Buy, eBay), 20 ticker-events vs the S&P 500. Run-up: -1.1% (p = 0.14), no different from an ordinary session. The sale: +0.5% (p = 0.66), no different from an ordinary session. After: +2.0% (p = 0.10), no different from an ordinary session.
+- Read: the abnormal move that survives both the placebo null and the cross-sectional t-test sits in the rivals' summer Prime Day event window (+1.1%, p = 0.02), though with 12 windows tested a single survivor is weak evidence; the event itself is otherwise priced in for Amazon and its rivals.
 
 ![Amazon Prime Day](docs/img/prime_day.png)
+![Amazon Prime Day](docs/img/prime_day_fall.png)
 
 ### Do retail-sales surprises move the retail sector?
 
@@ -172,7 +175,7 @@ _Auto-generated 2026-12-20 12:47 UTC from prices through 2026-12-18. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 49 days 2026-11-01 to 2026-12-19, for 5 consumer names. Articles a day on average: Amazon 76, Walmart 226, Costco 70, Best Buy 46, McDonald's 164.
+- News tone from the GDELT GKG daily files, 50 days 2026-11-01 to 2026-12-20, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 223, Costco 69, Best Buy 45, McDonald's 162.
 - Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).
 - Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.
@@ -184,8 +187,8 @@ _Auto-generated 2026-12-20 12:47 UTC from prices through 2026-12-18. Every sente
 ### Does the benchmark change the verdict?
 
 - Every headline window is measured twice: against the one-factor market model (the stock less alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad market index plus the size and value factors) from Ken French's daily data, through 2026-10-30. The factor file lags the prices, so a few of the most recent events fall outside it and the three-factor counts run a little lower.
-- 5 of 6 windows keep the same sign and the same 5% verdict under both benchmarks, so the benchmark changes the call on the rest.
-- Where the call changes: Prime Day run-up, day minus 5 to minus 1 (+1.7% market model p = 0.04, +1.3% three-factor p = 0.11).
+- 6 of 6 windows keep the same sign and the same 5% verdict under both benchmarks.
+- No window changes its verdict, so these findings do not hinge on using the simple market model rather than a size- and value-adjusted benchmark.
 - The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample.
 
 ![Does the benchmark change the verdict?](docs/img/robustness.png)
