@@ -613,7 +613,14 @@ def build() -> list[dict]:
     for study in ALL:
         r = _jsonable(study.run())
         r["lines"] = LINES[r["name"]](r)
-        (RESULTS / f"{r['name']}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+        path = RESULTS / f"{r['name']}.json"
+        if not tables.build(r):
+            # A run with no usable data (e.g. a macro print whose vintage panel could not be
+            # fetched) builds no table. Never let that empty result land in results/ and clobber a
+            # good file, or the committed-study test will fail on it. Drop any stale empty too.
+            path.unlink(missing_ok=True)
+            continue
+        path.write_text(json.dumps(r, indent=1), encoding="utf-8")
         results.append(r)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     _readme(results, stamp)
