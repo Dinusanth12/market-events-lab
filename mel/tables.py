@@ -247,11 +247,12 @@ def prime_day(r: dict) -> list[dict]:
                           "fall Prime Big Deal Days"))
 
 
-def retail_sales(r: dict) -> list[dict]:
+def macro_surprise(r: dict) -> list[dict]:
     tabs = []
     w = r.get("windows")
     if w:
-        tabs.append({"caption": f"XRT release-day abnormal return, {r.get('n', 0)} on-schedule releases",
+        tabs.append({"caption": f"{r.get('etf', '')} release-day abnormal return, "
+                                f"{r.get('n', 0)} on-schedule releases",
                      "rows": [row("Release day, day 0", w["day0"]),
                               row("Release day plus the next, day 0 to 1", w["day0_1"])]})
     reg = r.get("reg")
@@ -298,7 +299,8 @@ def robustness(r: dict) -> list[dict]:
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
          "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "fomc_predict": fomc_predict,
-         "turn_of_year": turn_of_year, "prime_day": prime_day, "retail_sales": retail_sales,
+         "turn_of_year": turn_of_year, "prime_day": prime_day,
+         "retail_sales": macro_surprise, "cpi": macro_surprise,
          "news_tone": news_tone, "robustness": robustness}
 
 

@@ -1,0 +1,30 @@
+{
+ "name": "cpi",
+ "title": "Do CPI inflation surprises move inflation-protected Treasuries?",
+ "headline": "CPI inflation",
+ "asset_label": "inflation-protected Treasuries",
+ "surprise_desc": "the month-over-month CPI growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise",
+ "data_through": "2026-12-21",
+ "etf": "TIP",
+ "coverage": {
+  "n": 0,
+  "span": "n/a",
+  "n_scheduled": 0,
+  "n_offschedule": 0
+ },
+ "mature_events": 24,
+ "mature": false,
+ "n": 0,
+ "windows": {},
+ "reg": {},
+ "scatter": {
+  "z": [],
+  "car": []
+ },
+ "img_scatter": "",
+ "img_path": "",
+ "lines": [
+  "CPI inflation vs TIP, 0 monthly releases. The surprise is the month-over-month CPI growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.",
+  "Still accumulating releases; the test needs about two years of prints."
+ ]
+}

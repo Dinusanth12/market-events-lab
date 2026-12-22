@@ -491,12 +491,14 @@ def news_tone_lines(r: dict) -> list[str]:
     return out
 
 
-def retail_sales_lines(r: dict) -> list[str]:
+def macro_surprise_lines(r: dict) -> list[str]:
+    """Shared release-day prose for the vintage-surprise studies (retail sales, CPI)."""
     cov = r["coverage"]
-    out = [f"Census advance retail sales vs {r['etf']}, {r.get('n', 0)} monthly releases "
-           f"{cov.get('release_span', cov.get('span', 'n/a'))}. The surprise is the advance month-over-month "
-           f"growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall "
-           f"Street consensus, so it is a noisier read on the true surprise."]
+    asset, headline = r.get("asset_label", "the sector"), r.get("headline", "the release")
+    span = cov.get("release_span", cov.get("span", "n/a"))
+    when = f" {span}" if span != "n/a" else ""
+    out = [f"{headline} vs {r['etf']}, {r.get('n', 0)} monthly releases{when}. "
+           f"The surprise is {r['surprise_desc']}."]
     off = cov.get("n_offschedule", 0)
     if off:
         out.append(f"{off} of the {cov.get('n_scheduled', 0)} months in the span had no release in the normal "
@@ -509,20 +511,20 @@ def retail_sales_lines(r: dict) -> list[str]:
     move = ("an abnormal move bigger than an ordinary session" if real(pm)
             else "no larger an average move than an ordinary session")
     out.append(f"Average release-day reaction: {pct(w['caar'])} ({pv(pm)} against ordinary sessions), so on "
-               f"average the sector shows {move}.")
+               f"average {asset} shows {move}.")
     rg = r["reg"]["day0"]
     sl, co, p, pp = rg["slope"], rg["corr"], rg["p"], rg["p_placebo"]
-    verdict = ("an upside surprise lifts the sector that day, so the print carries news the close had not "
+    verdict = (f"an upside surprise lifts {asset} that day, so the print carries news the close had not "
                "priced" if real(pp) and sl > 0 else
-               "an upside surprise drops the sector that day, a fade" if real(pp) else
+               f"an upside surprise drops {asset} that day, a fade" if real(pp) else
                "that slope cannot be told from zero, so the print is priced in or the model surprise is too "
                "noisy to read")
     out.append(f"Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to "
                f"{pct(sl)} of release-day abnormal return (correlation {co:.2f}, {pv(p)} cross-sectional, "
                f"{pv(pp)} against a shuffled-surprise null, n={rg['n']}); {verdict}.")
     if rg["n_strong"] >= 8 and rg["hit_rate"] == rg["hit_rate"]:
-        out.append(f"On the {rg['n_strong']} releases that surprised by a full standard deviation or more, the "
-                   f"sector moved the surprise's way {rg['hit_rate'] * 100:.0f}% of the time.")
+        out.append(f"On the {rg['n_strong']} releases that surprised by a full standard deviation or more, "
+                   f"{asset} moved the surprise's way {rg['hit_rate'] * 100:.0f}% of the time.")
     n1 = r["reg"]["day0_1"]
     tail = ("the move holds into the next session" if real(n1["p_placebo"]) and np.sign(n1["slope"]) == np.sign(sl)
             else "the next session is not a reliable extension")
@@ -577,7 +579,8 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "fomc_predict": fomc_predict_lines,
-         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines, "retail_sales": retail_sales_lines,
+         "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines,
+         "retail_sales": macro_surprise_lines, "cpi": macro_surprise_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
         "plnt_quarters": ["img"],
@@ -586,7 +589,8 @@ IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar"
         "fomc": ["img_spy", "img_eras", "img_tlt"],
         "fomc_predict": ["img_path", "img_bars"],
         "turn_of_year": ["img_santa", "img_turn", "img_eras"], "prime_day": ["img", "img_fall"],
-        "retail_sales": ["img_scatter", "img_path"], "news_tone": ["img_tone", "img_scatter"],
+        "retail_sales": ["img_scatter", "img_path"], "cpi": ["img_scatter", "img_path"],
+        "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}
 
 

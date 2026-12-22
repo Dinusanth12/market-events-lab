@@ -3,10 +3,15 @@
 One item per working session, top first. Each item ships with tests, regenerated results, and a
 JOURNAL.md entry. Check an item off by deleting it once it is live.
 
-1. **Other watched macro prints, same vintage-surprise engine.** `mel/retail.py` reads a model-based
-   surprise off the ALFRED as-of snapshot the market saw. Reuse it for CPI (vs regional banks or TIPS)
-   and the monthly jobs report (payrolls, vs SPY), each a release-day event study, so the retail-sales
-   study becomes one case of a general macro-surprise panel.
+1. **Add the monthly jobs report to the macro-surprise panel.** The vintage-surprise engine is now general
+   (`mel/macro.py`, a `Release` config + the shared `mel/studies/_macro_study.py`), with retail sales and
+   CPI as two cases. Add payrolls: a `Release(name="payrolls", series="PAYEMS", etf="SPY", transform=
+   "change", ...)` with the first-Friday release window (lo_day 1, hi_day 10). The "change" transform
+   (month-over-month level difference, the headline for a count series) already exists and is tested; the
+   open piece is the reacting asset. "vs SPY" cannot be SPY's own market model, so pick a leg the jobs
+   number moves relative to the market, the small-cap-minus-large (IWM) or cyclicals (XLI) tilt, or run
+   the broad reaction as a raw release-day return against the ordinary-session placebo band instead of a
+   market model. Wire it into the report the way cpi.py is.
 2. **A true consensus retail-sales surprise.** The current surprise is the advance growth minus its
    trailing-12-month pace, a model expectation that is noisier than a survey. If a free consensus
    forecast source turns up, add it and compare the reaction to the one the model surprise finds.
@@ -82,3 +87,8 @@ JOURNAL.md entry. Check an item off by deleting it once it is live.
     per-retailer table already splits the basket; test whether that pop is broad (most of Walmart, Target,
     Best Buy, eBay lean the same way) or carried by one name, so the one surviving effect among the dozen
     windows tested is shown to be a cross-section move rather than a single stock dressed up as a sector one.
+17. **A cross-release macro-surprise panel with multiple-testing control.** Once retail sales, CPI and
+    payrolls all run through `_macro_study`, pool their release-day surprise regressions into one panel and
+    report how many of the (release x window) slopes clear 0.05 against how many a false discovery rate
+    expects, so "data prints move their sector" rests on a panel verdict, not three separate in-sample
+    slopes read one at a time (the way the seasonality scan controls its 156 cells).
