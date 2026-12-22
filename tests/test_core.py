@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mel import dates, eventstudy, factormodel, gdelt, retail, stats, tables  # noqa: E402
+from mel import dates, eventstudy, factormodel, gdelt, macro, retail, stats, tables  # noqa: E402
 from mel.data import settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, turn_of_year  # noqa: E402
@@ -569,6 +569,40 @@ def test_retail_surprise_fields_from_one_vintage_snapshot():
     assert retail.surprise_fields(levels, M, lookback=20) is None      # not enough history
     flat = pd.Series([100.0] * 13 + [102.0], index=idx)                # a flat history, so zero spread
     assert retail.surprise_fields(flat, idx[-1]) is None               # no spread, no z-score
+
+
+def test_macro_change_transform_reads_a_level_jump_as_the_surprise():
+    # The generalized engine must read a count series (payrolls-style) as a month-over-month change, not a
+    # growth rate. A noisy trailing history of monthly changes, then an advance month with a known large
+    # jump: the "change" transform should recover that jump as the figure and flag it as an upside surprise,
+    # while the "growth" transform (which the retail/CPI configs use) would read the wrong figure.
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2024-11-01", periods=14, freq="MS")
+    changes = list(rng.normal(150.0, 30.0, 12)) + [450.0]          # thousands of jobs; last month spikes
+    lv = [150000.0]
+    for c in changes:
+        lv.append(lv[-1] + c)
+    levels = pd.Series(lv, index=idx)
+    M = idx[-1]
+    f = macro.surprise_fields(levels, M, transform="change")
+    assert f["n_hist"] == 12 and abs(f["adv_mom"] - 450.0) < 1e-6   # the advance figure is the level change
+    assert abs(f["surprise_pp"] - (f["adv_mom"] - f["exp_mom"])) < 1e-9
+    assert f["surprise_z"] > 2                                      # a clear upside surprise
+    g = macro.surprise_fields(levels, M, transform="growth")        # growth reads a tiny fraction, not 450
+    assert abs(g["adv_mom"]) < 0.01 and g["adv_mom"] != f["adv_mom"]
+
+
+def test_macro_release_configs_are_distinct_and_cover_cpi():
+    # The retail and CPI configs point at different FRED series and reacting assets but share the engine,
+    # each committing to its own data/<name>.csv so one print's history never overwrites another's.
+    assert macro.RETAIL.series == "RSAFS" and macro.CPI.series == "CPIAUCSL"
+    assert macro.RETAIL.etf != macro.CPI.etf
+    assert macro.RETAIL.csv.name == "retail_sales.csv" and macro.CPI.csv.name == "cpi.csv"
+    assert set(macro.RELEASES) == {"retail_sales", "cpi"}
+    # the retail facade delegates to the engine: same figure on the same snapshot.
+    idx = pd.date_range("2024-11-01", periods=14, freq="MS")
+    lv = pd.Series([100.0 * (1.003 ** i) for i in range(14)], index=idx)
+    assert retail.surprise_fields(lv, idx[-1]) == macro.surprise_fields(lv, idx[-1], transform="growth")
 
 
 def test_retail_surprise_regression_finds_a_planted_slope():

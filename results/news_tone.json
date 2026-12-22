@@ -1,7 +1,7 @@
 {
  "name": "news_tone",
  "title": "Does news tone predict tomorrow's return?",
- "data_through": "2026-12-18",
+ "data_through": "2026-12-21",
  "names": {
   "AMZN": "Amazon",
   "WMT": "Walmart",
@@ -10,57 +10,57 @@
   "MCD": "McDonald's"
  },
  "coverage": {
-  "n_days": 50,
-  "span": "2026-11-01 to 2026-12-20",
+  "n_days": 51,
+  "span": "2026-11-01 to 2026-12-21",
   "per_ticker": {
    "AMZN": {
-    "total": 3751,
-    "mean_per_day": 75.02,
-    "days_with_news": 50
+    "total": 3814,
+    "mean_per_day": 74.784314,
+    "days_with_news": 51
    },
    "WMT": {
-    "total": 11150,
-    "mean_per_day": 223.0,
-    "days_with_news": 50
+    "total": 11533,
+    "mean_per_day": 226.137255,
+    "days_with_news": 51
    },
    "COST": {
-    "total": 3442,
-    "mean_per_day": 68.84,
-    "days_with_news": 50
+    "total": 3499,
+    "mean_per_day": 68.607843,
+    "days_with_news": 51
    },
    "BBY": {
-    "total": 2263,
-    "mean_per_day": 45.26,
-    "days_with_news": 50
+    "total": 2276,
+    "mean_per_day": 44.627451,
+    "days_with_news": 51
    },
    "MCD": {
-    "total": 8076,
-    "mean_per_day": 161.52,
-    "days_with_news": 50
+    "total": 8152,
+    "mean_per_day": 159.843137,
+    "days_with_news": 51
    }
   }
  },
  "mature_days": 60,
  "mature": false,
- "trading_days": 34,
+ "trading_days": 35,
  "result": {
   "next": {
-   "n": 140,
-   "slope": 7.9e-05,
-   "corr": 0.007236,
-   "p": 0.932376,
-   "p_placebo": 0.944,
-   "hit_rate": 0.480769,
-   "n_shock": 52
+   "n": 145,
+   "slope": 0.000289,
+   "corr": 0.026385,
+   "p": 0.752745,
+   "p_placebo": 0.757,
+   "hit_rate": 0.5,
+   "n_shock": 54
   },
   "same": {
-   "n": 145,
-   "slope": -0.00036,
-   "corr": -0.032327,
-   "p": 0.699499,
-   "p_placebo": 0.703,
-   "hit_rate": 0.518519,
-   "n_shock": 54
+   "n": 150,
+   "slope": -0.000571,
+   "corr": -0.049801,
+   "p": 0.545039,
+   "p_placebo": 0.562,
+   "hit_rate": 0.509091,
+   "n_shock": 55
   },
   "n_names": 5,
   "scatter": {
@@ -93,6 +93,7 @@
     0.0691,
     0.3887,
     -0.8731,
+    3.5954,
     0.5884,
     -0.3187,
     1.7996,
@@ -121,6 +122,7 @@
     0.3867,
     -1.4018,
     0.0873,
+    -0.4978,
     -0.196,
     1.5237,
     1.0363,
@@ -149,6 +151,7 @@
     -2.1706,
     1.9804,
     -0.4295,
+    -2.4772,
     -0.1545,
     1.0625,
     0.2226,
@@ -177,6 +180,7 @@
     -0.5119,
     -0.6778,
     0.12,
+    0.045,
     -0.9039,
     -1.882,
     0.0737,
@@ -204,7 +208,8 @@
     -0.6579,
     0.1886,
     0.24,
-    0.83
+    0.83,
+    -0.8386
    ],
    "y": [
     0.020404,
@@ -235,6 +240,7 @@
     -0.018057,
     -0.011513,
     -0.002295,
+    0.011728,
     -0.001825,
     0.001728,
     0.003194,
@@ -263,6 +269,7 @@
     -0.007205,
     0.008522,
     0.014658,
+    -0.000982,
     -0.00111,
     0.021891,
     0.003173,
@@ -291,6 +298,7 @@
     0.003243,
     0.011535,
     0.022926,
+    -0.009497,
     -0.01974,
     0.003423,
     -0.01586,
@@ -319,6 +327,7 @@
     0.020209,
     -0.014844,
     0.018772,
+    -0.046305,
     0.003322,
     -0.025745,
     -0.003535,
@@ -346,17 +355,18 @@
     -0.016134,
     -0.012487,
     0.003144,
-    0.011107
+    0.011107,
+    -0.003032
    ]
   }
  },
  "img_tone": "docs/img/news_tone_series.png",
  "img_scatter": "docs/img/news_tone_scatter.png",
  "lines": [
-  "News tone from the GDELT GKG daily files, 50 days 2026-11-01 to 2026-12-20, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 223, Costco 69, Best Buy 45, McDonald's 162.",
-  "Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).",
-  "Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.",
-  "On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.",
-  "Preliminary and in-sample: 34 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh."
+  "News tone from the GDELT GKG daily files, 51 days 2026-11-01 to 2026-12-21, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 69, Best Buy 45, McDonald's 160.",
+  "Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.05 (p = 0.55, n=150 company-days).",
+  "Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.03, p = 0.75 cross-sectional, p = 0.76 against a shuffled-tone null, n=145 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.",
+  "On the 54 one-standard-deviation shocks, the next session moved the same way 50% of the time.",
+  "Preliminary and in-sample: 35 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh."
  ]
 }

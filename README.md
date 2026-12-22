@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-21 23:33 UTC from prices through 2026-12-18. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-22 12:52 UTC from prices through 2026-12-21. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -137,13 +137,13 @@ _Auto-generated 2026-12-21 23:33 UTC from prices through 2026-12-18. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.62 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.63 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
 - The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
 - Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.
-- small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
+- small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.20 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
 - micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.
-- small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.93, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.
-- micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.59, n=4) vs +0.2% over 2010-2026 (p = 0.59, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.
+- small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.92, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.
+- micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.60, n=4) vs +0.2% over 2010-2026 (p = 0.58, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.
 - Read: the small-firm turn-of-year premium does not survive in these tradeable ETFs. Neither the small-cap nor the micro-cap spread beats an ordinary stretch at the turn, in the full sample or since 2010; a once-real effect found in the smallest deciles decades ago is gone where it could actually be traded. In sample.
 
 ![Santa Claus rally and the turn of the year](docs/img/santa_spy.png)
@@ -161,25 +161,31 @@ _Auto-generated 2026-12-21 23:33 UTC from prices through 2026-12-18. Every sente
 ![Amazon Prime Day](docs/img/prime_day.png)
 ![Amazon Prime Day](docs/img/prime_day_fall.png)
 
-### Do retail-sales surprises move the retail sector?
+### Do Census advance retail sales surprises move the retail sector?
 
-- Census advance retail sales vs XRT, 86 monthly releases 2019-04-18 to 2026-12-16. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- Census advance retail sales vs XRT, 87 monthly releases 2019-04-18 to 2026-12-16. The surprise is the advance month-over-month growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
 - 6 of the 93 months in the span had no release in the normal mid-month window and are left out, so the sample is the on-schedule prints.
-- Average release-day reaction: +0.1% (p = 0.28 against ordinary sessions), so on average the sector shows no larger an average move than an ordinary session.
-- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.14, p = 0.19 cross-sectional, p = 0.19 against a shuffled-surprise null, n=86); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
-- On the 19 releases that surprised by a full standard deviation or more, the sector moved the surprise's way 53% of the time.
-- Through day 0 to 1 the slope is +0.1% (p = 0.19), so the next session is not a reliable extension.
+- Average release-day reaction: +0.1% (p = 0.27 against ordinary sessions), so on average the retail sector shows no larger an average move than an ordinary session.
+- Surprise vs reaction (the test): each one-standard-deviation upside surprise maps to +0.1% of release-day abnormal return (correlation 0.14, p = 0.19 cross-sectional, p = 0.20 against a shuffled-surprise null, n=87); that slope cannot be told from zero, so the print is priced in or the model surprise is too noisy to read.
+- On the 19 releases that surprised by a full standard deviation or more, the retail sector moved the surprise's way 53% of the time.
+- Through day 0 to 1 the slope is +0.1% (p = 0.17), so the next session is not a reliable extension.
 
-![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_scatter.png)
-![Do retail-sales surprises move the retail sector?](docs/img/retail_sales_path.png)
+![Do Census advance retail sales surprises move the retail sector?](docs/img/retail_sales_scatter.png)
+![Do Census advance retail sales surprises move the retail sector?](docs/img/retail_sales_path.png)
+
+### Do CPI inflation surprises move inflation-protected Treasuries?
+
+- CPI inflation vs TIP, 0 monthly releases. The surprise is the month-over-month CPI growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
+- Still accumulating releases; the test needs about two years of prints.
+
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 50 days 2026-11-01 to 2026-12-20, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 223, Costco 69, Best Buy 45, McDonald's 162.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.70, n=145 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.01, p = 0.93 cross-sectional, p = 0.94 against a shuffled-tone null, n=140 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
-- On the 52 one-standard-deviation shocks, the next session moved the same way 48% of the time.
-- Preliminary and in-sample: 34 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- News tone from the GDELT GKG daily files, 51 days 2026-11-01 to 2026-12-21, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 69, Best Buy 45, McDonald's 160.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.05 (p = 0.55, n=150 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.03, p = 0.75 cross-sectional, p = 0.76 against a shuffled-tone null, n=145 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- On the 54 one-standard-deviation shocks, the next session moved the same way 50% of the time.
+- Preliminary and in-sample: 35 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)
