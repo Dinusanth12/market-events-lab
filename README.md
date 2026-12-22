@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-22 12:52 UTC from prices through 2026-12-21. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-22 23:34 UTC from prices through 2026-12-21. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -172,12 +172,6 @@ _Auto-generated 2026-12-22 12:52 UTC from prices through 2026-12-21. Every sente
 
 ![Do Census advance retail sales surprises move the retail sector?](docs/img/retail_sales_scatter.png)
 ![Do Census advance retail sales surprises move the retail sector?](docs/img/retail_sales_path.png)
-
-### Do CPI inflation surprises move inflation-protected Treasuries?
-
-- CPI inflation vs TIP, 0 monthly releases. The surprise is the month-over-month CPI growth minus the trailing 12-month pace, standardized: a model-based expectation, not a Wall Street consensus, so it is a noisier read on the true surprise.
-- Still accumulating releases; the test needs about two years of prints.
-
 
 ### Does news tone predict tomorrow's return?
 
