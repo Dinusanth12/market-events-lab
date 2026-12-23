@@ -593,16 +593,31 @@ def test_macro_change_transform_reads_a_level_jump_as_the_surprise():
 
 
 def test_macro_release_configs_are_distinct_and_cover_cpi():
-    # The retail and CPI configs point at different FRED series and reacting assets but share the engine,
+    # The watched prints point at different FRED series and reacting assets but share the engine,
     # each committing to its own data/<name>.csv so one print's history never overwrites another's.
     assert macro.RETAIL.series == "RSAFS" and macro.CPI.series == "CPIAUCSL"
     assert macro.RETAIL.etf != macro.CPI.etf
     assert macro.RETAIL.csv.name == "retail_sales.csv" and macro.CPI.csv.name == "cpi.csv"
-    assert set(macro.RELEASES) == {"retail_sales", "cpi"}
+    assert set(macro.RELEASES) == {"retail_sales", "cpi", "payrolls"}
     # the retail facade delegates to the engine: same figure on the same snapshot.
     idx = pd.date_range("2024-11-01", periods=14, freq="MS")
     lv = pd.Series([100.0 * (1.003 ** i) for i in range(14)], index=idx)
     assert retail.surprise_fields(lv, idx[-1]) == macro.surprise_fields(lv, idx[-1], transform="growth")
+
+
+def test_payrolls_config_reacts_through_a_non_spy_leg_on_the_first_friday_window():
+    # Payrolls is a count series, so it must read a level change, not a growth rate.
+    p = macro.PAYROLLS
+    assert p.series == "PAYEMS" and p.transform == "change" and p.csv.name == "payrolls.csv"
+    # A market model cannot measure SPY against SPY, so the reacting leg is a different asset (the Russell
+    # 2000's abnormal return against SPY is the small-cap tilt). The leg and the benchmark must differ.
+    assert p.etf != p.market and p.market == "SPY"
+    # First-Friday release window (days 1-10), not the mid-month window retail and CPI use.
+    assert (p.lo_day, p.hi_day) == (1, 10) and p.lo_day < macro.RETAIL.lo_day
+    # The ordinary-session placebo anchors must sit clear of this release's own window (plus the +-3 path),
+    # or the null would borrow the release-day move it is meant to be compared against.
+    for d in p.placebo_anchor_days:
+        assert not (p.lo_day - 3 <= d <= p.hi_day + 3)
 
 
 def test_retail_surprise_regression_finds_a_planted_slope():

@@ -581,6 +581,7 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "fomc_predict": fomc_predict_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines,
          "retail_sales": macro_surprise_lines, "cpi": macro_surprise_lines,
+         "payrolls": macro_surprise_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
         "plnt_quarters": ["img"],
@@ -590,6 +591,7 @@ IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar"
         "fomc_predict": ["img_path", "img_bars"],
         "turn_of_year": ["img_santa", "img_turn", "img_eras"], "prime_day": ["img", "img_fall"],
         "retail_sales": ["img_scatter", "img_path"], "cpi": ["img_scatter", "img_path"],
+        "payrolls": ["img_scatter", "img_path"],
         "news_tone": ["img_tone", "img_scatter"],
         "robustness": ["img"]}
 

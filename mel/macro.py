@@ -59,6 +59,8 @@ class Release:
     lo_day: int = 7              # earliest day of the release month the print could land on
     hi_day: int = 24             # latest day of the normal release window
     widen_day: int = 28          # widen the upper bound once if the print is not out by hi_day
+    placebo_anchor_days: tuple[int, int] = (3, 27)  # month-days the ordinary-session null is built from;
+                                 # must sit clear of this release's own window, or the null borrows its move
 
     @property
     def csv(self) -> Path:
@@ -252,4 +254,15 @@ CPI = Release(
                    "true surprise"),
     transform="growth", lo_day=8, hi_day=20, widen_day=25)
 
-RELEASES = {r.name: r for r in (RETAIL, CPI)}
+PAYROLLS = Release(
+    name="payrolls", series="PAYEMS", etf="IWM",
+    headline="monthly jobs report", asset_label="small caps relative to the market",
+    surprise_desc=("the advance month-over-month change in nonfarm payrolls minus the trailing 12-month "
+                   "average monthly gain, standardized: a model-based expectation, not a Wall Street "
+                   "consensus, so it is a noisier read on the true surprise"),
+    transform="change", market="SPY", lo_day=1, hi_day=10, widen_day=14,
+    # The jobs report lands on the first Friday (days 1-7), so the usual early/late anchors (3, 27) would
+    # put a placebo window on top of the print; mid- and late-month sessions keep the null clear of it.
+    placebo_anchor_days=(15, 25))
+
+RELEASES = {r.name: r for r in (RETAIL, CPI, PAYROLLS)}

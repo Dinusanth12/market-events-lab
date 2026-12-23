@@ -1,7 +1,7 @@
 {
  "name": "news_tone",
  "title": "Does news tone predict tomorrow's return?",
- "data_through": "2026-12-21",
+ "data_through": "2026-12-23",
  "names": {
   "AMZN": "Amazon",
   "WMT": "Walmart",
@@ -10,33 +10,33 @@
   "MCD": "McDonald's"
  },
  "coverage": {
-  "n_days": 51,
-  "span": "2026-11-01 to 2026-12-21",
+  "n_days": 52,
+  "span": "2026-11-01 to 2026-12-22",
   "per_ticker": {
    "AMZN": {
-    "total": 3814,
-    "mean_per_day": 74.784314,
-    "days_with_news": 51
+    "total": 3892,
+    "mean_per_day": 74.846154,
+    "days_with_news": 52
    },
    "WMT": {
-    "total": 11533,
-    "mean_per_day": 226.137255,
-    "days_with_news": 51
+    "total": 11754,
+    "mean_per_day": 226.038462,
+    "days_with_news": 52
    },
    "COST": {
-    "total": 3499,
-    "mean_per_day": 68.607843,
-    "days_with_news": 51
+    "total": 3702,
+    "mean_per_day": 71.192308,
+    "days_with_news": 52
    },
    "BBY": {
-    "total": 2276,
-    "mean_per_day": 44.627451,
-    "days_with_news": 51
+    "total": 2317,
+    "mean_per_day": 44.557692,
+    "days_with_news": 52
    },
    "MCD": {
-    "total": 8152,
-    "mean_per_day": 159.843137,
-    "days_with_news": 51
+    "total": 8308,
+    "mean_per_day": 159.769231,
+    "days_with_news": 52
    }
   }
  },
@@ -363,7 +363,7 @@
  "img_tone": "docs/img/news_tone_series.png",
  "img_scatter": "docs/img/news_tone_scatter.png",
  "lines": [
-  "News tone from the GDELT GKG daily files, 51 days 2026-11-01 to 2026-12-21, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 69, Best Buy 45, McDonald's 160.",
+  "News tone from the GDELT GKG daily files, 52 days 2026-11-01 to 2026-12-22, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 71, Best Buy 45, McDonald's 160.",
   "Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.05 (p = 0.55, n=150 company-days).",
   "Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.03, p = 0.75 cross-sectional, p = 0.76 against a shuffled-tone null, n=145 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.",
   "On the 54 one-standard-deviation shocks, the next session moved the same way 50% of the time.",
