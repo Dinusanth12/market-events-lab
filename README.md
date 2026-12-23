@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-22 23:34 UTC from prices through 2026-12-21. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-23 23:35 UTC from prices through 2026-12-21. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -140,7 +140,7 @@ _Auto-generated 2026-12-22 23:34 UTC from prices through 2026-12-21. Every sente
 - Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.63 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
 - The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
 - Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.
-- small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.20 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
+- small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
 - micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.
 - small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.92, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.
 - micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.60, n=4) vs +0.2% over 2010-2026 (p = 0.58, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.
@@ -175,7 +175,7 @@ _Auto-generated 2026-12-22 23:34 UTC from prices through 2026-12-21. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 51 days 2026-11-01 to 2026-12-21, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 69, Best Buy 45, McDonald's 160.
+- News tone from the GDELT GKG daily files, 52 days 2026-11-01 to 2026-12-22, for 5 consumer names. Articles a day on average: Amazon 75, Walmart 226, Costco 71, Best Buy 45, McDonald's 160.
 - Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.05 (p = 0.55, n=150 company-days).
 - Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.03, p = 0.75 cross-sectional, p = 0.76 against a shuffled-tone null, n=145 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 54 one-standard-deviation shocks, the next session moved the same way 50% of the time.

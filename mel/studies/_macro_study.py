@@ -51,9 +51,9 @@ def surprise_regression(z: np.ndarray, car: np.ndarray, draws: int = 2000, seed:
     return out
 
 
-def placebo_days(years: range) -> list[dt.date]:
-    """Ordinary sessions for the mean-reaction null: early and late in each month, away from mid-month prints."""
-    return [dt.date(y, m, d) for y in years for m in range(1, 13) for d in (3, 27)]
+def placebo_days(rel: macro.Release, years: range) -> list[dt.date]:
+    """Ordinary sessions for the mean-reaction null, on month-days kept clear of this release's own window."""
+    return [dt.date(y, m, d) for y in years for m in range(1, 13) for d in rel.placebo_anchor_days]
 
 
 def run(rel: macro.Release) -> dict:
@@ -73,7 +73,7 @@ def run(rel: macro.Release) -> dict:
     pan = pan[pan["release_date"] <= px[rel.etf].dropna().index.max()]
     events = [(rel.etf, d) for d in pan["release_date"]]
     years = range(pan["release_date"].min().year, pan["release_date"].max().year + 1)
-    pool = placebo_days(years)
+    pool = placebo_days(rel, years)
     es = event_study(px, rel.market, events, WIN, path=PATH, placebo_days=pool, draws=2000)
     out["n"] = es["n"]
     out["windows"] = es["windows"]
