@@ -1,7 +1,7 @@
 {
  "name": "plnt_quarters",
  "title": "Is Planet Fitness's November report special, or is every quarter?",
- "data_through": "2026-12-21",
+ "data_through": "2026-12-23",
  "span": "2016-2026",
  "n_events": 37,
  "quarters": [
@@ -19,7 +19,7 @@
     0,
     1
    ],
-   "drift_caar": -0.040579,
+   "drift_caar": -0.04058,
    "drift_p": 0.261121,
    "mean_surprise": 2.752222,
    "beat_share": 0.888889,
@@ -43,7 +43,7 @@
     1
    ],
    "drift_caar": 0.02087,
-   "drift_p": 0.408953,
+   "drift_p": 0.408951,
    "mean_surprise": -6.069,
    "beat_share": 0.6,
    "ci90": [
@@ -58,7 +58,7 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.001725,
-   "p": 0.937912,
+   "p": 0.93791,
    "p_placebo": 0.990667,
    "positive_share": 0.555556,
    "window": [
@@ -66,7 +66,7 @@
     1
    ],
    "drift_caar": -0.032478,
-   "drift_p": 0.243544,
+   "drift_p": 0.243543,
    "mean_surprise": -2.047778,
    "beat_share": 0.777778,
    "ci90": [

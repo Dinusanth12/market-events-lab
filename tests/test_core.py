@@ -8,7 +8,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, factormodel, gdelt, macro, retail, stats, tables  # noqa: E402
-from mel.data import settled  # noqa: E402
+from mel.data import coverage_warnings, settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
@@ -54,6 +54,19 @@ def test_forming_bar_dropped_only_mid_session():
     mid = pd.Timestamp("2026-12-04 13:00", tz="America/New_York")
     late = pd.Timestamp("2026-12-04 17:00", tz="America/New_York")
     assert len(settled(s, mid)) == 1 and len(settled(s, late)) == 2
+
+
+def test_coverage_warning_catches_a_truncated_core_series_but_not_a_young_etf():
+    # A deep benchmark (SPY, trading since 1993) requested from 2005 but whose cache begins only in 2015
+    # is the silent truncation that once ran the FOMC and earnings studies on partial history: flag it.
+    short = pd.DataFrame({"SPY": [1.0, 2.0]}, index=pd.to_datetime(["2015-01-02", "2015-01-05"]))
+    msgs = coverage_warnings(short, start="2005-01-01")
+    assert len(msgs) == 1 and "SPY" in msgs[0] and "truncated" in msgs[0]
+    # A full SPY series from the requested start, and a young ETF starting at its own inception, are fine.
+    full = pd.DataFrame({"SPY": [1.0, 2.0]}, index=pd.to_datetime(["2005-01-03", "2005-01-04"]))
+    assert coverage_warnings(full, start="2005-01-01") == []
+    young = pd.DataFrame({"IWC": [1.0, 2.0]}, index=pd.to_datetime(["2005-08-15", "2005-08-16"]))
+    assert coverage_warnings(young, start="2005-01-01") == []   # IWC was born 2005-08, not truncated
 
 
 def _synthetic(effect: float, seed: int = 3):

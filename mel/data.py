@@ -11,9 +11,11 @@ import datetime as dt
 import io
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
+import warnings
 import zipfile
 from pathlib import Path
 
@@ -26,6 +28,21 @@ UA = "market-events-lab/0.1 (open research script)"
 MAX_AGE_H = 12
 FF_URL = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
           "F-F_Research_Data_Factors_daily_CSV.zip")
+
+# Core benchmarks whose history is deep enough that a series starting materially after the requested
+# start means a truncated download or a short cache, not a young asset. Each date is the ticker's first
+# NYSE session; the guard compares against max(requested start, this), so a study asking for history from
+# before the asset existed does not false-alarm, and a young ETF is not flagged for starting when it was
+# born. A past refresh silently ran the FOMC (94 of 150 meetings), turn-of-year (11 of 21 windows) and
+# earnings (262 of 447 beats) studies on a half-downloaded SPY cache before anything caught it;
+# coverage_warnings() is that flag.
+INCEPTION = {
+    "SPY": "1993-01-29", "DIA": "1998-01-20", "XLI": "1998-12-22", "QQQ": "1999-03-10",
+    "IWM": "2000-05-26", "TLT": "2002-07-30", "TIP": "2003-12-05", "IWC": "2005-08-12",
+    "XRT": "2006-06-22",
+}
+COVERAGE_TOL_DAYS = 45                           # a short cache misses years; this clears listing-day slack
+_COVERAGE_SEEN: set[str] = set()                 # tickers already alerted on, so a repeated read is quiet
 
 
 def _read(f: Path) -> pd.Series:
@@ -41,6 +58,34 @@ def settled(s: pd.Series, now: pd.Timestamp | None = None) -> pd.Series:
     if len(s) and s.index[-1].date() == now.date() and (now.hour, now.minute) < (16, 15):
         return s.iloc[:-1]
     return s
+
+
+def coverage_warnings(px: pd.DataFrame, start: str,
+                      inception: dict[str, str] = INCEPTION,
+                      tol_days: int = COVERAGE_TOL_DAYS) -> list[str]:
+    """Flag any core benchmark whose series begins materially later than it should.
+
+    For each known-deep ticker present in `px`, the earliest date it could start is
+    max(requested start, its inception); a first observation more than `tol_days` after that points to a
+    truncated download or a stale short cache, the silent failure that once ran several studies on
+    partial history. Returns one message per suspect ticker, empty when every core series is covered.
+    """
+    start_ts = pd.Timestamp(start)
+    msgs = []
+    for t, inc in inception.items():
+        if t not in px.columns:
+            continue
+        s = px[t].dropna()
+        if s.empty:
+            continue
+        expected = max(start_ts, pd.Timestamp(inc))
+        first = s.index.min()
+        gap = (first - expected).days
+        if gap > tol_days:
+            msgs.append(f"{t} price history starts {first.date()}, {gap} days after the expected "
+                        f"{expected.date()} (requested start {start_ts.date()}); the series looks "
+                        f"truncated. Delete data/cache/{t}*.csv and rebuild with refresh=True.")
+    return msgs
 
 
 def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False,
@@ -80,7 +125,14 @@ def prices(tickers: list[str], start: str = "2005-01-01", refresh: bool = False,
                 out[t] = s
             elif f.exists():
                 out[t] = _read(f)                   # stale cache beats a hole; reports stamp the data date
-    return pd.DataFrame(out).sort_index()
+    px = pd.DataFrame(out).sort_index()
+    for w in coverage_warnings(px, start):          # loud flag so no study ships on a truncated series
+        warnings.warn(w, stacklevel=2)              # for callers that watch warnings (tests, notebooks)
+        tkr = w.split(" ", 1)[0]
+        if tkr not in _COVERAGE_SEEN:               # print once per ticker: visible even in mel.report,
+            _COVERAGE_SEEN.add(tkr)                 # which calls warnings.filterwarnings("ignore")
+            print(f"[data] COVERAGE ALERT: {w}", file=sys.stderr)
+    return px
 
 
 def fred_series(series_id: str, refresh: bool = False) -> pd.Series:
