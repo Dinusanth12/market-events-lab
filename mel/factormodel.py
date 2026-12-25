@@ -33,7 +33,8 @@ def _fit(y: np.ndarray, F: np.ndarray):
 
 
 def abnormal_path(exret: np.ndarray, F: np.ndarray, pos: int, path: tuple[int, int]):
-    """AR for days path[0]..path[1] around index position `pos`, or None if the data can't support it."""
+    """AR, residual sigma and the fit coefficients (intercept then one loading per factor column) for
+    days path[0]..path[1] around index position `pos`, or None if the data can't support it."""
     lo, hi = pos + EST[0], pos + EST[1]
     a, b = pos + path[0], pos + path[1]
     if lo < 1 or b >= len(exret) or a <= hi:
@@ -46,7 +47,7 @@ def abnormal_path(exret: np.ndarray, F: np.ndarray, pos: int, path: tuple[int, i
     ar = exret[a:b + 1] - X @ coef
     if np.isnan(ar).any() or sigma <= 0:
         return None
-    return ar, sigma
+    return ar, sigma, coef
 
 
 def _align(ri: pd.Series, fac: pd.DataFrame, rf: pd.Series):
@@ -61,8 +62,9 @@ def run(px: pd.DataFrame, factors: pd.DataFrame, rf: pd.Series, events: list[tup
         placebo_days: list | None = None, draws: int = 2000, seed: int = 11) -> dict:
     """Factor-model event study over `events`; same output shape as eventstudy.run."""
     rets = log_returns(px)
+    fac_names = list(factors.columns)
     aligned = {t: _align(rets[t], factors, rf) for t in {tk for tk, _ in events} if t in rets.columns}
-    rows, paths = [], []
+    rows, paths, betas = [], [], []
     for tk, day in events:
         if tk not in aligned:
             continue
@@ -73,7 +75,8 @@ def run(px: pd.DataFrame, factors: pd.DataFrame, rf: pd.Series, events: list[tup
         got = abnormal_path(ex, F, pos, path)
         if got is None:
             continue
-        ar, sigma = got
+        ar, sigma, coef = got
+        betas.append(coef[1:])                                  # drop the intercept; one per factor
         row = {"ticker": tk, "event": str(pd.Timestamp(day).date()), "day0": str(idx[pos].date())}
         for name, w in windows.items():
             seg = ar[_window(path, w)]
@@ -84,7 +87,9 @@ def run(px: pd.DataFrame, factors: pd.DataFrame, rf: pd.Series, events: list[tup
     table = pd.DataFrame(rows)
     out = {"n": len(rows), "windows": {}, "table": table,
            "path_days": list(range(path[0], path[1] + 1)),
-           "caar_path": (np.cumsum(np.mean(paths, axis=0)).tolist() if paths else [])}
+           "caar_path": (np.cumsum(np.mean(paths, axis=0)).tolist() if paths else []),
+           "loadings": ({name: float(b) for name, b in zip(fac_names, np.mean(betas, axis=0))}
+                        if betas else {})}
     null_paths = _placebo_pool(aligned, placebo_days, path) if placebo_days else None
     rng = np.random.default_rng(seed)
     pick = None

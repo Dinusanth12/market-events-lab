@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-25 02:36 UTC from prices through 2026-12-23. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-25 23:37 UTC from prices through 2026-12-24. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -115,10 +115,10 @@ _Auto-generated 2026-12-25 02:36 UTC from prices through 2026-12-23. Every sente
 ### The pre-FOMC drift
 
 - SPY, 263 scheduled Fed decisions, 1994-2026. The session before the announcement returns +0.1% on average (p = 0.19 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.
-- The announcement session itself returns +0.2% (p = 0.009). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
-- The two sessions through the decision earn +0.4% (p = 0.004, ahead in 62% of 263).
-- Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.08, n=136) and +0.0% over 2011-2026 (p = 0.95, n=127). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.
-- Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.17). Here the reliable pre-decision move is in bonds, not equities.
+- The announcement session itself returns +0.2% (p = 0.01). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.
+- The two sessions through the decision earn +0.4% (p = 0.006, ahead in 62% of 263).
+- Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.09, n=136) and +0.0% over 2011-2026 (p = 0.94, n=127). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.
+- Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.18). Neither equities nor bonds show a reliable pre-decision move on this sample.
 
 ![The pre-FOMC drift](docs/img/fomc_spy.png)
 ![The pre-FOMC drift](docs/img/fomc_eras.png)
@@ -137,8 +137,8 @@ _Auto-generated 2026-12-25 02:36 UTC from prices through 2026-12-23. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.63 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
-- The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.64 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- The five sessions after the window add +0.3% (p = 0.97), so the five sessions after the window look ordinary.
 - Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.
 - small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
 - micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.
@@ -175,11 +175,11 @@ _Auto-generated 2026-12-25 02:36 UTC from prices through 2026-12-23. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 53 days 2026-11-01 to 2026-12-23, for 5 consumer names. Articles a day on average: Amazon 74, Walmart 227, Costco 71, Best Buy 44, McDonald's 161.
-- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.04 (p = 0.66, n=160 company-days).
-- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.03, p = 0.70 cross-sectional, p = 0.68 against a shuffled-tone null, n=155 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
-- On the 56 one-standard-deviation shocks, the next session moved the same way 52% of the time.
-- Preliminary and in-sample: 37 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
+- News tone from the GDELT GKG daily files, 54 days 2026-11-01 to 2026-12-24, for 5 consumer names. Articles a day on average: Amazon 74, Walmart 229, Costco 72, Best Buy 45, McDonald's 160.
+- Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.74, n=165 company-days).
+- Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.04, p = 0.61 cross-sectional, p = 0.59 against a shuffled-tone null, n=160 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
+- On the 58 one-standard-deviation shocks, the next session moved the same way 53% of the time.
+- Preliminary and in-sample: 38 trading days of tone so far; the test firms up as the panel passes 60 days, growing one session per daily refresh.
 
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_series.png)
 ![Does news tone predict tomorrow's return?](docs/img/news_tone_scatter.png)
@@ -190,6 +190,7 @@ _Auto-generated 2026-12-25 02:36 UTC from prices through 2026-12-23. Every sente
 - 6 of 6 windows keep the same sign and the same 5% verdict under both benchmarks.
 - No window changes its verdict, so these findings do not hinge on using the simple market model rather than a size- and value-adjusted benchmark.
 - The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample.
+- The size and value loadings show what the three-factor benchmark strips out. The largest size tilt is PLNT November report, day 0 to 1 at +0.55 on SMB (small minus big), and the largest value tilt is Prime Day run-up, day minus 5 to minus 1 at -0.71 on HML (high minus low book-to-market); a loading away from zero is the exposure the simple market model leaves in the abnormal return and the three-factor fit removes.
 
 ![Does the benchmark change the verdict?](docs/img/robustness.png)
 
