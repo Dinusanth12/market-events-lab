@@ -286,13 +286,22 @@ def news_tone(r: dict) -> list[dict]:
     return tabs
 
 
+def _loading_note(c: dict) -> str | None:
+    """The size and value tilt the three-factor fit removes, read straight off the mean loadings."""
+    ld = c.get("loadings") or {}
+    smb, hml = ld.get("SMB"), ld.get("HML")
+    if smb is None or hml is None:
+        return None
+    return f"size (SMB) loading {smb:+.2f}, value (HML) loading {hml:+.2f}"
+
+
 def robustness(r: dict) -> list[dict]:
     cases = r["cases"]
     return [
         {"caption": "Each headline window against the one-factor market model (S&P 500)",
          "rows": [row(c["label"], c["mm"]) for c in cases]},
         {"caption": f"The same windows against the Fama-French three-factor model, through {r.get('ff_through', '')}",
-         "rows": [row(c["label"], c["ff"]) for c in cases]},
+         "rows": [row(c["label"], c["ff"], note=_loading_note(c)) for c in cases]},
     ]
 
 

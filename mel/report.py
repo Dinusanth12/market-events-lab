@@ -571,6 +571,16 @@ def robustness_lines(r: dict) -> list[str]:
         out.append(f"The strongest effect, {s['label']}, is unmoved: {pct(s['mm']['caar'])} under the market "
                    f"model and {pct(s['ff']['caar'])} under the three-factor model ({pv(_rg(s['ff']))}), so it "
                    f"is not an artifact of the benchmark. In sample.")
+    tilts = [c for c in live if (c.get("loadings") or {}).get("SMB") is not None
+             and (c.get("loadings") or {}).get("HML") is not None]
+    if tilts:
+        bs = max(tilts, key=lambda c: abs(c["loadings"]["SMB"]))
+        bh = max(tilts, key=lambda c: abs(c["loadings"]["HML"]))
+        out.append(f"The size and value loadings show what the three-factor benchmark strips out. The largest "
+                   f"size tilt is {bs['label']} at {bs['loadings']['SMB']:+.2f} on SMB (small minus big), and "
+                   f"the largest value tilt is {bh['label']} at {bh['loadings']['HML']:+.2f} on HML (high minus "
+                   f"low book-to-market); a loading away from zero is the exposure the simple market model "
+                   f"leaves in the abnormal return and the three-factor fit removes.")
     return out
 
 

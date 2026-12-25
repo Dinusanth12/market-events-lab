@@ -138,6 +138,10 @@ def test_factormodel_strips_size_and_value_exposure_and_finds_a_planted_jump():
     assert out["n"] == 20
     assert abs(out["windows"]["d0"]["caar"] - 0.05) < 0.01 and out["windows"]["d0"]["p"] < 0.001
     assert out["windows"]["after"]["p"] > 0.01
+    # The mean estimation-window loadings recover the planted 1.1 / 0.8 / -0.5 exposures.
+    assert abs(out["loadings"]["Mkt-RF"] - 1.1) < 0.05
+    assert abs(out["loadings"]["SMB"] - 0.8) < 0.05
+    assert abs(out["loadings"]["HML"] - (-0.5)) < 0.05
 
     flat = P.copy()                                         # same loadings, no planted jump
     s2 = rf0 + 1.1 * mkt + 0.8 * smb - 0.5 * hml + rng.normal(0, 0.008, len(idx))

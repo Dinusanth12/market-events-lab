@@ -71,7 +71,8 @@ def _case(label: str, mm_study: dict, ff_study: dict, win: str) -> dict:
     mm, ff = _w(mm_study, win), _w(ff_study, win)
     live = mm.get("caar") is not None and ff.get("caar") is not None
     return {"label": label, "win": win, "mm": mm, "ff": ff,
-            "live": bool(live), "agree": bool(live and _agree(mm, ff))}
+            "live": bool(live), "agree": bool(live and _agree(mm, ff)),
+            "loadings": ff_study.get("loadings", {})}
 
 
 def run() -> dict:

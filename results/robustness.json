@@ -1,7 +1,7 @@
 {
  "name": "robustness",
  "title": "Does the benchmark change the verdict?",
- "data_through": "2026-12-23",
+ "data_through": "2026-12-24",
  "ff_through": "2026-10-30",
  "cases": [
   {
@@ -13,9 +13,9 @@
      1
     ],
     "caar": -0.045402,
-    "t": -6.474719,
+    "t": -6.47472,
     "p": 0.0,
-    "t_bmp": -6.89036,
+    "t_bmp": -6.890355,
     "p_bmp": 0.0,
     "positive_share": 0.226415,
     "p_sign": 0.0,
@@ -31,9 +31,9 @@
      1
     ],
     "caar": -0.046876,
-    "t": -6.707937,
+    "t": -6.707938,
     "p": 0.0,
-    "t_bmp": -7.07709,
+    "t_bmp": -7.077091,
     "p_bmp": 0.0,
     "positive_share": 0.228571,
     "p_sign": 0.0,
@@ -44,7 +44,12 @@
     "n": 105
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 0.930163,
+    "SMB": 0.028889,
+    "HML": -0.16022
+   }
   },
   {
    "label": "Earnings beat, day 0 to 1",
@@ -55,9 +60,9 @@
      1
     ],
     "caar": 0.01536,
-    "t": 4.260162,
+    "t": 4.260155,
     "p": 2.5e-05,
-    "t_bmp": 4.418461,
+    "t_bmp": 4.418447,
     "p_bmp": 1.2e-05,
     "positive_share": 0.574944,
     "p_sign": 0.001767,
@@ -73,9 +78,9 @@
      1
     ],
     "caar": 0.01542,
-    "t": 4.265625,
+    "t": 4.26562,
     "p": 2.4e-05,
-    "t_bmp": 4.395901,
+    "t_bmp": 4.395891,
     "p_bmp": 1.4e-05,
     "positive_share": 0.573034,
     "p_sign": 0.002377,
@@ -86,7 +91,12 @@
     "n": 445
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 0.92124,
+    "SMB": 0.129642,
+    "HML": -0.189317
+   }
   },
   {
    "label": "Earnings beat, day 2 to 20",
@@ -97,10 +107,10 @@
      20
     ],
     "caar": -0.003652,
-    "t": -1.050619,
-    "p": 0.294002,
-    "t_bmp": -1.576135,
-    "p_bmp": 0.115704,
+    "t": -1.050608,
+    "p": 0.294008,
+    "t_bmp": -1.576126,
+    "p_bmp": 0.115706,
     "positive_share": 0.449664,
     "p_sign": 0.037304,
     "ci90": [
@@ -115,9 +125,9 @@
      20
     ],
     "caar": -0.005342,
-    "t": -1.598027,
-    "p": 0.110748,
-    "t_bmp": -2.125803,
+    "t": -1.59802,
+    "p": 0.11075,
+    "t_bmp": -2.125798,
     "p_bmp": 0.034071,
     "positive_share": 0.435955,
     "p_sign": 0.007868,
@@ -128,7 +138,12 @@
     "n": 445
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 0.92124,
+    "SMB": 0.129642,
+    "HML": -0.189317
+   }
   },
   {
    "label": "Black Friday, day 3 to 20",
@@ -139,15 +154,15 @@
      20
     ],
     "caar": -0.017835,
-    "t": -2.572889,
-    "p": 0.011381,
-    "t_bmp": -2.727349,
+    "t": -2.572907,
+    "p": 0.01138,
+    "t_bmp": -2.727378,
     "p_bmp": 0.007404,
     "positive_share": 0.333333,
     "p_sign": 0.000475,
     "ci90": [
      -0.029183,
-     -0.006352
+     -0.006353
     ],
     "p_placebo": 0.003,
     "placebo_mean": 0.001385,
@@ -159,10 +174,10 @@
      20
     ],
     "caar": -0.01788,
-    "t": -2.64049,
-    "p": 0.00945,
-    "t_bmp": -2.666711,
-    "p_bmp": 0.008784,
+    "t": -2.640505,
+    "p": 0.009449,
+    "t_bmp": -2.666738,
+    "p_bmp": 0.008783,
     "positive_share": 0.359649,
     "p_sign": 0.003505,
     "ci90": [
@@ -170,11 +185,16 @@
      -0.006809
     ],
     "p_placebo": 0.001,
-    "placebo_mean": 0.001128,
+    "placebo_mean": 0.001354,
     "n": 114
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 0.898384,
+    "SMB": 0.139872,
+    "HML": -0.060688
+   }
   },
   {
    "label": "Prime Day run-up, day minus 5 to minus 1",
@@ -185,10 +205,10 @@
      -1
     ],
     "caar": 0.012982,
-    "t": 1.305774,
-    "p": 0.218278,
-    "t_bmp": 1.226789,
-    "p_bmp": 0.245513,
+    "t": 1.305775,
+    "p": 0.218277,
+    "t_bmp": 1.22679,
+    "p_bmp": 0.245512,
     "positive_share": 0.666667,
     "p_sign": 0.387695,
     "ci90": [
@@ -220,7 +240,12 @@
     "n": 12
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 1.272091,
+    "SMB": -0.284544,
+    "HML": -0.706942
+   }
   },
   {
    "label": "PLNT November report, day 0 to 1",
@@ -230,10 +255,10 @@
      0,
      1
     ],
-    "caar": 0.123695,
-    "t": 14.620713,
+    "caar": 0.123694,
+    "t": 14.620706,
     "p": 2e-06,
-    "t_bmp": 9.902928,
+    "t_bmp": 9.902929,
     "p_bmp": 2.3e-05,
     "positive_share": 1.0,
     "p_sign": 0.007812,
@@ -266,7 +291,12 @@
     "n": 8
    },
    "live": true,
-   "agree": true
+   "agree": true,
+   "loadings": {
+    "Mkt-RF": 1.027216,
+    "SMB": 0.547639,
+    "HML": 0.002558
+   }
   }
  ],
  "n_cases": 6,
@@ -276,6 +306,7 @@
   "Every headline window is measured twice: against the one-factor market model (the stock less alpha plus beta times the S&P 500) and against the Fama-French three-factor model (a broad market index plus the size and value factors) from Ken French's daily data, through 2026-10-30. The factor file lags the prices, so a few of the most recent events fall outside it and the three-factor counts run a little lower.",
   "6 of 6 windows keep the same sign and the same 5% verdict under both benchmarks.",
   "No window changes its verdict, so these findings do not hinge on using the simple market model rather than a size- and value-adjusted benchmark.",
-  "The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample."
+  "The strongest effect, PLNT November report, day 0 to 1, is unmoved: +12.4% under the market model and +12.4% under the three-factor model (p < 0.001), so it is not an artifact of the benchmark. In sample.",
+  "The size and value loadings show what the three-factor benchmark strips out. The largest size tilt is PLNT November report, day 0 to 1 at +0.55 on SMB (small minus big), and the largest value tilt is Prime Day run-up, day minus 5 to minus 1 at -0.71 on HML (high minus low book-to-market); a loading away from zero is the exposure the simple market model leaves in the abnormal return and the three-factor fit removes."
  ]
 }

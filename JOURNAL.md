@@ -31,3 +31,4 @@ One line per day from the automated refresh, plus a short note whenever a study 
 - 2026-12-22: data refreshed through 2026-12-21. US retailers 4 weeks after Black Friday -1.78%; fitness basket in January -1.34%; two-day move on an earnings miss -4.54%.
 - 2026-12-23: data refreshed through 2026-12-21. US retailers 4 weeks after Black Friday -1.78%; fitness basket in January -1.34%; two-day move on an earnings miss -4.54%.
 - 2026-12-24: data refreshed through 2026-12-23. US retailers 4 weeks after Black Friday -1.78% (was -1.88%); fitness basket in January -1.34%; two-day move on an earnings miss -4.54% (was -4.73%).
+- 2026-12-25: data refreshed through 2026-12-24. US retailers 4 weeks after Black Friday -1.78%; fitness basket in January -1.34%; two-day move on an earnings miss -4.54%.
