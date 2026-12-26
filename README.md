@@ -47,7 +47,7 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-25 23:37 UTC from prices through 2026-12-24. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-26 12:43 UTC from prices through 2026-12-24. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
@@ -175,7 +175,7 @@ _Auto-generated 2026-12-25 23:37 UTC from prices through 2026-12-24. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 54 days 2026-11-01 to 2026-12-24, for 5 consumer names. Articles a day on average: Amazon 74, Walmart 229, Costco 72, Best Buy 45, McDonald's 160.
+- News tone from the GDELT GKG daily files, 55 days 2026-11-01 to 2026-12-25, for 5 consumer names. Articles a day on average: Amazon 73, Walmart 226, Costco 72, Best Buy 44, McDonald's 159.
 - Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.74, n=165 company-days).
 - Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.04, p = 0.61 cross-sectional, p = 0.59 against a shuffled-tone null, n=160 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 58 one-standard-deviation shocks, the next session moved the same way 53% of the time.
