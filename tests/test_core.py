@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, factormodel, gdelt, macro, retail, stats, tables  # noqa: E402
@@ -97,6 +98,26 @@ def test_event_study_null_and_placebo():
     w = out["windows"]["d0"]
     assert abs(w["caar"]) < 0.01 and w["p_placebo"] > 0.05
     assert len(out["placebo_band"]["lo"]) == 16
+
+
+def test_aggregate_tail_reproduces_the_market_model_numbers_to_the_float():
+    # eventstudy.run and factormodel.run now share one aggregation tail (eventstudy.aggregate); these
+    # are the exact figures the market-model path produced before the two engines were unified, pinned
+    # so the shared helper and its single RNG draw can never silently shift a result.
+    px, events = _synthetic(0.0)
+    placebo = list(px.index[300::17])
+    out = eventstudy.run(px, "MKT", events, {"d0": (0, 0), "after": (1, 5)}, path=(-5, 10),
+                         placebo_days=placebo, draws=500)
+    w = out["windows"]["d0"]
+    assert w["caar"] == pytest.approx(-0.0024413061897393213, abs=1e-15)
+    assert w["t"] == pytest.approx(-0.7517344487077239, abs=1e-12)
+    assert w["p"] == pytest.approx(0.46142200788420284, abs=1e-12)
+    assert w["p_placebo"] == 0.512                          # empirical p is an exact rational of the draws
+    assert w["placebo_mean"] == pytest.approx(-0.0006504710502475067, abs=1e-15)
+    assert out["placebo_band"]["lo"][0] == pytest.approx(-0.004734226153860141, abs=1e-15)
+    assert out["placebo_band"]["hi"][-1] == pytest.approx(0.018650279430172, abs=1e-15)
+    assert out["caar_path"][0] == pytest.approx(0.0037138408933594337, abs=1e-15)
+    assert out["caar_path"][-1] == pytest.approx(-0.024522833927871083, abs=1e-15)
 
 
 def test_factormodel_reduces_to_market_model_when_the_extra_factors_are_zero():

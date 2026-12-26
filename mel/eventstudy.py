@@ -58,6 +58,50 @@ def _window(path: tuple[int, int], w: tuple[int, int]) -> slice:
     return slice(w[0] - path[0], w[1] - path[0] + 1)
 
 
+def aggregate(rows: list[dict], paths: list, windows: dict[str, tuple[int, int]], path: tuple[int, int],
+              null_paths: np.ndarray | None = None, draws: int = 2000, seed: int = 11,
+              extra: dict | None = None) -> dict:
+    """Shared tail of a market-model or factor-model event study.
+
+    Both engines build the same per-event inputs - a CAR row per event (`rows`), the event-time AR
+    path per event (`paths`) and, where a placebo is run, an event-free null pool (`null_paths`) - and
+    differ only in the regression that produces them. Everything downstream is identical: the result
+    dict, the placebo band, and the per-window cross-sectional t, BMP t, sign test, bootstrap CI and
+    empirical placebo p. Keeping it here, with the RNG created and drawn in one place, is what lets the
+    two engines stay numerically identical. `extra` merges study-specific fields (the factor model's
+    mean loadings) into the result after the common keys and before the placebo band.
+    """
+    table = pd.DataFrame(rows)
+    out = {"n": len(rows), "windows": {}, "table": table,
+           "path_days": list(range(path[0], path[1] + 1)),
+           "caar_path": (np.cumsum(np.mean(paths, axis=0)).tolist() if paths else [])}
+    if extra:
+        out.update(extra)
+    rng = np.random.default_rng(seed)
+    pick = None
+    if null_paths is not None and len(null_paths) and len(rows):
+        pick = rng.integers(0, len(null_paths), size=(draws, len(rows)))
+        sims_path = np.cumsum(null_paths[pick].mean(axis=1), axis=1)       # draws x path days
+        out["placebo_band"] = {"lo": np.quantile(sims_path, 0.05, axis=0).tolist(),
+                               "hi": np.quantile(sims_path, 0.95, axis=0).tolist()}
+    for name, w in windows.items():
+        if not rows:
+            break
+        car = table[f"car_{name}"].to_numpy()
+        t_cs, p_cs = tstat(car)
+        t_bmp, p_bmp = tstat(table[f"scar_{name}"].to_numpy())
+        pos_share, p_sign = sign_test(car)
+        lo, hi = bootstrap_ci(car)
+        res = {"window": list(w), "caar": float(car.mean()), "t": t_cs, "p": p_cs, "t_bmp": t_bmp, "p_bmp": p_bmp,
+               "positive_share": pos_share, "p_sign": p_sign, "ci90": [lo, hi]}
+        if pick is not None:
+            sims = null_paths[pick][:, :, _window(path, w)].sum(axis=2).mean(axis=1)
+            res["p_placebo"] = empirical_p(float(car.mean()), sims)
+            res["placebo_mean"] = float(sims.mean())
+        out["windows"][name] = res
+    return out
+
+
 def run(px: pd.DataFrame, market: str, events: list[tuple[str, object]], windows: dict[str, tuple[int, int]],
         path: tuple[int, int] = (-10, 20), placebo_days: list | None = None, draws: int = 2000,
         seed: int = 11) -> dict:
@@ -83,33 +127,8 @@ def run(px: pd.DataFrame, market: str, events: list[tuple[str, object]], windows
             row[f"scar_{name}"] = float(seg.sum() / (sigma * np.sqrt(len(seg))))
         rows.append(row)
         paths.append(ar)
-    table = pd.DataFrame(rows)
-    out = {"n": len(rows), "windows": {}, "table": table,
-           "path_days": list(range(path[0], path[1] + 1)),
-           "caar_path": (np.cumsum(np.mean(paths, axis=0)).tolist() if paths else [])}
     null_paths = _placebo_pool(rets, market, sorted({t for t, _ in events}), placebo_days, path) if placebo_days else None
-    rng = np.random.default_rng(seed)
-    if null_paths is not None and len(null_paths) and len(rows):
-        pick = rng.integers(0, len(null_paths), size=(draws, len(rows)))
-        sims_path = np.cumsum(null_paths[pick].mean(axis=1), axis=1)       # draws x path days
-        out["placebo_band"] = {"lo": np.quantile(sims_path, 0.05, axis=0).tolist(),
-                               "hi": np.quantile(sims_path, 0.95, axis=0).tolist()}
-    for name, w in windows.items():
-        if not rows:
-            break
-        car = table[f"car_{name}"].to_numpy()
-        t_cs, p_cs = tstat(car)
-        t_bmp, p_bmp = tstat(table[f"scar_{name}"].to_numpy())
-        pos_share, p_sign = sign_test(car)
-        lo, hi = bootstrap_ci(car)
-        res = {"window": list(w), "caar": float(car.mean()), "t": t_cs, "p": p_cs, "t_bmp": t_bmp, "p_bmp": p_bmp,
-               "positive_share": pos_share, "p_sign": p_sign, "ci90": [lo, hi]}
-        if null_paths is not None and len(null_paths):
-            sims = null_paths[pick][:, :, _window(path, w)].sum(axis=2).mean(axis=1)
-            res["p_placebo"] = empirical_p(float(car.mean()), sims)
-            res["placebo_mean"] = float(sims.mean())
-        out["windows"][name] = res
-    return out
+    return aggregate(rows, paths, windows, path, null_paths, draws, seed)
 
 
 def _placebo_pool(rets, market, tickers, days, path) -> np.ndarray:

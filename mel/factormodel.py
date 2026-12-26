@@ -17,8 +17,7 @@ import numpy as np
 import pandas as pd
 
 from .dates import first_on_or_after
-from .eventstudy import EST, MIN_EST, _window, log_returns
-from .stats import bootstrap_ci, empirical_p, sign_test, tstat
+from .eventstudy import EST, MIN_EST, _window, aggregate, log_returns
 
 
 def _fit(y: np.ndarray, F: np.ndarray):
@@ -84,36 +83,9 @@ def run(px: pd.DataFrame, factors: pd.DataFrame, rf: pd.Series, events: list[tup
             row[f"scar_{name}"] = float(seg.sum() / (sigma * np.sqrt(len(seg))))
         rows.append(row)
         paths.append(ar)
-    table = pd.DataFrame(rows)
-    out = {"n": len(rows), "windows": {}, "table": table,
-           "path_days": list(range(path[0], path[1] + 1)),
-           "caar_path": (np.cumsum(np.mean(paths, axis=0)).tolist() if paths else []),
-           "loadings": ({name: float(b) for name, b in zip(fac_names, np.mean(betas, axis=0))}
-                        if betas else {})}
+    loadings = ({name: float(b) for name, b in zip(fac_names, np.mean(betas, axis=0))} if betas else {})
     null_paths = _placebo_pool(aligned, placebo_days, path) if placebo_days else None
-    rng = np.random.default_rng(seed)
-    pick = None
-    if null_paths is not None and len(null_paths) and len(rows):
-        pick = rng.integers(0, len(null_paths), size=(draws, len(rows)))
-        sims_path = np.cumsum(null_paths[pick].mean(axis=1), axis=1)
-        out["placebo_band"] = {"lo": np.quantile(sims_path, 0.05, axis=0).tolist(),
-                               "hi": np.quantile(sims_path, 0.95, axis=0).tolist()}
-    for name, w in windows.items():
-        if not rows:
-            break
-        car = table[f"car_{name}"].to_numpy()
-        t_cs, p_cs = tstat(car)
-        t_bmp, p_bmp = tstat(table[f"scar_{name}"].to_numpy())
-        pos_share, p_sign = sign_test(car)
-        lo, hi = bootstrap_ci(car)
-        res = {"window": list(w), "caar": float(car.mean()), "t": t_cs, "p": p_cs, "t_bmp": t_bmp,
-               "p_bmp": p_bmp, "positive_share": pos_share, "p_sign": p_sign, "ci90": [lo, hi]}
-        if pick is not None:
-            sims = null_paths[pick][:, :, _window(path, w)].sum(axis=2).mean(axis=1)
-            res["p_placebo"] = empirical_p(float(car.mean()), sims)
-            res["placebo_mean"] = float(sims.mean())
-        out["windows"][name] = res
-    return out
+    return aggregate(rows, paths, windows, path, null_paths, draws, seed, extra={"loadings": loadings})
 
 
 def _placebo_pool(aligned: dict, days, path) -> np.ndarray:
