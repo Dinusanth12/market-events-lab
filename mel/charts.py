@@ -1,4 +1,9 @@
-"""One chart style for every study: thin marks, recessive axes, fixed categorical order, no dual axes."""
+"""One chart style for every study: thin marks, recessive axes, fixed categorical order, no dual axes.
+
+The canvas is the dark Jarvis / arc-reactor palette shared across the portfolio, so a chart lifted out
+of the page still reads as the same brand: a near-black surface, teal/blue/violet accent series, hairline
+grid, and type that sits quietly against the ink.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,11 +15,15 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 IMG = Path(__file__).resolve().parent.parent / "docs" / "img"
-SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-NEUTRAL = "#f0efec"
-DIVERGING = LinearSegmentedColormap.from_list("mel_div", ["#b8322f", "#e34948", "#f3b5b2", NEUTRAL,
-                                                         "#9ec5f4", "#2a78d6", "#184f95"])
+
+# Shared Jarvis palette. The surface matches the page --card so a figure melts into its panel.
+SURFACE, INK, INK2, GRID = "#141d2e", "#eef3fb", "#8ea0bd", "#2a3a5a"
+# Teal, blue, violet lead; the rest extend the ramp without ever implying a rank.
+SERIES = ["#2de3b0", "#6a8bff", "#c77dff", "#ffd45e", "#ff6b7d", "#4fd1ff", "#9d7bff", "#7de3b0"]
+NEUTRAL = "#1b2740"
+# A cool-to-warm diverging map on the dark canvas: loss red through neutral to accent teal.
+DIVERGING = LinearSegmentedColormap.from_list(
+    "mel_div", ["#ff6b7d", "#b24a5a", "#3a2f45", NEUTRAL, "#2a4a5a", "#2bb48c", "#2de3b0"])
 
 
 def fig(w: float = 9, h: float = 4.6):
@@ -26,7 +35,7 @@ def fig(w: float = 9, h: float = 4.6):
     for s in ("left", "bottom"):
         ax.spines[s].set_color(GRID)
     ax.tick_params(colors=INK2, labelsize=9, length=0)
-    ax.grid(True, color=GRID, linewidth=0.6)
+    ax.grid(True, color=GRID, linewidth=0.6, alpha=0.55)
     ax.set_axisbelow(True)
     return f, ax
 

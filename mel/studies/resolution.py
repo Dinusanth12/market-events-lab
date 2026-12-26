@@ -79,7 +79,7 @@ def _month_chart(months: list[dict]) -> str:
     means = [m["mean"] * 100 for m in months]
     lo = [m["ci90"][0] * 100 for m in months]
     hi = [m["ci90"][1] * 100 for m in months]
-    colors = [charts.SERIES[0] if i in (0, 11) else "#b7d3f6" for i in range(12)]
+    colors = [charts.SERIES[0] if i in (0, 11) else "#3d4f73" for i in range(12)]
     ax.bar(range(12), means, color=colors, width=0.62, linewidth=0)
     ax.errorbar(range(12), means, yerr=[np.subtract(means, lo), np.subtract(hi, means)], fmt="none",
                 ecolor=charts.INK2, elinewidth=0.9, capsize=0)

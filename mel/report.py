@@ -777,34 +777,95 @@ PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Market Events Lab</title>
 <style>
-:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--rule:#e4e3df;--accent:#2a78d6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:32px 16px 64px}h1{font-size:30px;margin:0 0 6px}
-.sub{color:var(--ink2);margin:0 0 28px}h2{font-size:20px;margin:40px 0 10px;padding-top:20px;border-top:1px solid var(--rule)}
-li{margin:6px 0}img{width:100%;height:auto;margin:12px 0;border:1px solid var(--rule);border-radius:6px}
-a{color:var(--accent)}footer{color:var(--ink2);font-size:14px;margin-top:48px}
-details.numbers{margin:8px 0 4px}
-details.numbers>summary{cursor:pointer;color:var(--accent);font-size:14px;list-style:none;user-select:none;display:inline-block}
+:root{color-scheme:dark;
+ --bg:#070b14;--bg2:#111a2b;--card:#141d2e;--card2:#1b2740;--line:#2a3a5a;
+ --ink:#eef3fb;--muted:#8ea0bd;
+ --accent:#2de3b0;--accent2:#6a8bff;--accent3:#c77dff;
+ --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);
+ font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+ background:
+  radial-gradient(1100px 700px at 12% -8%,rgba(45,227,176,.10),transparent 60%),
+  radial-gradient(1000px 680px at 92% 2%,rgba(106,139,255,.12),transparent 58%),
+  radial-gradient(900px 760px at 60% 108%,rgba(199,125,255,.09),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
+ background-attachment:fixed}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(42% 42% at 20% 30%,rgba(45,227,176,.08),transparent 70%),
+  radial-gradient(44% 44% at 80% 70%,rgba(106,139,255,.09),transparent 70%);
+ filter:blur(8px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.06)}}
+@keyframes sheen{to{background-position:300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main{max-width:900px;margin:0 auto;padding:48px 18px 80px;animation:rise .6s ease both}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;
+ background:linear-gradient(100deg,var(--accent),var(--accent2) 45%,var(--accent3) 70%,var(--accent));
+ background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:sheen 9s linear infinite}
+.sub{color:var(--muted);margin:0 0 36px;max-width:68ch;font-size:16px}
+.sub b,.sub strong{color:var(--ink);font-weight:600}
+section[data-study]{margin:22px 0;padding:24px 26px;border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(180deg,var(--card2),var(--card));
+ box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -28px rgba(0,0,0,.9);
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+section[data-study]:hover{transform:translateY(-3px);border-color:rgba(106,139,255,.45);
+ box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 26px 60px -30px rgba(45,227,176,.35)}
+h2{font-size:clamp(19px,2.6vw,23px);margin:4px 0 12px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+section[data-study]+section[data-study]{margin-top:22px}
+ul{margin:10px 0 2px;padding-left:20px}
+li{margin:7px 0;color:#d7e1f2}
+li b,li strong{color:var(--ink)}
+.num,code,.sub .mono{font-family:var(--mono)}
+img{width:100%;height:auto;margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;
+ background:var(--card);box-shadow:0 14px 34px -26px rgba(0,0,0,.9)}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(106,139,255,.35);
+ transition:color .15s ease,border-color .15s ease}
+a:hover{color:var(--accent);border-color:var(--accent)}
+footer{color:var(--muted);font-size:14px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+details.numbers{margin:12px 0 2px}
+details.numbers>summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600;
+ list-style:none;user-select:none;display:inline-flex;align-items:center;gap:2px;
+ transition:color .15s ease}
+details.numbers>summary:hover{color:var(--accent2)}
 details.numbers>summary::-webkit-details-marker{display:none}
 details.numbers>summary::before{content:"\25B8  "}
 details.numbers[open]>summary::before{content:"\25BE  "}
-figure.tbl{margin:14px 0 6px}
-figure.tbl figcaption{color:var(--ink2);font-size:13px;margin:0 0 5px}
-.tblwrap{overflow-x:auto}
-.tblwrap.scroll{max-height:360px;overflow-y:auto;border:1px solid var(--rule);border-radius:6px}
-table.num{border-collapse:collapse;width:100%;font-size:14px}
-table.num th,table.num td{padding:5px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
-table.num td.m{white-space:normal}
+figure.tbl{margin:16px 0 6px}
+figure.tbl figcaption{color:var(--muted);font-size:13px;margin:0 0 7px}
+.tblwrap{overflow-x:auto;border-radius:10px}
+.tblwrap.scroll{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+table.num{border-collapse:collapse;width:100%;font-size:14px;font-family:var(--mono)}
+table.num th,table.num td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.num td.m{white-space:normal;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
 table.num th.r,table.num td.r{text-align:right;font-variant-numeric:tabular-nums}
-table.num thead th{position:sticky;top:0;background:var(--bg);color:var(--ink2);font-weight:600}
-table.num[data-sort] thead th{cursor:pointer}
+table.num thead th{position:sticky;top:0;z-index:1;background:var(--card2);color:var(--muted);
+ font-weight:600;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+ box-shadow:inset 0 -1px 0 var(--line)}
+table.num[data-sort] thead th{cursor:pointer;transition:color .12s ease}
 table.num[data-sort] thead th:hover{color:var(--ink)}
+table.num[data-sort] thead th[data-dir]{color:var(--accent)}
 table.num[data-sort] thead th[data-dir]::after{content:"\25BE";font-size:10px;margin-left:4px}
 table.num[data-sort] thead th[data-dir="asc"]::after{content:"\25B4"}
-table.num tbody tr:hover{background:#f2f1ee}
-table.num tr.sig td.eff,table.num tr.sig td.pv{color:var(--accent);font-weight:600}
-table.num .flag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;margin-left:5px}
-#tip{position:fixed;z-index:50;max-width:280px;background:#0b0b0b;color:#fafafa;font-size:12.5px;line-height:1.4;padding:7px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .08s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+table.num tbody tr{transition:background .12s ease}
+table.num tbody tr:hover{background:rgba(106,139,255,.10)}
+table.num tr.sig td.eff,table.num tr.sig td.pv{color:var(--accent);font-weight:700}
+table.num .flag{display:inline-block;font-size:11px;color:var(--accent);
+ background:rgba(45,227,176,.12);border:1px solid rgba(45,227,176,.5);border-radius:6px;
+ padding:0 5px;margin-left:6px;font-family:-apple-system,"Segoe UI",sans-serif}
+#tip{position:fixed;z-index:50;max-width:280px;background:rgba(7,11,20,.96);color:var(--ink);
+ border:1px solid var(--line);font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:9px;
+ pointer-events:none;opacity:0;transition:opacity .08s;
+ box-shadow:0 10px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(106,139,255,.15)}
+::selection{background:rgba(45,227,176,.28);color:#fff}
+@media (max-width:560px){
+ main{padding:32px 14px 64px}
+ section[data-study]{padding:18px 16px;border-radius:14px}
+ table.num th,table.num td{padding:6px 9px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <h1>Market Events Lab</h1>
 <p class="sub">How calendar events and news move stocks and ETFs: Black Friday, Boxing Day, New Year's resolutions,
