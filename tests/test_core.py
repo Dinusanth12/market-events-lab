@@ -15,6 +15,7 @@ from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, turn_of_ye
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
+from mel.studies import earnings_vs_calendar as evc  # noqa: E402
 from mel.studies.earnings_vs_calendar import classify, decompose_month  # noqa: E402
 from mel.studies.seasonality import UNIVERSE, monthly_excess, scan  # noqa: E402
 
@@ -246,6 +247,42 @@ def test_decompose_month_survives_when_the_rest_of_the_month_also_pays():
     _, p_rest = stats.tstat(df["rest"].to_numpy())
     assert df["rest"].mean() > 0.05 and p_rest < 0.05
     assert classify(p_rest, int((df["n_win"] > 0).sum())) == "survives"
+
+
+def _june_report_prices(effect: float, seed: int = 11):
+    """MKT and a stock that reports on the second June session every year, with `effect` planted as a
+    market-model abnormal return on that report day, for the market_model cross-check tests."""
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2012-01-01", "2024-12-31")
+    m = rng.normal(0.0003, 0.01, len(idx))
+    r = 0.0001 + 1.1 * m + rng.normal(0, 0.012, len(idx))
+    reports = []
+    for y in range(2012, 2025):
+        day = idx[(idx.year == y) & (idx.month == 6)][1]
+        r[idx.get_loc(day)] += effect
+        reports.append(pd.Timestamp(day) + pd.Timedelta(hours=9))       # pre-market: reacts the same day
+    px = pd.DataFrame({"SPY": 100 * np.exp(np.cumsum(m)), "STK": 100 * np.exp(np.cumsum(r))}, index=idx)
+    return px, pd.DataFrame({"when": reports, "surprise": 5.0})
+
+
+def test_market_model_confirms_a_planted_report_window(monkeypatch):
+    # A +4% abnormal return planted on each June report day: the market model (estimated beta, not the
+    # decomposition's beta of one) must recover it and flag the window abnormal against a non-event null.
+    px, reports = _june_report_prices(0.04)
+    monkeypatch.setattr(evc, "earnings_dates", lambda tk: reports)
+    assert len(evc.report_events(px.index, "STK", 6)) == 13
+    mm = evc.market_model(px, "STK", 6, px.index)
+    assert mm["n"] >= 10                                                 # early years lack the estimation window
+    assert abs(mm["caar"] - 0.04) < 0.015
+    assert mm["p"] < 0.01 and mm["p_placebo"] < 0.05 and mm["confirms"]
+
+
+def test_market_model_finds_nothing_on_an_unplanted_window(monkeypatch):
+    # No planted effect: the report window is ordinary, so the beta-adjusted cross-check does not confirm.
+    px, reports = _june_report_prices(0.0, seed=12)
+    monkeypatch.setattr(evc, "earnings_dates", lambda tk: reports)
+    mm = evc.market_model(px, "STK", 6, px.index)
+    assert abs(mm["caar"]) < 0.015 and mm["p_placebo"] > 0.05 and not mm["confirms"]
 
 
 def test_fiscal_quarter_maps_report_month_to_reported_quarter():

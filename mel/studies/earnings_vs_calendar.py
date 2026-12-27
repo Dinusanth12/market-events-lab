@@ -14,6 +14,10 @@ Method, the same exact decomposition study 5 uses, now for any month:
     yfinance earnings feed, the same window study 5 and the earnings study use.
   - Each piece is retested with a t-test across years; Benjamini-Hochberg at a 10% false discovery
     rate guards the rest-of-month returns against the multiple testing of looking at several cells.
+  - A beta-adjusted cross-check, the same one study 5 runs for Planet Fitness: a market-model event
+    study on the month's report windows (an estimated beta, not beta of one), with an empirical p-value
+    against non-event sessions, to confirm the stripped window is genuinely abnormal and the "earnings
+    in disguise" verdict is not a beta-of-one artifact of the SPY-relative decomposition.
 
 A cell is read as an earnings effect when the month is significant but the rest of it is not once the
 report window is removed; a calendar effect when the rest of the month stays significant on its own;
@@ -28,7 +32,8 @@ import pandas as pd
 
 from .. import charts
 from ..data import data_date, prices
-from ..dates import first_on_or_after
+from ..dates import first_on_or_after, fridays
+from ..eventstudy import run as event_study
 from ..stats import bh, bootstrap_ci, tstat
 from .earnings import earnings_dates, reaction_day
 from .seasonality import MONTHS, UNIVERSE, monthly_excess, scan
@@ -48,6 +53,39 @@ def report_window_days(index: pd.DatetimeIndex, ticker: str) -> set:
         for j in range(WIN_K + 1):
             days.add(index[pos + j])
     return days
+
+
+def report_events(index: pd.DatetimeIndex, ticker: str, month: int) -> list[tuple[str, pd.Timestamp]]:
+    """The report reaction day-0 sessions (ticker, day) that fall in `month` - the exact windows
+    decompose_month strips, handed to the market model as events so the stripped piece can be
+    confirmed abnormal with an estimated beta rather than the decomposition's beta of one."""
+    events = []
+    for _, r in earnings_dates(ticker).iterrows():
+        pos = first_on_or_after(index, reaction_day(r["when"]))
+        if pos is None or pos + WIN_K >= len(index):
+            continue
+        if index[pos].month == month:
+            events.append((ticker, index[pos]))
+    return events
+
+
+def market_model(px: pd.DataFrame, ticker: str, month: int, index: pd.DatetimeIndex) -> dict | None:
+    """Beta-adjusted cross-check for a single-stock cell: a market-model event study over the month's
+    report windows, with an empirical p against non-event Fridays (the flagged month excluded, as study
+    5 excludes November), so an earnings verdict rests on an abnormal window and not just beta of one."""
+    events = report_events(index, ticker, month)
+    if not events:
+        return None
+    y0, y1 = int(index.year.min()) + 1, int(index.year.max())
+    placebo = [d for d in fridays(y0, y1, range(1, 13)) if d.month != month]
+    es = event_study(px, MARKET, events, {"window": (0, WIN_K)}, path=(-5, 20),
+                     placebo_days=placebo, draws=3000)
+    w = es["windows"].get("window")
+    if not w:
+        return None
+    p_plac = w.get("p_placebo")
+    return {"n": es["n"], "caar": w["caar"], "t": w["t"], "p": w["p"], "p_placebo": p_plac,
+            "confirms": bool(p_plac is not None and p_plac < 0.05)}
 
 
 def decompose_month(ex: pd.Series, month: int, win_days: set) -> pd.DataFrame:
@@ -117,7 +155,10 @@ def run() -> dict:
             continue
         ex = (r[c["ticker"]] - r[MARKET]).dropna()
         month = MONTHS.index(c["month"]) + 1
-        analyses.append(_analyze(c, decompose_month(ex, month, report_window_days(ex.index, c["ticker"]))))
+        a = _analyze(c, decompose_month(ex, month, report_window_days(ex.index, c["ticker"])))
+        if a["n_report_years"] > 0:
+            a["mm"] = market_model(px, c["ticker"], month, ex.index)     # beta-adjusted cross-check
+        analyses.append(a)
 
     singles = [a for a in analyses if a["kind"] == "single"]
     decomp = [a for a in singles if a["n_report_years"] > 0]
@@ -134,6 +175,8 @@ def run() -> dict:
                "n_decomp": len(decomp),
                "n_earnings": sum(1 for a in decomp if a["verdict"] == "earnings"),
                "n_survives": sum(1 for a in decomp if a["verdict"] == "survives"),
+               "n_mm_confirms": sum(1 for a in decomp if a["verdict"] == "earnings"
+                                    and a.get("mm") and a["mm"]["confirms"]),
                "n_rest_fdr": sum(rest_fdr)}
     return {"name": "earnings_vs_calendar", "title": "Which seasonal edges are really earnings dates",
             "data_through": data_date(px), "summary": summary, "cells": analyses,
@@ -172,10 +215,18 @@ def _chart(singles: list[dict], summary: dict) -> str:
             rcol = charts.SERIES[0] if a["verdict"] == "survives" else charts.SERIES[1]
             bar(yi + 0.23, a["total"], charts.INK2, "Full month")
             bar(yi - 0.23, a["rest"], rcol, "Outside the report window")
+            mm = a.get("mm")
+            if mm and mm.get("caar") is not None:       # the report window, beta-adjusted, as a marker
+                legend = "Report window (market model)" if "mm" not in seen else None
+                seen.add("mm")
+                ax.plot(mm["caar"] * 100, yi, marker="D", ms=6, ls="none", color=charts.SERIES[2],
+                        markeredgecolor=charts.INK, markeredgewidth=0.6, zorder=6, label=legend)
     ax.axvline(0, color=charts.INK2, lw=0.9)
     ax.set_yticks(y, [f"{a['ticker']} {a['month']}" for a in rows])
     ax.set_xlabel("average monthly excess return vs the S&P 500 (%)", color=charts.INK2, fontsize=9)
-    lim = max(abs(v) for a in rows for v in (*a["total"]["ci90"], *a["rest"]["ci90"])) * 100
+    vals = [v for a in rows for v in (*a["total"]["ci90"], *a["rest"]["ci90"])]
+    vals += [a["mm"]["caar"] for a in rows if a.get("mm") and a["mm"].get("caar") is not None]
+    lim = max(abs(v) for v in vals) * 100
     ax.set_xlim(-lim - 4, lim + 8)
     ax.margins(y=0.18)
     ax.legend(frameon=False, fontsize=8.5, loc="upper right", labelcolor=charts.INK2)

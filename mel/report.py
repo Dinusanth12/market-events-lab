@@ -158,6 +158,16 @@ def earnings_vs_calendar_lines(r: dict) -> list[str]:
                    f"({pv(top['total']['p'])}), but {pct(top['rest']['mean'])} ({pv(top['rest']['p'])}) outside the "
                    f"report window, with the two report sessions carrying {pct(top['earn']['mean'])} "
                    f"({pv(top['earn']['p'])}).")
+        mm = top.get("mm")
+        if mm and mm.get("caar") is not None:
+            out.append(f"A market model with an estimated beta agrees that window is abnormal, so the "
+                       f"verdict is not a beta-of-one artifact of the SPY-relative split: "
+                       f"{pct(mm['caar'])} abnormal return over the two report sessions "
+                       f"({pv(mm['p'])} cross-sectional, {pv(mm['p_placebo'])} against non-event sessions, "
+                       f"n={mm['n']}).")
+        if s["n_earnings"] > 1:
+            out.append(f"Across the {s['n_earnings']} earnings-in-disguise cells, the market model confirms "
+                       f"the report window is abnormal against a non-event null in {s['n_mm_confirms']}.")
     elif decomp:
         out.append(f"None of the {s['n_decomp']} single-stock cell{'' if one else 's'} with a report "
                    f"{'loses' if one else 'lose'} significance when the report window is stripped, so the earnings "

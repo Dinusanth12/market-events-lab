@@ -13,6 +13,7 @@
   "n_decomp": 1,
   "n_earnings": 1,
   "n_survives": 0,
+  "n_mm_confirms": 1,
   "n_rest_fdr": 0
  },
  "cells": [
@@ -33,7 +34,7 @@
    "month": "Jul",
    "kind": "index",
    "cell_mean": 0.023655,
-   "cell_p": 0.00228,
+   "cell_p": 0.002279,
    "cell_n": 21,
    "cell_beat": 0.809524,
    "survives_fdr": false,
@@ -45,7 +46,7 @@
    "month": "Nov",
    "kind": "index",
    "cell_mean": 0.019786,
-   "cell_p": 0.038662,
+   "cell_p": 0.038663,
    "cell_n": 21,
    "cell_beat": 0.714286,
    "survives_fdr": false,
@@ -56,7 +57,7 @@
    "ticker": "COST",
    "month": "Nov",
    "kind": "single",
-   "cell_mean": 0.025989,
+   "cell_mean": 0.02599,
    "cell_p": 0.018764,
    "cell_n": 21,
    "cell_beat": 0.619048,
@@ -66,8 +67,8 @@
    "n_missing": 21,
    "total": {
     "n": 21,
-    "mean": 0.025989,
-    "t": 2.557683,
+    "mean": 0.02599,
+    "t": 2.557692,
     "p": 0.018764,
     "ci90": [
      0.010446,
@@ -86,8 +87,8 @@
    },
    "rest": {
     "n": 21,
-    "mean": 0.025989,
-    "t": 2.557683,
+    "mean": 0.02599,
+    "t": 2.557692,
     "p": 0.018764,
     "ci90": [
      0.010446,
@@ -111,7 +112,7 @@
    "total": {
     "n": 12,
     "mean": 0.106154,
-    "t": 5.512564,
+    "t": 5.51256,
     "p": 0.000183,
     "ci90": [
      0.075523,
@@ -121,7 +122,7 @@
    "earn": {
     "n": 12,
     "mean": 0.086852,
-    "t": 4.998446,
+    "t": 4.99845,
     "p": 0.000404,
     "ci90": [
      0.058662,
@@ -139,6 +140,14 @@
     ]
    },
    "verdict": "earnings",
+   "mm": {
+    "n": 8,
+    "caar": 0.123695,
+    "t": 14.620799,
+    "p": 2e-06,
+    "p_placebo": 0.0,
+    "confirms": true
+   },
    "rest_survives_fdr": false
   }
  ],
@@ -149,6 +158,7 @@
   "1 single-stock cell does not sit on any earnings report that month, so the edge cannot be an earnings date: COST in Nov (+2.6%, p = 0.02).",
   "Of the 1 single-stock cell that contains a report, 1 loses the p < 0.05 edge once the two report sessions come out: the apparent monthly effect was the earnings date, not the calendar.",
   "PLNT in Nov: +10.6% over the month (p < 0.001), but +1.9% (p = 0.46) outside the report window, with the two report sessions carrying +8.7% (p < 0.001).",
+  "A market model with an estimated beta agrees that window is abnormal, so the verdict is not a beta-of-one artifact of the SPY-relative split: +12.4% abnormal return over the two report sessions (p < 0.001 cross-sectional, p < 0.001 against non-event sessions, n=8).",
   "No rest-of-month return survives a 10% false discovery rate across the 1 decomposed cell, so no calendar effect here outlasts its earnings date. In sample."
  ]
 }

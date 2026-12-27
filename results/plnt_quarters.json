@@ -35,7 +35,7 @@
    "is_nov": false,
    "n": 10,
    "caar": -0.015682,
-   "p": 0.530687,
+   "p": 0.530686,
    "p_placebo": 0.167333,
    "positive_share": 0.5,
    "window": [
@@ -58,7 +58,7 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.001725,
-   "p": 0.937908,
+   "p": 0.93791,
    "p_placebo": 0.990667,
    "positive_share": 0.555556,
    "window": [
@@ -70,7 +70,7 @@
    "mean_surprise": -2.047778,
    "beat_share": 0.777778,
    "ci90": [
-    -0.035013,
+    -0.035014,
     0.032627
    ]
   },
@@ -89,7 +89,7 @@
     1
    ],
    "drift_caar": 0.023665,
-   "drift_p": 0.413875,
+   "drift_p": 0.413873,
    "mean_surprise": 4.096667,
    "beat_share": 0.888889,
    "ci90": [
