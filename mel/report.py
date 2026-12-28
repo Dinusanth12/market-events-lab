@@ -46,6 +46,20 @@ def seasonality_lines(r: dict) -> list[str]:
             f"{c['beat_share'] * 100:.0f}% of {c['n']} years" for c in r["survivors"]) + ".")
     else:
         out.append("Nothing survives a 10% false discovery rate. The patterns in the heatmap are what noise looks like.")
+    pan = r.get("panel")
+    if pan:
+        tail = ("so monthly seasonality in this universe is distinguishable from noise as a whole."
+                if pan["count_p"] < 0.05 else
+                "so monthly seasonality in this universe is not distinguishable from noise at all.")
+        ks_v = ("also finds the p-value spread off uniform" if real(pan["ks_p"])
+                else "leaves the p-value spread indistinguishable from uniform")
+        agree = "agrees" if (pan["count_p"] < 0.05) == real(pan["ks_p"]) else "reads the other way"
+        out.append(f"Taken as one panel against a month-shuffle null that keeps the cross-ticker correlation "
+                   f"({pan['draws']} draws): {pan['count_obs']} significant cells versus the "
+                   f"{pan['count_null_mean']:.1f} the shuffle averages ({pv(pan['count_p'])}), {tail}")
+        out.append(f"A classic Kolmogorov-Smirnov test of all {pan['tests']} cell p-values against uniform "
+                   f"{agree} ({pv(pan['ks_p'])}): it {ks_v}, though it assumes the cells are independent, "
+                   f"which these overlapping names are not, so it is the looser read of the two.")
     return out
 
 

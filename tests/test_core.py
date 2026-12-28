@@ -17,7 +17,9 @@ from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
 from mel.studies import earnings_vs_calendar as evc  # noqa: E402
 from mel.studies.earnings_vs_calendar import classify, decompose_month  # noqa: E402
-from mel.studies.seasonality import UNIVERSE, monthly_excess, scan  # noqa: E402
+from mel.studies.seasonality import MONTHS as MONTHS_ORDER  # noqa: E402
+from mel.studies.seasonality import UNIVERSE, monthly_excess, panel_test, scan  # noqa: E402
+from mel.studies.seasonality import _cell_tp  # noqa: E402
 
 
 def test_thanksgiving_and_friends():
@@ -341,6 +343,55 @@ def test_scan_returns_one_cell_per_ticker_month():
     cells = scan(monthly_excess(px, today=pd.Timestamp("2026-11-30")))
     assert len(cells) == 12 * len(UNIVERSE)
     assert {"ticker", "month", "mean", "t", "p", "n", "beat_share"} <= set(cells[0])
+
+
+def test_cell_tp_matches_scan_pvalues():
+    # The fast label-driven grouping the panel permutation re-runs must reproduce scan's own
+    # per-cell t and p exactly, so the thousands of null draws score the same statistic.
+    idx = pd.bdate_range("2008-01-01", "2026-11-30")
+    rng = np.random.default_rng(5)
+    px = pd.DataFrame({t: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx)))) for t in UNIVERSE}, index=idx)
+    ex = monthly_excess(px, today=pd.Timestamp("2026-11-30"))
+    cells = scan(ex)
+    t, p, n = _cell_tp(ex[list(UNIVERSE)].to_numpy(), np.asarray(ex.index.month))
+    tickers = list(UNIVERSE)
+    for c in cells:
+        i, j = tickers.index(c["ticker"]), MONTHS_ORDER.index(c["month"])
+        assert n[i, j] == c["n"]
+        if c["p"] == c["p"]:                                # both defined on the same cells
+            np.testing.assert_allclose(p[i, j], c["p"], rtol=1e-6, atol=1e-9)
+            np.testing.assert_allclose(t[i, j], c["t"], rtol=1e-6, atol=1e-9)
+        else:
+            assert np.isnan(p[i, j])
+
+
+def _noise_excess(years: int, sd: float, seed: int) -> pd.DataFrame:
+    """A monthly-excess panel of pure iid N(0, sd) noise, no calendar effect planted."""
+    idx = pd.date_range("2001-01-31", periods=years * 12, freq="ME")
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({t: rng.normal(0, sd, len(idx)) for t in UNIVERSE}, index=idx)
+
+
+def test_panel_test_finds_planted_seasonality():
+    # Give each name its own idiosyncratic special months. The correlation-aware count test should
+    # see an excess of significant cells beyond the month-shuffle null's upper tail, and the KS
+    # cross-check should put the p-value spread well off uniform.
+    ex = _noise_excess(years=22, sd=0.05, seed=1)
+    rng = np.random.default_rng(10)
+    for tk in UNIVERSE:
+        for m in rng.choice(range(1, 13), size=3, replace=False):   # three distinct months per name
+            ex.loc[ex.index.month == m, tk] += 0.06
+    res = panel_test(ex, draws=400, seed=3)
+    assert res["count_obs"] > res["count_null_mean"]
+    assert res["count_p"] < 0.05
+    assert res["ks_p"] < 0.05
+
+
+def test_panel_test_clears_pure_noise():
+    # With no planted calendar effect, neither the count nor the KS cross-check clears its null.
+    res = panel_test(_noise_excess(years=22, sd=0.05, seed=2), draws=400, seed=4)
+    assert res["count_p"] > 0.05
+    assert res["ks_p"] > 0.05
 
 
 def test_fomc_dates_are_clean():

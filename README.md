@@ -47,12 +47,14 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-26 18:57 UTC from prices through 2026-12-24. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-28 15:57 UTC from prices through 2026-12-24. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
 - 156 ticker-by-month tests: 5 clear p < 0.05, where about 7.8 would by luck alone.
 - Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
+- Taken as one panel against a month-shuffle null that keeps the cross-ticker correlation (2000 draws): 5 significant cells versus the 8.9 the shuffle averages (p = 0.95), so monthly seasonality in this universe is not distinguishable from noise at all.
+- A classic Kolmogorov-Smirnov test of all 156 cell p-values against uniform agrees (p = 0.81): it leaves the p-value spread indistinguishable from uniform, though it assumes the cells are independent, which these overlapping names are not, so it is the looser read of the two.
 
 ![Which months each name beats the market](docs/img/seasonality_heatmap.png)
 
@@ -72,6 +74,7 @@ _Auto-generated 2026-12-26 18:57 UTC from prices through 2026-12-24. Every sente
 - 1 single-stock cell does not sit on any earnings report that month, so the edge cannot be an earnings date: COST in Nov (+2.6%, p = 0.02).
 - Of the 1 single-stock cell that contains a report, 1 loses the p < 0.05 edge once the two report sessions come out: the apparent monthly effect was the earnings date, not the calendar.
 - PLNT in Nov: +10.6% over the month (p < 0.001), but +1.9% (p = 0.46) outside the report window, with the two report sessions carrying +8.7% (p < 0.001).
+- A market model with an estimated beta agrees that window is abnormal, so the verdict is not a beta-of-one artifact of the SPY-relative split: +12.4% abnormal return over the two report sessions (p < 0.001 cross-sectional, p < 0.001 against non-event sessions, n=8).
 - No rest-of-month return survives a 10% false discovery rate across the 1 decomposed cell, so no calendar effect here outlasts its earnings date. In sample.
 
 ![Which seasonal edges are really earnings dates](docs/img/earnings_vs_calendar.png)
@@ -175,7 +178,7 @@ _Auto-generated 2026-12-26 18:57 UTC from prices through 2026-12-24. Every sente
 
 ### Does news tone predict tomorrow's return?
 
-- News tone from the GDELT GKG daily files, 55 days 2026-11-01 to 2026-12-25, for 5 consumer names. Articles a day on average: Amazon 73, Walmart 226, Costco 72, Best Buy 44, McDonald's 159.
+- News tone from the GDELT GKG daily files, 57 days 2026-11-01 to 2026-12-27, for 5 consumer names. Articles a day on average: Amazon 72, Walmart 221, Costco 70, Best Buy 44, McDonald's 156.
 - Same session (sanity check): tone and the day's abnormal return are not reliably linked in this sample, correlation -0.03 (p = 0.74, n=165 company-days).
 - Next session (the test): a one-standard-deviation tone shock maps to +0.0% of abnormal return (correlation 0.04, p = 0.61 cross-sectional, p = 0.59 against a shuffled-tone null, n=160 company-days across 5 names); that slope cannot be told from zero, so the news is already in the price by the close.
 - On the 58 one-standard-deviation shocks, the next session moved the same way 53% of the time.
