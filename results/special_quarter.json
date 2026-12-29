@@ -1,0 +1,404 @@
+{
+ "name": "special_quarter",
+ "title": "Does any consumer name have a 'special quarter' like Planet Fitness's November?",
+ "data_through": "2026-12-28",
+ "span": "2006-2026",
+ "names": [
+  {
+   "ticker": "AMZN",
+   "label": "Amazon",
+   "is_reference": false,
+   "n": 74,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 19,
+     "mean_abs": 0.071179,
+     "caar": 0.01251
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 19,
+     "mean_abs": 0.066412,
+     "caar": 0.017476
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 18,
+     "mean_abs": 0.069261,
+     "caar": 0.025898
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 18,
+     "mean_abs": 0.083915,
+     "caar": 0.006617
+    }
+   ],
+   "span": "2007-2025",
+   "test": {
+    "gap": 0.01497,
+    "quarter": 4,
+    "quarter_mean": 0.083915,
+    "rest_mean": 0.068945,
+    "n": 74,
+    "n_quarter": 18,
+    "p": 0.575471,
+    "quarter_label": "Oct-Dec"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "WMT",
+   "label": "Walmart",
+   "is_reference": false,
+   "n": 74,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 19,
+     "mean_abs": 0.037455,
+     "caar": -0.012459
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 19,
+     "mean_abs": 0.0398,
+     "caar": -0.004594
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 18,
+     "mean_abs": 0.027821,
+     "caar": 0.007551
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 18,
+     "mean_abs": 0.037192,
+     "caar": -0.001001
+    }
+   ],
+   "span": "2007-2025",
+   "test": {
+    "gap": 0.005584,
+    "quarter": 2,
+    "quarter_mean": 0.0398,
+    "rest_mean": 0.034216,
+    "n": 74,
+    "n_quarter": 19,
+    "p": 0.857207,
+    "quarter_label": "Apr-Jun"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "TGT",
+   "label": "Target",
+   "is_reference": false,
+   "n": 74,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 19,
+     "mean_abs": 0.05173,
+     "caar": 0.007302
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 19,
+     "mean_abs": 0.052505,
+     "caar": -0.021321
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 18,
+     "mean_abs": 0.057229,
+     "caar": 0.035408
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 18,
+     "mean_abs": 0.075655,
+     "caar": -0.014794
+    }
+   ],
+   "span": "2007-2025",
+   "test": {
+    "gap": 0.021895,
+    "quarter": 4,
+    "quarter_mean": 0.075655,
+    "rest_mean": 0.05376,
+    "n": 74,
+    "n_quarter": 18,
+    "p": 0.299735,
+    "quarter_label": "Oct-Dec"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "COST",
+   "label": "Costco",
+   "is_reference": false,
+   "n": 74,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 19,
+     "mean_abs": 0.031702,
+     "caar": -0.017896
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 18,
+     "mean_abs": 0.020533,
+     "caar": -0.001112
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 7,
+     "mean_abs": 0.015437,
+     "caar": 0.008544
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 30,
+     "mean_abs": 0.026123,
+     "caar": 0.000584
+    }
+   ],
+   "span": "2006-2025",
+   "test": {
+    "gap": 0.008768,
+    "quarter": 1,
+    "quarter_mean": 0.031702,
+    "rest_mean": 0.022933,
+    "n": 74,
+    "n_quarter": 19,
+    "p": 0.344583,
+    "quarter_label": "Jan-Mar"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "NKE",
+   "label": "Nike",
+   "is_reference": false,
+   "n": 75,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 19,
+     "mean_abs": 0.047614,
+     "caar": -0.00739
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 19,
+     "mean_abs": 0.070977,
+     "caar": 0.001752
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 17,
+     "mean_abs": 0.057654,
+     "caar": 0.02133
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 20,
+     "mean_abs": 0.045017,
+     "caar": 0.005064
+    }
+   ],
+   "span": "2006-2025",
+   "test": {
+    "gap": 0.021242,
+    "quarter": 2,
+    "quarter_mean": 0.070977,
+    "rest_mean": 0.049735,
+    "n": 75,
+    "n_quarter": 19,
+    "p": 0.095995,
+    "quarter_label": "Apr-Jun"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "LULU",
+   "label": "Lululemon",
+   "is_reference": false,
+   "n": 70,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 17,
+     "mean_abs": 0.106745,
+     "caar": 0.009032
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 19,
+     "mean_abs": 0.074542,
+     "caar": -0.011127
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 17,
+     "mean_abs": 0.098031,
+     "caar": 0.046044
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 17,
+     "mean_abs": 0.10855,
+     "caar": -0.009492
+    }
+   ],
+   "span": "2008-2025",
+   "test": {
+    "gap": 0.016145,
+    "quarter": 4,
+    "quarter_mean": 0.10855,
+    "rest_mean": 0.092405,
+    "n": 70,
+    "n_quarter": 17,
+    "p": 0.701315,
+    "quarter_label": "Oct-Dec"
+   },
+   "survives_fdr": false
+  },
+  {
+   "ticker": "PLNT",
+   "label": "Planet Fitness",
+   "is_reference": true,
+   "n": 37,
+   "quarters": [
+    {
+     "q": 1,
+     "label": "Jan-Mar",
+     "n": 9,
+     "mean_abs": 0.057808,
+     "caar": -0.013349
+    },
+    {
+     "q": 2,
+     "label": "Apr-Jun",
+     "n": 10,
+     "mean_abs": 0.060682,
+     "caar": -0.015682
+    },
+    {
+     "q": 3,
+     "label": "Jul-Sep",
+     "n": 9,
+     "mean_abs": 0.055556,
+     "caar": -0.001725
+    },
+    {
+     "q": 4,
+     "label": "Oct-Dec",
+     "n": 9,
+     "mean_abs": 0.114765,
+     "caar": 0.114765
+    }
+   ],
+   "span": "2016-2025",
+   "test": {
+    "gap": 0.056655,
+    "quarter": 4,
+    "quarter_mean": 0.114765,
+    "rest_mean": 0.05811,
+    "n": 37,
+    "n_quarter": 9,
+    "p": 0.00085,
+    "quarter_label": "Oct-Dec"
+   },
+   "survives_fdr": false
+  }
+ ],
+ "peers_tested": 6,
+ "raw_p05": 0,
+ "expected_by_chance": 0.3,
+ "n_fdr": 0,
+ "reference": {
+  "ticker": "PLNT",
+  "label": "Planet Fitness",
+  "is_reference": true,
+  "n": 37,
+  "quarters": [
+   {
+    "q": 1,
+    "label": "Jan-Mar",
+    "n": 9,
+    "mean_abs": 0.057808,
+    "caar": -0.013349
+   },
+   {
+    "q": 2,
+    "label": "Apr-Jun",
+    "n": 10,
+    "mean_abs": 0.060682,
+    "caar": -0.015682
+   },
+   {
+    "q": 3,
+    "label": "Jul-Sep",
+    "n": 9,
+    "mean_abs": 0.055556,
+    "caar": -0.001725
+   },
+   {
+    "q": 4,
+    "label": "Oct-Dec",
+    "n": 9,
+    "mean_abs": 0.114765,
+    "caar": 0.114765
+   }
+  ],
+  "span": "2016-2025",
+  "test": {
+   "gap": 0.056655,
+   "quarter": 4,
+   "quarter_mean": 0.114765,
+   "rest_mean": 0.05811,
+   "n": 37,
+   "n_quarter": 9,
+   "p": 0.00085,
+   "quarter_label": "Oct-Dec"
+  },
+  "survives_fdr": false
+ },
+ "img": "docs/img/special_quarter.png",
+ "lines": [
+  "Study 13 finds Planet Fitness's November (Q3) report reaction towers over its other quarters. This runs the same quarter-by-quarter split across the 6 other consumer names and asks whether a dominant-reacting quarter is special to Planet Fitness or common. Each name's biggest quarter is scored by how far its mean report-reaction size runs above the other quarters', with a label permutation over which reports fall in which quarter as the null, 2006-2026.",
+  "Planet Fitness, the reference: its Oct-Dec reports move the stock 11.5% on the reaction window against 5.8% for its other quarters, a 5.7-point gap the permutation puts past chance (p < 0.001, n=37).",
+  "Across the 6 comparison names, 0 show a quarter clearing the null at p < 0.05 and 0 survive a 10% false discovery rate, against the 0.3 a pure-noise universe expects. So a dominant quarter is not something the consumer universe throws up by luck - it is rare, and Planet Fitness's November stands out as one.",
+  "By name, biggest quarter and its permutation p: Nike Apr-Jun (+2.1 pp, p = 0.10); Target Oct-Dec (+2.2 pp, p = 0.30); Costco Jan-Mar (+0.9 pp, p = 0.34); Amazon Oct-Dec (+1.5 pp, p = 0.58); Lululemon Oct-Dec (+1.6 pp, p = 0.70); Walmart Apr-Jun (+0.6 pp, p = 0.86).",
+  "Read: the November-sized catalyst is special to Planet Fitness in this universe; most consumer names move about the same across their four reports. In sample."
+ ]
+}

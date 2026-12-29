@@ -1,7 +1,7 @@
 {
  "name": "earnings_vs_calendar",
  "title": "Which seasonal edges are really earnings dates",
- "data_through": "2026-12-24",
+ "data_through": "2026-12-28",
  "summary": {
   "tests": 156,
   "raw_p05": 5,
@@ -22,7 +22,7 @@
    "month": "Apr",
    "kind": "index",
    "cell_mean": 0.022583,
-   "cell_p": 0.037613,
+   "cell_p": 0.037612,
    "cell_n": 21,
    "cell_beat": 0.809524,
    "survives_fdr": false,
@@ -34,7 +34,7 @@
    "month": "Jul",
    "kind": "index",
    "cell_mean": 0.023655,
-   "cell_p": 0.00228,
+   "cell_p": 0.002279,
    "cell_n": 21,
    "cell_beat": 0.809524,
    "survives_fdr": false,
@@ -46,7 +46,7 @@
    "month": "Nov",
    "kind": "index",
    "cell_mean": 0.019786,
-   "cell_p": 0.038662,
+   "cell_p": 0.038663,
    "cell_n": 21,
    "cell_beat": 0.714286,
    "survives_fdr": false,
@@ -57,7 +57,7 @@
    "ticker": "COST",
    "month": "Nov",
    "kind": "single",
-   "cell_mean": 0.025989,
+   "cell_mean": 0.02599,
    "cell_p": 0.018764,
    "cell_n": 21,
    "cell_beat": 0.619048,
@@ -67,12 +67,12 @@
    "n_missing": 21,
    "total": {
     "n": 21,
-    "mean": 0.025989,
-    "t": 2.557679,
+    "mean": 0.02599,
+    "t": 2.557694,
     "p": 0.018764,
     "ci90": [
      0.010446,
-     0.042007
+     0.042008
     ]
    },
    "earn": {
@@ -87,12 +87,12 @@
    },
    "rest": {
     "n": 21,
-    "mean": 0.025989,
-    "t": 2.557679,
+    "mean": 0.02599,
+    "t": 2.557694,
     "p": 0.018764,
     "ci90": [
      0.010446,
-     0.042007
+     0.042008
     ]
    },
    "verdict": "no_report"
@@ -112,7 +112,7 @@
    "total": {
     "n": 12,
     "mean": 0.106154,
-    "t": 5.512564,
+    "t": 5.512563,
     "p": 0.000183,
     "ci90": [
      0.075523,
@@ -122,7 +122,7 @@
    "earn": {
     "n": 12,
     "mean": 0.086852,
-    "t": 4.998447,
+    "t": 4.99845,
     "p": 0.000404,
     "ci90": [
      0.058662,
@@ -132,8 +132,8 @@
    "rest": {
     "n": 12,
     "mean": 0.019302,
-    "t": 0.758399,
-    "p": 0.464152,
+    "t": 0.7584,
+    "p": 0.464151,
     "ci90": [
      -0.018514,
      0.061164
@@ -143,7 +143,7 @@
    "mm": {
     "n": 8,
     "caar": 0.123695,
-    "t": 14.620709,
+    "t": 14.620747,
     "p": 2e-06,
     "p_placebo": 0.0,
     "confirms": true
