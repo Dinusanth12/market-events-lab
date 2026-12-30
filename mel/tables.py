@@ -99,6 +99,21 @@ def plnt_quarters(r: dict) -> list[dict]:
     return tabs
 
 
+def special_quarter(r: dict) -> list[dict]:
+    named = [x for x in r["names"] if x["test"]["gap"] == x["test"]["gap"]]
+    named.sort(key=lambda x: x["test"]["gap"], reverse=True)
+    rows = []
+    for x in named:
+        t = x["test"]
+        flag = "reference" if x["is_reference"] else ("FDR" if x.get("survives_fdr") else None)
+        note = (f"biggest quarter {t['quarter_label']}: {t['quarter_mean'] * 100:.1f}% mean |reaction| vs "
+                f"{t['rest_mean'] * 100:.1f}% the other quarters, over {t['n']} reports; label-permutation p")
+        rows.append(row(x["label"], {"mean": t["gap"], "p": t["p"], "n": t["n"]}, note=note, flag=flag))
+    return [{"caption": "Each name's biggest-reacting quarter minus its other quarters, in mean absolute "
+                        "day-0-to-1 reaction. Planet Fitness is the reference the question is built on. "
+                        "Click a header to sort.", "rows": rows, "sort": True}]
+
+
 _EVC_FLAG = {"earnings": "earnings", "survives": "calendar", "no_report": "no report", "index": "index"}
 _EVC_NOTE = {"earnings": "significant over the month, but not once the two report sessions are stripped",
              "survives": "still significant outside the report window",
@@ -306,7 +321,8 @@ def robustness(r: dict) -> list[dict]:
 
 
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
-         "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters, "holiday": holiday,
+         "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters,
+         "special_quarter": special_quarter, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "fomc_predict": fomc_predict,
          "turn_of_year": turn_of_year, "prime_day": prime_day,
          "retail_sales": macro_surprise, "cpi": macro_surprise,

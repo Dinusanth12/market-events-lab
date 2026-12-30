@@ -1,12 +1,12 @@
 {
  "name": "earnings_vs_calendar",
  "title": "Which seasonal edges are really earnings dates",
- "data_through": "2026-12-28",
+ "data_through": "2026-12-29",
  "summary": {
   "tests": 156,
   "raw_p05": 5,
   "expected_by_chance": 7.8,
-  "n_fdr": 1,
+  "n_fdr": 2,
   "n_index": 3,
   "n_single": 2,
   "n_no_report": 1,
@@ -21,10 +21,10 @@
    "ticker": "SPY",
    "month": "Apr",
    "kind": "index",
-   "cell_mean": 0.022583,
-   "cell_p": 0.037612,
-   "cell_n": 21,
-   "cell_beat": 0.809524,
+   "cell_mean": 0.020697,
+   "cell_p": 0.047908,
+   "cell_n": 22,
+   "cell_beat": 0.772727,
    "survives_fdr": false,
    "n_report_years": 0,
    "verdict": "index"
@@ -33,11 +33,11 @@
    "ticker": "SPY",
    "month": "Jul",
    "kind": "index",
-   "cell_mean": 0.023655,
-   "cell_p": 0.002279,
-   "cell_n": 21,
-   "cell_beat": 0.809524,
-   "survives_fdr": false,
+   "cell_mean": 0.024286,
+   "cell_p": 0.001191,
+   "cell_n": 22,
+   "cell_beat": 0.818182,
+   "survives_fdr": true,
    "n_report_years": 0,
    "verdict": "index"
   },
@@ -45,10 +45,10 @@
    "ticker": "SPY",
    "month": "Nov",
    "kind": "index",
-   "cell_mean": 0.019786,
-   "cell_p": 0.038663,
-   "cell_n": 21,
-   "cell_beat": 0.714286,
+   "cell_mean": 0.020842,
+   "cell_p": 0.024324,
+   "cell_n": 22,
+   "cell_beat": 0.727273,
    "survives_fdr": false,
    "n_report_years": 0,
    "verdict": "index"
@@ -57,26 +57,26 @@
    "ticker": "COST",
    "month": "Nov",
    "kind": "single",
-   "cell_mean": 0.02599,
-   "cell_p": 0.018764,
-   "cell_n": 21,
-   "cell_beat": 0.619048,
+   "cell_mean": 0.02442,
+   "cell_p": 0.021317,
+   "cell_n": 22,
+   "cell_beat": 0.590909,
    "survives_fdr": false,
-   "n_years": 21,
+   "n_years": 22,
    "n_report_years": 0,
-   "n_missing": 21,
+   "n_missing": 22,
    "total": {
-    "n": 21,
-    "mean": 0.02599,
-    "t": 2.557694,
-    "p": 0.018764,
+    "n": 22,
+    "mean": 0.02442,
+    "t": 2.488137,
+    "p": 0.021317,
     "ci90": [
-     0.010446,
-     0.042008
+     0.009018,
+     0.040863
     ]
    },
    "earn": {
-    "n": 21,
+    "n": 22,
     "mean": 0.0,
     "t": null,
     "p": null,
@@ -86,13 +86,13 @@
     ]
    },
    "rest": {
-    "n": 21,
-    "mean": 0.02599,
-    "t": 2.557694,
-    "p": 0.018764,
+    "n": 22,
+    "mean": 0.02442,
+    "t": 2.488137,
+    "p": 0.021317,
     "ci90": [
-     0.010446,
-     0.042008
+     0.009018,
+     0.040863
     ]
    },
    "verdict": "no_report"
@@ -122,7 +122,7 @@
    "earn": {
     "n": 12,
     "mean": 0.086852,
-    "t": 4.99845,
+    "t": 4.998446,
     "p": 0.000404,
     "ci90": [
      0.058662,
@@ -132,8 +132,8 @@
    "rest": {
     "n": 12,
     "mean": 0.019302,
-    "t": 0.7584,
-    "p": 0.464151,
+    "t": 0.758402,
+    "p": 0.46415,
     "ci90": [
      -0.018514,
      0.061164
@@ -142,8 +142,8 @@
    "verdict": "earnings",
    "mm": {
     "n": 8,
-    "caar": 0.123695,
-    "t": 14.620747,
+    "caar": 0.123694,
+    "t": 14.620729,
     "p": 2e-06,
     "p_placebo": 0.0,
     "confirms": true
@@ -153,9 +153,9 @@
  ],
  "img": "docs/img/earnings_vs_calendar.png",
  "lines": [
-  "Study 1's scan flags 5 ticker-by-month cells at p < 0.05 across 156 tests, fewer than the 7.8 expected by chance, and 1 survives a 10% false discovery rate. Stripping the two-session earnings window from each asks how many of the rest are an earnings date wearing a calendar costume.",
+  "Study 1's scan flags 5 ticker-by-month cells at p < 0.05 across 156 tests, fewer than the 7.8 expected by chance, and 2 survive a 10% false discovery rate. Stripping the two-session earnings window from each asks how many of the rest are an earnings date wearing a calendar costume.",
   "3 of the 5 are the S&P 500 or a sector ETF (SPY in Apr, SPY in Jul, SPY in Nov), with no single company reporting, so there is nothing to strip; 2 are single stocks.",
-  "1 single-stock cell does not sit on any earnings report that month, so the edge cannot be an earnings date: COST in Nov (+2.6%, p = 0.02).",
+  "1 single-stock cell does not sit on any earnings report that month, so the edge cannot be an earnings date: COST in Nov (+2.4%, p = 0.02).",
   "Of the 1 single-stock cell that contains a report, 1 loses the p < 0.05 edge once the two report sessions come out: the apparent monthly effect was the earnings date, not the calendar.",
   "PLNT in Nov: +10.6% over the month (p < 0.001), but +1.9% (p = 0.46) outside the report window, with the two report sessions carrying +8.7% (p < 0.001).",
   "A market model with an estimated beta agrees that window is abnormal, so the verdict is not a beta-of-one artifact of the SPY-relative split: +12.4% abnormal return over the two report sessions (p < 0.001 cross-sectional, p < 0.001 against non-event sessions, n=8).",

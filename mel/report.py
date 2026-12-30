@@ -141,6 +141,52 @@ def plnt_quarters_lines(r: dict) -> list[str]:
     return out
 
 
+def special_quarter_lines(r: dict) -> list[str]:
+    ref, peers = r["reference"], [x for x in r["names"] if not x["is_reference"]]
+    rt = ref["test"]
+    tested = [x for x in peers if x["test"]["p"] == x["test"]["p"]]
+    out = [f"Study 13 finds Planet Fitness's Q3 report, which lands in November, moves the stock far harder "
+           f"than its other three quarters. This runs the same quarter-by-quarter split across {len(peers)} "
+           f"consumer names ({', '.join(x['label'] for x in peers)}) to ask whether a dominant-reacting "
+           f"quarter is special to Planet Fitness or something most consumer stocks show by luck. Each name's "
+           f"statistic is the largest gap between one quarter's mean absolute report-day reaction (day 0 to 1, "
+           f"market model vs the S&P 500) and its other quarters', with a label permutation over which reports "
+           f"fall in which quarter as the null, so choosing the biggest of up to four quarters is paid for."]
+    out.append(f"Planet Fitness, the reference the question is built on: its biggest-reacting quarter is the "
+               f"{rt['quarter_label']} report, {rt['gap'] * 100:.1f} percentage points above its other quarters "
+               f"({rt['quarter_mean'] * 100:.1f}% mean absolute move vs {rt['rest_mean'] * 100:.1f}%), "
+               f"{pv(rt['p'])} by the permutation over {rt['n']} reports {ref['span']}.")
+    cmp = ("fewer than" if r["raw_p05"] < r["expected_by_chance"] - 0.5
+           else "about" if abs(r["raw_p05"] - r["expected_by_chance"]) <= 0.5 else "more than")
+    out.append(f"Across the {len(tested)} comparison names, {r['raw_p05']} clear the permutation null at "
+               f"p < 0.05, {cmp} the {r['expected_by_chance']} a pure-noise universe expects, and {r['n_fdr']} "
+               f"{'survives' if r['n_fdr'] == 1 else 'survive'} a 10% false discovery rate.")
+    if r["n_fdr"]:
+        survs = [x for x in peers if x.get("survives_fdr")]
+        names = "; ".join(f"{x['label']} ({x['test']['quarter_label']}, {x['test']['gap'] * 100:.1f} pp, "
+                          f"{pv(x['test']['p'])})" for x in survs)
+        out.append(f"Survivor{'' if len(survs) == 1 else 's'}: {names}.")
+    if tested:
+        strongest = min(tested, key=lambda x: x["test"]["p"])
+        st = strongest["test"]
+        rel = f", {rt['gap'] / st['gap']:.1f} times as large" if st["gap"] > 0 else ""
+        out.append(f"The strongest comparison name is {strongest['label']}, whose {st['quarter_label']} quarter "
+                   f"runs {st['gap'] * 100:.1f} percentage points above its others ({pv(st['p'])}), "
+                   f"{'clearing' if real(st['p']) else 'short of'} the 0.05 null; Planet Fitness's gap is "
+                   f"{rt['gap'] * 100:.1f} percentage points{rel}.")
+    if r["n_fdr"] == 0:
+        out.append(f"Read: a dominant-reacting quarter is not something this consumer universe shows by luck. "
+                   f"No comparison name has one quarter that clears its own label permutation once the choice of "
+                   f"quarter is paid for, while Planet Fitness's {rt['quarter_label']} report towers at "
+                   f"{pv(rt['p'])}, so the special quarter is particular to Planet Fitness, not a generic "
+                   f"feature of consumer earnings. In sample.")
+    else:
+        out.append(f"Read: {r['n_fdr']} of the {len(tested)} comparison names carry a special quarter that "
+                   f"survives the false discovery rate, so a dominant-reacting quarter is not unique to Planet "
+                   f"Fitness. In sample.")
+    return out
+
+
 def earnings_vs_calendar_lines(r: dict) -> list[str]:
     s, cells = r["summary"], r["cells"]
     cmp = ("fewer than" if s["raw_p05"] < s["expected_by_chance"] - 0.5
@@ -610,7 +656,7 @@ def robustness_lines(r: dict) -> list[str]:
 
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "earnings_vs_calendar": earnings_vs_calendar_lines, "plnt_quarters": plnt_quarters_lines,
-         "holiday": holiday_lines,
+         "special_quarter": special_quarter_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "fomc_predict": fomc_predict_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines,
@@ -618,7 +664,7 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "payrolls": macro_surprise_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
-        "plnt_quarters": ["img"],
+        "plnt_quarters": ["img"], "special_quarter": ["img"],
         "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"],
         "fomc": ["img_spy", "img_eras", "img_tlt"],

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mel import dates, eventstudy, factormodel, gdelt, macro, retail, stats, tables  # noqa: E402
 from mel.data import coverage_warnings, settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
-from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, turn_of_year  # noqa: E402
+from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, special_quarter, turn_of_year  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
@@ -333,6 +333,41 @@ def test_label_permutation_flags_a_planted_quarter_gap():
 
     tiny = plnt_quarters.label_permutation([0.1, 0.2, 0.3], [True, False, False])
     assert tiny["p"] != tiny["p"] and tiny["n_nov"] == 1  # too few to permute, NaN not a crash
+
+
+def test_special_quarter_test_flags_a_planted_dominant_quarter():
+    # Forty reports across four calendar quarters; quarter 4 reacts a planted 8% harder in absolute
+    # size, the rest are small symmetric noise. The max-over-quarters gap with its label permutation
+    # should single out quarter 4 and flag it past chance.
+    rng = np.random.default_rng(7)
+    quarters = np.repeat([1, 2, 3, 4], 10)
+    cars = rng.normal(0.0, 0.01, 40)
+    cars[quarters == 4] += rng.choice([-0.08, 0.08], 10)      # a big swing either way, so |car| is large
+    out = special_quarter.special_quarter_test(cars, quarters, draws=5000, seed=3)
+    assert out["quarter"] == 4 and out["n"] == 40
+    assert out["gap"] > 0 and out["p"] < 0.05
+    assert out["quarter_mean"] > out["rest_mean"]
+
+
+def test_special_quarter_test_null_and_thin_sample():
+    # Equal-magnitude reactions in every quarter: every quarter-vs-rest gap is exactly zero, so the
+    # observed max gap is zero and the permutation can never beat it -> p = 1, no false positive.
+    quarters = np.repeat([1, 2, 3, 4], 5)
+    flat = np.where(np.arange(20) % 2, 0.05, -0.05)          # all |car| = 0.05, split across quarters
+    null = special_quarter.special_quarter_test(flat, quarters, draws=2000, seed=1)
+    assert abs(null["gap"]) < 1e-9 and null["p"] > 0.9
+
+    # Fewer than six reports, or fewer than two quarters with two reports each, is too thin to split.
+    thin = special_quarter.special_quarter_test([0.01, 0.02, 0.03], [1, 2, 3], draws=100)
+    assert thin["p"] != thin["p"] and thin["quarter"] is None
+    one_q = special_quarter.special_quarter_test([0.01] * 6, [1, 1, 1, 1, 1, 2], draws=100)
+    assert one_q["p"] != one_q["p"]                          # only one quarter has >= 2 reports
+
+
+def test_calendar_quarter_maps_month():
+    cq = special_quarter.calendar_quarter
+    assert cq("2024-02-15") == 1 and cq("2024-05-09") == 2
+    assert cq("2024-08-06") == 3 and cq("2024-11-07") == 4
 
 
 def test_scan_returns_one_cell_per_ticker_month():
