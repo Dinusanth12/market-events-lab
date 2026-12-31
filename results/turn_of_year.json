@@ -1,7 +1,7 @@
 {
  "name": "turn_of_year",
  "title": "Santa Claus rally and the turn of the year",
- "data_through": "2026-12-29",
+ "data_through": "2026-12-30",
  "split_year": 2010,
  "santa": {
   "n": 21,
@@ -33,7 +33,7 @@
    0.0072,
    0.008524
   ],
-  "other_mean": 0.000377,
+  "other_mean": 0.000379,
   "windows": {
    "santa": {
     "window": [
@@ -41,10 +41,10 @@
      6
     ],
     "mean": 0.00602,
-    "t": 1.321673,
-    "p": 0.201197,
-    "p_placebo": 0.5905,
-    "placebo_mean": 0.002782,
+    "t": 1.32169,
+    "p": 0.201191,
+    "p_placebo": 0.6305,
+    "placebo_mean": 0.003002,
     "n": 21,
     "beat_share": 0.714286
    },
@@ -54,42 +54,42 @@
      11
     ],
     "mean": 0.002505,
-    "t": 0.452728,
-    "p": 0.655617,
-    "p_placebo": 0.9945,
-    "placebo_mean": 0.002229,
+    "t": 0.452704,
+    "p": 0.655634,
+    "p_placebo": 0.9885,
+    "placebo_mean": 0.002185,
     "n": 21,
     "beat_share": 0.761905
    }
   },
   "placebo_band": {
    "lo": [
-    -0.003976,
-    -0.005057,
-    -0.00599,
-    -0.006424,
-    -0.006655,
-    -0.0069,
-    -0.007282,
-    -0.007383,
-    -0.007964,
-    -0.008057,
-    -0.008124,
-    -0.008363
+    -0.004088,
+    -0.0054,
+    -0.006005,
+    -0.006617,
+    -0.00713,
+    -0.007381,
+    -0.007442,
+    -0.007673,
+    -0.007971,
+    -0.007929,
+    -0.008139,
+    -0.007958
    ],
    "hi": [
-    0.004545,
-    0.006304,
-    0.00746,
-    0.008922,
-    0.010067,
-    0.010963,
-    0.012033,
-    0.012727,
-    0.013851,
-    0.014548,
-    0.015628,
-    0.016687
+    0.004724,
+    0.006651,
+    0.008102,
+    0.009359,
+    0.010507,
+    0.011823,
+    0.01282,
+    0.013732,
+    0.014536,
+    0.01574,
+    0.01659,
+    0.017387
    ]
   }
  },
@@ -119,15 +119,15 @@
      -0.002489,
      -0.003223,
      -0.003947,
-     -0.003922,
+     -0.003921,
      -0.003898,
      -0.003716,
-     -0.002291,
+     -0.00229,
      -0.001669,
      -0.000561,
      -0.000262
     ],
-    "other_mean": -0.0,
+    "other_mean": -1e-06,
     "windows": {
      "turn": {
       "window": [
@@ -135,10 +135,10 @@
        4
       ],
       "mean": -0.003898,
-      "t": -0.984485,
-      "p": 0.33431,
-      "p_placebo": 0.2055,
-      "placebo_mean": 1.7e-05,
+      "t": -0.984478,
+      "p": 0.334313,
+      "p_placebo": 0.2115,
+      "placebo_mean": 1.1e-05,
       "n": 26,
       "beat_share": 0.423077
      },
@@ -148,40 +148,40 @@
        9
       ],
       "mean": 0.003636,
-      "t": 1.226633,
-      "p": 0.231388,
-      "p_placebo": 0.188,
-      "placebo_mean": -0.000165,
+      "t": 1.226607,
+      "p": 0.231398,
+      "p_placebo": 0.1905,
+      "placebo_mean": -0.00017,
       "n": 26,
       "beat_share": 0.576923
      }
     },
     "placebo_band": {
      "lo": [
-      -0.002284,
-      -0.003092,
-      -0.003615,
-      -0.004162,
-      -0.004592,
-      -0.005058,
-      -0.005432,
-      -0.005967,
-      -0.006453,
-      -0.006562,
-      -0.00696
+      -0.002288,
+      -0.00305,
+      -0.003563,
+      -0.004218,
+      -0.004614,
+      -0.005094,
+      -0.00557,
+      -0.005981,
+      -0.006455,
+      -0.006693,
+      -0.00702
      ],
      "hi": [
-      0.002205,
-      0.003198,
-      0.003838,
-      0.004377,
-      0.004924,
-      0.005265,
-      0.005429,
-      0.005994,
-      0.006321,
-      0.006568,
-      0.006735
+      0.002339,
+      0.003248,
+      0.003977,
+      0.004355,
+      0.004822,
+      0.005303,
+      0.005651,
+      0.006053,
+      0.00632,
+      0.006632,
+      0.006674
      ]
     }
    },
@@ -209,11 +209,11 @@
      -0.010729,
      -0.010681,
      -0.00854,
-     -0.006738,
+     -0.006737,
      -0.009073,
      -0.004984
     ],
-    "other_mean": -0.0,
+    "other_mean": -1e-06,
     "windows": {
      "turn": {
       "window": [
@@ -221,10 +221,10 @@
        4
       ],
       "mean": -0.010729,
-      "t": -1.482304,
-      "p": 0.176543,
+      "t": -1.482362,
+      "p": 0.176528,
       "p_placebo": 0.043,
-      "placebo_mean": 8.7e-05,
+      "placebo_mean": 9.5e-05,
       "n": 9,
       "beat_share": 0.444444
      },
@@ -234,40 +234,40 @@
        9
       ],
       "mean": 0.005745,
-      "t": 1.015872,
-      "p": 0.339426,
-      "p_placebo": 0.222,
-      "placebo_mean": -0.000161,
+      "t": 1.015896,
+      "p": 0.339415,
+      "p_placebo": 0.219,
+      "placebo_mean": -0.00025,
       "n": 9,
       "beat_share": 0.555556
      }
     },
     "placebo_band": {
      "lo": [
-      -0.003792,
-      -0.005214,
-      -0.006302,
-      -0.00703,
-      -0.007559,
-      -0.008592,
-      -0.009234,
-      -0.009584,
-      -0.010443,
-      -0.010947,
-      -0.011591
+      -0.003724,
+      -0.005237,
+      -0.00615,
+      -0.007146,
+      -0.007772,
+      -0.0085,
+      -0.008997,
+      -0.009963,
+      -0.010502,
+      -0.011026,
+      -0.011455
      ],
      "hi": [
-      0.004012,
-      0.005504,
-      0.006636,
-      0.007592,
-      0.008306,
-      0.008772,
-      0.009405,
-      0.009856,
-      0.010437,
-      0.010533,
-      0.011257
+      0.003919,
+      0.005543,
+      0.006527,
+      0.007367,
+      0.007937,
+      0.008766,
+      0.009326,
+      0.009757,
+      0.010058,
+      0.010577,
+      0.010884
      ]
     },
     "span": "2001-2009"
@@ -292,7 +292,7 @@
      -0.000679,
      -0.000523,
      -0.000128,
-     0.000152,
+     0.000153,
      -0.000281,
      -2.9e-05,
      0.001018,
@@ -300,7 +300,7 @@
      0.003946,
      0.002238
     ],
-    "other_mean": -0.0,
+    "other_mean": -1e-06,
     "windows": {
      "turn": {
       "window": [
@@ -308,10 +308,10 @@
        4
       ],
       "mean": -0.000281,
-      "t": -0.061018,
-      "p": 0.9521,
-      "p_placebo": 0.9295,
-      "placebo_mean": 2.1e-05,
+      "t": -0.060973,
+      "p": 0.952136,
+      "p_placebo": 0.9385,
+      "placebo_mean": 1.2e-05,
       "n": 17,
       "beat_share": 0.411765
      },
@@ -321,40 +321,40 @@
        9
       ],
       "mean": 0.002519,
-      "t": 0.718184,
-      "p": 0.483,
-      "p_placebo": 0.4455,
-      "placebo_mean": -0.0002,
+      "t": 0.718131,
+      "p": 0.483032,
+      "p_placebo": 0.449,
+      "placebo_mean": -0.000231,
       "n": 17,
       "beat_share": 0.588235
      }
     },
     "placebo_band": {
      "lo": [
-      -0.002765,
-      -0.003807,
-      -0.004492,
-      -0.005102,
-      -0.005624,
-      -0.006422,
-      -0.00665,
-      -0.007472,
-      -0.007946,
-      -0.008183,
-      -0.008601
+      -0.002801,
+      -0.003812,
+      -0.004473,
+      -0.00515,
+      -0.005729,
+      -0.006329,
+      -0.006869,
+      -0.007486,
+      -0.00815,
+      -0.00839,
+      -0.008671
      ],
      "hi": [
-      0.002776,
-      0.004014,
-      0.004597,
-      0.005254,
-      0.005732,
-      0.006364,
-      0.006571,
-      0.007013,
-      0.00735,
-      0.00765,
-      0.007781
+      0.002801,
+      0.003997,
+      0.004544,
+      0.005161,
+      0.005868,
+      0.006344,
+      0.006593,
+      0.007158,
+      0.007373,
+      0.007677,
+      0.00801
      ]
     },
     "span": "2010-2026"
@@ -393,7 +393,7 @@
      0.004939,
      0.003192
     ],
-    "other_mean": -0.000154,
+    "other_mean": -0.000156,
     "windows": {
      "turn": {
       "window": [
@@ -403,8 +403,8 @@
       "mean": 0.002219,
       "t": 0.440176,
       "p": 0.66453,
-      "p_placebo": 0.453,
-      "placebo_mean": -0.001016,
+      "p_placebo": 0.4625,
+      "placebo_mean": -0.001018,
       "n": 21,
       "beat_share": 0.52381
      },
@@ -414,40 +414,40 @@
        9
       ],
       "mean": 0.000973,
-      "t": 0.237596,
-      "p": 0.814611,
-      "p_placebo": 0.6755,
-      "placebo_mean": -0.000843,
+      "t": 0.237584,
+      "p": 0.814621,
+      "p_placebo": 0.664,
+      "placebo_mean": -0.000822,
       "n": 21,
       "beat_share": 0.333333
      }
     },
     "placebo_band": {
      "lo": [
-      -0.003299,
-      -0.00459,
-      -0.005724,
-      -0.006698,
-      -0.0076,
-      -0.008299,
-      -0.009121,
+      -0.003301,
+      -0.004607,
+      -0.005826,
+      -0.006864,
+      -0.007543,
+      -0.008309,
+      -0.009148,
       -0.009791,
-      -0.010536,
-      -0.011119,
-      -0.011577
+      -0.010612,
+      -0.011112,
+      -0.011716
      ],
      "hi": [
-      0.002802,
-      0.004043,
-      0.004734,
-      0.005141,
-      0.005688,
-      0.005904,
-      0.006214,
-      0.006875,
-      0.007253,
-      0.007484,
-      0.007894
+      0.0029,
+      0.00391,
+      0.004571,
+      0.005138,
+      0.005567,
+      0.006037,
+      0.006377,
+      0.006709,
+      0.006977,
+      0.00748,
+      0.007671
      ]
     }
    },
@@ -467,30 +467,30 @@
      9
     ],
     "caar_path": [
-     0.006193,
-     -0.000687,
-     -0.001014,
-     -0.000433,
-     0.001535,
-     0.004138,
+     0.006192,
+     -0.000688,
+     -0.001015,
+     -0.000434,
+     0.001534,
+     0.004137,
      -0.001419,
      -0.000124,
      -0.00321,
-     -0.003951,
+     -0.003952,
      0.000156
     ],
-    "other_mean": -0.000154,
+    "other_mean": -0.000156,
     "windows": {
      "turn": {
       "window": [
        -1,
        4
       ],
-      "mean": 0.004138,
-      "t": 0.294063,
-      "p": 0.787882,
-      "p_placebo": 0.61,
-      "placebo_mean": -0.001001,
+      "mean": 0.004137,
+      "t": 0.294027,
+      "p": 0.787906,
+      "p_placebo": 0.6005,
+      "placebo_mean": -0.001158,
       "n": 4,
       "beat_share": 0.5
      },
@@ -500,40 +500,40 @@
        9
       ],
       "mean": -0.003982,
-      "t": -0.928551,
-      "p": 0.421613,
-      "p_placebo": 0.7535,
-      "placebo_mean": -0.000993,
+      "t": -0.928547,
+      "p": 0.421615,
+      "p_placebo": 0.7385,
+      "placebo_mean": -0.000988,
       "n": 4,
       "beat_share": 0.25
      }
     },
     "placebo_band": {
      "lo": [
-      -0.007043,
-      -0.010349,
-      -0.012655,
-      -0.014524,
-      -0.016316,
-      -0.017918,
-      -0.019363,
-      -0.020816,
-      -0.022221,
-      -0.023359,
-      -0.02432
+      -0.007103,
+      -0.009837,
+      -0.01248,
+      -0.014495,
+      -0.016433,
+      -0.018045,
+      -0.01907,
+      -0.020519,
+      -0.022149,
+      -0.023394,
+      -0.024945
      ],
      "hi": [
-      0.006734,
-      0.009396,
-      0.011593,
-      0.012781,
-      0.014385,
-      0.015174,
-      0.016585,
-      0.017539,
-      0.018209,
-      0.019177,
-      0.020758
+      0.006769,
+      0.009387,
+      0.011534,
+      0.013187,
+      0.014047,
+      0.015234,
+      0.01626,
+      0.017426,
+      0.018387,
+      0.019451,
+      0.020263
      ]
     },
     "span": "2006-2009"
@@ -557,27 +557,27 @@
      -0.000345,
      0.002453,
      0.003416,
-     0.002949,
+     0.00295,
      0.003356,
-     0.001767,
+     0.001768,
      0.002384,
      0.002776,
      0.002418,
      0.007031,
      0.003906
     ],
-    "other_mean": -0.000154,
+    "other_mean": -0.000156,
     "windows": {
      "turn": {
       "window": [
        -1,
        4
       ],
-      "mean": 0.001767,
-      "t": 0.320365,
-      "p": 0.752837,
-      "p_placebo": 0.5795,
-      "placebo_mean": -0.001004,
+      "mean": 0.001768,
+      "t": 0.320387,
+      "p": 0.752822,
+      "p_placebo": 0.563,
+      "placebo_mean": -0.00102,
       "n": 17,
       "beat_share": 0.529412
      },
@@ -587,9 +587,9 @@
        9
       ],
       "mean": 0.002139,
-      "t": 0.430907,
-      "p": 0.672285,
-      "p_placebo": 0.5125,
+      "t": 0.430891,
+      "p": 0.672296,
+      "p_placebo": 0.5115,
       "placebo_mean": -0.000861,
       "n": 17,
       "beat_share": 0.352941
@@ -597,30 +597,30 @@
     },
     "placebo_band": {
      "lo": [
-      -0.003618,
-      -0.005278,
-      -0.006376,
-      -0.007479,
-      -0.008274,
-      -0.009141,
-      -0.009722,
-      -0.010699,
-      -0.011279,
-      -0.012073,
-      -0.012589
+      -0.003616,
+      -0.005037,
+      -0.0063,
+      -0.007565,
+      -0.008318,
+      -0.009066,
+      -0.009935,
+      -0.01067,
+      -0.01114,
+      -0.012013,
+      -0.012652
      ],
      "hi": [
-      0.003318,
-      0.004448,
-      0.005367,
-      0.00588,
-      0.006591,
-      0.006769,
-      0.007007,
-      0.007708,
-      0.007752,
-      0.00822,
-      0.008756
+      0.003204,
+      0.004444,
+      0.005378,
+      0.006011,
+      0.006439,
+      0.006855,
+      0.007249,
+      0.007632,
+      0.008074,
+      0.008717,
+      0.008696
      ]
     },
     "span": "2010-2026"
@@ -632,13 +632,13 @@
  "img_turn": "docs/img/turn_small_cap.png",
  "img_eras": "docs/img/turn_eras.png",
  "lines": [
-  "Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.59 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
+  "Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.63 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.",
   "The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.",
   "Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.",
   "small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.",
-  "micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.45 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.",
-  "small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.93, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.",
-  "micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.61, n=4) vs +0.2% over 2010-2026 (p = 0.58, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.",
+  "micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.",
+  "small caps (IWM), split at 2010: -1.1% over 2001-2009 (p = 0.04, n=9) vs -0.0% over 2010-2026 (p = 0.94, n=17). So far from a premium, small caps reliably lagged large caps at the turn before 2010 and are indistinguishable from an ordinary stretch since.",
+  "micro caps (IWC), split at 2010: +0.4% over 2006-2009 (p = 0.60, n=4) vs +0.2% over 2010-2026 (p = 0.56, n=17). Neither era shows a reliable micro premium at the turn. The early era is only 4 turns, too few to read on its own.",
   "Read: the small-firm turn-of-year premium does not survive in these tradeable ETFs. Neither the small-cap nor the micro-cap spread beats an ordinary stretch at the turn, in the full sample or since 2010; a once-real effect found in the smallest deciles decades ago is gone where it could actually be traded. In sample."
  ]
 }

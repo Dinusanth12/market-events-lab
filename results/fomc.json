@@ -1,7 +1,7 @@
 {
  "name": "fomc",
  "title": "The pre-FOMC drift",
- "data_through": "2026-12-29",
+ "data_through": "2026-12-30",
  "n_events": 263,
  "span": "1994-2026",
  "per_year": 7.969697,
@@ -33,7 +33,7 @@
    0.005275,
    0.00452
   ],
-  "other_mean": 0.000394,
+  "other_mean": 0.000393,
   "windows": {
    "pre": {
     "window": [
@@ -41,10 +41,10 @@
      -1
     ],
     "mean": 0.001312,
-    "t": 1.688903,
-    "p": 0.092428,
-    "p_placebo": 0.1755,
-    "placebo_mean": 0.000325,
+    "t": 1.688946,
+    "p": 0.09242,
+    "p_placebo": 0.184,
+    "placebo_mean": 0.000332,
     "n": 263,
     "beat_share": 0.562738
    },
@@ -54,10 +54,10 @@
      0
     ],
     "mean": 0.002286,
-    "t": 3.211412,
+    "t": 3.211356,
     "p": 0.001486,
-    "p_placebo": 0.01,
-    "placebo_mean": 0.000397,
+    "p_placebo": 0.0145,
+    "placebo_mean": 0.000407,
     "n": 263,
     "beat_share": 0.555133
    },
@@ -67,10 +67,10 @@
      0
     ],
     "mean": 0.003598,
-    "t": 3.713482,
+    "t": 3.713477,
     "p": 0.00025,
-    "p_placebo": 0.004,
-    "placebo_mean": 0.000722,
+    "p_placebo": 0.002,
+    "placebo_mean": 0.000739,
     "n": 263,
     "beat_share": 0.61597
    },
@@ -80,40 +80,40 @@
      1
     ],
     "mean": -0.000423,
-    "t": -0.517644,
-    "p": 0.605143,
-    "p_placebo": 0.263,
-    "placebo_mean": 0.000394,
+    "t": -0.517649,
+    "p": 0.60514,
+    "p_placebo": 0.2655,
+    "placebo_mean": 0.000371,
     "n": 263,
     "beat_share": 0.543726
    }
   },
   "placebo_band": {
    "lo": [
-    -0.00093,
-    -0.001001,
-    -0.000915,
-    -0.00079,
-    -0.000705,
-    -0.000602,
-    -0.000334,
-    -0.000121,
-    7.1e-05,
-    0.000228,
-    0.000511
+    -0.000917,
+    -0.001012,
+    -0.000916,
+    -0.00088,
+    -0.000742,
+    -0.000543,
+    -0.000385,
+    -0.000167,
+    0.000114,
+    0.000212,
+    0.000494
    ],
    "hi": [
-    0.001591,
-    0.002305,
-    0.003065,
-    0.003681,
-    0.004243,
-    0.00485,
-    0.00544,
-    0.005986,
-    0.006578,
-    0.00708,
-    0.007601
+    0.001545,
+    0.002358,
+    0.003069,
+    0.003667,
+    0.004232,
+    0.004799,
+    0.005362,
+    0.005999,
+    0.006595,
+    0.007118,
+    0.007688
    ]
   }
  },
@@ -139,13 +139,13 @@
    -0.002545,
    -0.000994,
    0.000146,
-   0.001112,
+   0.001113,
    0.001394,
    0.000198,
    -0.000239,
    -0.000288
   ],
-  "other_mean": 0.000175,
+  "other_mean": 0.000174,
   "windows": {
    "pre": {
     "window": [
@@ -153,10 +153,10 @@
      -1
     ],
     "mean": 0.001551,
-    "t": 2.36455,
-    "p": 0.019208,
-    "p_placebo": 0.053,
-    "placebo_mean": 0.000125,
+    "t": 2.364659,
+    "p": 0.019202,
+    "p_placebo": 0.0495,
+    "placebo_mean": 0.000106,
     "n": 167,
     "beat_share": 0.57485
    },
@@ -166,10 +166,10 @@
      0
     ],
     "mean": 0.001139,
-    "t": 1.512914,
-    "p": 0.132203,
-    "p_placebo": 0.171,
-    "placebo_mean": 0.000174,
+    "t": 1.512808,
+    "p": 0.13223,
+    "p_placebo": 0.18,
+    "placebo_mean": 0.000168,
     "n": 167,
     "beat_share": 0.538922
    },
@@ -179,10 +179,10 @@
      0
     ],
     "mean": 0.002691,
-    "t": 2.923423,
+    "t": 2.92342,
     "p": 0.003946,
-    "p_placebo": 0.0165,
-    "placebo_mean": 0.000299,
+    "p_placebo": 0.0155,
+    "placebo_mean": 0.000274,
     "n": 167,
     "beat_share": 0.550898
    },
@@ -192,39 +192,39 @@
      1
     ],
     "mean": 0.000967,
-    "t": 1.124989,
-    "p": 0.262218,
-    "p_placebo": 0.226,
-    "placebo_mean": 9.5e-05,
+    "t": 1.125024,
+    "p": 0.262203,
+    "p_placebo": 0.235,
+    "placebo_mean": 0.000106,
     "n": 167,
     "beat_share": 0.562874
    }
   },
   "placebo_band": {
    "lo": [
-    -0.001127,
-    -0.001574,
-    -0.001877,
-    -0.002071,
-    -0.002129,
-    -0.002154,
-    -0.002328,
-    -0.00239,
-    -0.002483,
-    -0.00262,
-    -0.002714
+    -0.00118,
+    -0.00162,
+    -0.001937,
+    -0.002097,
+    -0.002188,
+    -0.002254,
+    -0.002295,
+    -0.002456,
+    -0.00243,
+    -0.002597,
+    -0.002668
    ],
    "hi": [
-    0.001222,
-    0.001716,
-    0.002097,
-    0.002469,
-    0.002828,
-    0.003153,
-    0.003481,
-    0.003724,
-    0.003944,
-    0.004099,
+    0.001221,
+    0.001685,
+    0.00208,
+    0.002425,
+    0.002814,
+    0.003147,
+    0.003476,
+    0.003711,
+    0.0039,
+    0.004097,
     0.004354
    ]
   }
@@ -259,7 +259,7 @@
     0.005681,
     0.004141
    ],
-   "other_mean": 0.000394,
+   "other_mean": 0.000393,
    "windows": {
     "pre": {
      "window": [
@@ -267,9 +267,9 @@
       -1
      ],
      "mean": 0.002143,
-     "t": 1.70725,
-     "p": 0.090074,
-     "p_placebo": 0.08,
+     "t": 1.707305,
+     "p": 0.090064,
+     "p_placebo": 0.0835,
      "placebo_mean": 0.000334,
      "n": 136,
      "beat_share": 0.580882
@@ -280,10 +280,10 @@
       0
      ],
      "mean": 0.003419,
-     "t": 3.435421,
-     "p": 0.000786,
-     "p_placebo": 0.003,
-     "placebo_mean": 0.000408,
+     "t": 3.435354,
+     "p": 0.000787,
+     "p_placebo": 0.0045,
+     "placebo_mean": 0.000413,
      "n": 136,
      "beat_share": 0.602941
     },
@@ -293,10 +293,10 @@
       0
      ],
      "mean": 0.005562,
-     "t": 3.790632,
+     "t": 3.790631,
      "p": 0.000226,
      "p_placebo": 0.0,
-     "placebo_mean": 0.000742,
+     "placebo_mean": 0.000747,
      "n": 136,
      "beat_share": 0.647059
     },
@@ -306,40 +306,40 @@
       1
      ],
      "mean": 0.000907,
-     "t": 0.776868,
-     "p": 0.438596,
-     "p_placebo": 0.605,
-     "placebo_mean": 0.000382,
+     "t": 0.776835,
+     "p": 0.438615,
+     "p_placebo": 0.578,
+     "placebo_mean": 0.000358,
      "n": 136,
      "beat_share": 0.595588
     }
    },
    "placebo_band": {
     "lo": [
-     -0.001446,
-     -0.001618,
-     -0.001652,
-     -0.001736,
-     -0.001635,
-     -0.001606,
-     -0.001506,
-     -0.001348,
-     -0.001212,
-     -0.001,
-     -0.001014
+     -0.001347,
+     -0.00157,
+     -0.001701,
+     -0.00173,
+     -0.001698,
+     -0.001491,
+     -0.001451,
+     -0.001205,
+     -0.00111,
+     -0.001081,
+     -0.000892
     ],
     "hi": [
-     0.002018,
-     0.003075,
-     0.003891,
-     0.0046,
-     0.005277,
-     0.005955,
-     0.006508,
-     0.007104,
-     0.007732,
-     0.00836,
-     0.00897
+     0.002077,
+     0.003051,
+     0.003892,
+     0.004588,
+     0.005222,
+     0.005826,
+     0.006474,
+     0.007151,
+     0.007695,
+     0.008275,
+     0.008891
     ]
    },
    "span": "1994-2010"
@@ -372,7 +372,7 @@
     0.00484,
     0.004926
    ],
-   "other_mean": 0.000394,
+   "other_mean": 0.000393,
    "windows": {
     "pre": {
      "window": [
@@ -380,10 +380,10 @@
       -1
      ],
      "mean": 0.000423,
-     "t": 0.478747,
-     "p": 0.632948,
-     "p_placebo": 0.9345,
-     "placebo_mean": 0.000326,
+     "t": 0.478742,
+     "p": 0.632952,
+     "p_placebo": 0.9385,
+     "placebo_mean": 0.000329,
      "n": 127,
      "beat_share": 0.543307
     },
@@ -393,10 +393,10 @@
       0
      ],
      "mean": 0.001072,
-     "t": 1.060013,
-     "p": 0.291167,
-     "p_placebo": 0.5425,
-     "placebo_mean": 0.000401,
+     "t": 1.059997,
+     "p": 0.291173,
+     "p_placebo": 0.526,
+     "placebo_mean": 0.000416,
      "n": 127,
      "beat_share": 0.503937
     },
@@ -406,10 +406,10 @@
       0
      ],
      "mean": 0.001494,
-     "t": 1.218608,
-     "p": 0.22527,
-     "p_placebo": 0.6145,
-     "placebo_mean": 0.000727,
+     "t": 1.218595,
+     "p": 0.225275,
+     "p_placebo": 0.597,
+     "placebo_mean": 0.000746,
      "n": 127,
      "beat_share": 0.582677
     },
@@ -419,40 +419,40 @@
       1
      ],
      "mean": -0.001848,
-     "t": -1.631857,
-     "p": 0.105207,
-     "p_placebo": 0.0415,
-     "placebo_mean": 0.000392,
+     "t": -1.631826,
+     "p": 0.105213,
+     "p_placebo": 0.0365,
+     "placebo_mean": 0.000362,
      "n": 127,
      "beat_share": 0.488189
     }
    },
    "placebo_band": {
     "lo": [
-     -0.001481,
-     -0.001725,
-     -0.001761,
-     -0.001848,
-     -0.001886,
-     -0.001837,
-     -0.001639,
-     -0.001634,
-     -0.001485,
-     -0.001268,
-     -0.001368
+     -0.001441,
+     -0.001773,
+     -0.001824,
+     -0.00185,
+     -0.001869,
+     -0.001718,
+     -0.001698,
+     -0.001568,
+     -0.001438,
+     -0.001395,
+     -0.001303
     ],
     "hi": [
-     0.002103,
-     0.003127,
-     0.004004,
-     0.004722,
-     0.005326,
-     0.006012,
-     0.0066,
-     0.007323,
-     0.007908,
-     0.008582,
-     0.009249
+     0.002108,
+     0.003141,
+     0.003996,
+     0.004718,
+     0.005284,
+     0.006036,
+     0.006631,
+     0.007314,
+     0.007921,
+     0.008482,
+     0.009202
     ]
    },
    "span": "2011-2026"
@@ -466,8 +466,8 @@
  "lines": [
   "SPY, 263 scheduled Fed decisions, 1994-2026. The session before the announcement returns +0.1% on average (p = 0.18 against random non-FOMC sessions), vs +0.0% on an ordinary day. On daily data that pre-announcement move is not reliable.",
   "The announcement session itself returns +0.2% (p = 0.01). Daily closes bundle the hours before the 2pm release with the reaction after it, so day 0 is not a clean read on the drift.",
-  "The two sessions through the decision earn +0.4% (p = 0.004, ahead in 62% of 263).",
-  "Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.08, n=136) and +0.0% over 2011-2026 (p = 0.93, n=127). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.",
-  "Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.17). Neither equities nor bonds show a reliable pre-decision move on this sample."
+  "The two sessions through the decision earn +0.4% (p = 0.002, ahead in 62% of 263).",
+  "Split at 2011 (where the intraday effect was strongest early): the session before the announcement earns +0.2% over 1994-2010 (p = 0.08, n=136) and +0.0% over 2011-2026 (p = 0.94, n=127). On daily closes neither era shows a reliable session-before drift, not even the earlier window where the intraday effect was strongest.",
+  "Long Treasuries (TLT) over the same decisions: the session before returns +0.2% (p = 0.05), the announcement session +0.1% (p = 0.18). Here the reliable pre-decision move is in bonds, not equities."
  ]
 }
