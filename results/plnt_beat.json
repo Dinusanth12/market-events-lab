@@ -1,0 +1,101 @@
+{
+ "name": "plnt_beat",
+ "title": "Does Planet Fitness give a beat back outside its November report?",
+ "data_through": "2026-12-30",
+ "span": "2016-2026",
+ "n_events": 37,
+ "quarters": [
+  {
+   "q": "Q4",
+   "label": "Q4 report (Feb)",
+   "is_q3": false,
+   "n": 9,
+   "slope": -0.002088,
+   "intercept": -0.007603,
+   "r2": 0.107613,
+   "p": 0.430228,
+   "mean_surprise": 2.752222,
+   "mean_car": -0.013349,
+   "beat_share": 0.888889,
+   "survives_fdr": false
+  },
+  {
+   "q": "Q1",
+   "label": "Q1 report (May)",
+   "is_q3": false,
+   "n": 10,
+   "slope": 0.000188,
+   "intercept": -0.01454,
+   "r2": 0.003899,
+   "p": 0.867707,
+   "mean_surprise": -6.069,
+   "mean_car": -0.015682,
+   "beat_share": 0.6,
+   "survives_fdr": false
+  },
+  {
+   "q": "Q2",
+   "label": "Q2 report (Aug)",
+   "is_q3": false,
+   "n": 9,
+   "slope": 0.000781,
+   "intercept": -0.000127,
+   "r2": 0.151458,
+   "p": 0.351282,
+   "mean_surprise": -2.047778,
+   "mean_car": -0.001725,
+   "beat_share": 0.777778,
+   "survives_fdr": false
+  },
+  {
+   "q": "Q3",
+   "label": "Q3 report (Nov)",
+   "is_q3": true,
+   "n": 9,
+   "slope": -0.000179,
+   "intercept": 0.115497,
+   "r2": 0.030917,
+   "p": 0.619619,
+   "mean_surprise": 4.096667,
+   "mean_car": 0.114765,
+   "beat_share": 0.888889,
+   "survives_fdr": false
+  }
+ ],
+ "pooled": {
+  "slope": 0.000369,
+  "intercept": -0.00973,
+  "p": 0.519624,
+  "n": 28,
+  "raw_mean": -0.010446,
+  "beat": {
+   "n": 21,
+   "mean": -0.002585,
+   "p": 0.850429,
+   "p_placebo": 0.8892,
+   "positive_share": 0.52381,
+   "window": [
+    0,
+    1
+   ]
+  },
+  "q3_beat": {
+   "n": 8,
+   "mean": 0.111458,
+   "p": 4.9e-05,
+   "p_placebo": 0.0,
+   "positive_share": 1.0,
+   "window": [
+    0,
+    1
+   ]
+  }
+ },
+ "img": "docs/img/plnt_beat.png",
+ "lines": [
+  "Planet Fitness beats the Street in most quarters, yet its February, May and August reports average a small negative report-day reaction while only the November (Q3) report reliably rallies. Regressing each quarter's reaction (day 0 to 1, market model vs the S&P 500) on the reported EPS surprise separates a systematic give-back from the two pandemic-era misses, whose large negative surprises drag the raw average down. Beat sensitivity by quarter, 2016-2026: Q4 report (Feb) -0.21 pp per point (n=9, p = 0.43); Q1 report (May) +0.02 pp per point (n=10, p = 0.87); Q2 report (Aug) +0.08 pp per point (n=9, p = 0.35); Q3 report (Nov) -0.02 pp per point (n=9, p = 0.62).",
+  "Pooling the three non-November reports, the reaction rises +0.04 pp per point of EPS surprise (p = 0.52), and the fitted reaction to an in-line print (the regression intercept at surprise = 0) is -1.0%. Their negative raw average, -1.0% across 28 reports, is what that intercept and the big negative pandemic surprises produce together.",
+  "The decisive test restricts to beats (surprise > 0), which drops the misses by construction: a non-November beat earns -0.3% on the report day (n=21, p = 0.89 against non-event Fridays), against +11.1% for a November beat (n=8, p < 0.001); so the negative non-November averages are the misses, not a give-back: a beat outside November cannot be told from an ordinary session.",
+  "Read: the November reaction is the surprise being priced, and the other quarters' negative averages trace to the pandemic misses, not a habit of selling good news. In sample."
+ ]
+}

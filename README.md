@@ -47,14 +47,14 @@ desks, and it refreshes itself every trading day.
 
 <!-- RESULTS:START -->
 
-_Auto-generated 2026-12-31 15:55 UTC from prices through 2026-12-30. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
+_Auto-generated 2026-12-31 16:18 UTC from prices through 2026-12-30. Every sentence is written by `mel/report.py` from the numbers, so it changes when the evidence does._
 
 ### Which months each name beats the market
 
-- 156 ticker-by-month tests: 5 clear p < 0.05, where about 7.8 would by luck alone.
-- Still standing after a 10% false discovery rate: **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
-- Taken as one panel against a month-shuffle null that keeps the cross-ticker correlation (2000 draws): 5 significant cells versus the 8.9 the shuffle averages (p = 0.95), so monthly seasonality in this universe is not distinguishable from noise at all.
-- A classic Kolmogorov-Smirnov test of all 156 cell p-values against uniform agrees (p = 0.81): it leaves the p-value spread indistinguishable from uniform, though it assumes the cells are independent, which these overlapping names are not, so it is the looser read of the two.
+- 156 ticker-by-month tests: 4 clear p < 0.05, where about 7.8 would by luck alone.
+- Still standing after a 10% false discovery rate: **SPY in Jul**, +2.4% vs the S&P 500 on average, ahead in 82% of 22 years; **PLNT in Nov**, +10.6% vs the S&P 500 on average, ahead in 92% of 12 years.
+- Taken as one panel against a month-shuffle null that keeps the cross-ticker correlation (2000 draws): 4 significant cells versus the 9.1 the shuffle averages (p = 0.99), so monthly seasonality in this universe is not distinguishable from noise at all.
+- A classic Kolmogorov-Smirnov test of all 156 cell p-values against uniform agrees (p = 0.07): it leaves the p-value spread indistinguishable from uniform, though it assumes the cells are independent, which these overlapping names are not, so it is the looser read of the two.
 
 ![Which months each name beats the market](docs/img/seasonality_heatmap.png)
 
@@ -69,9 +69,8 @@ _Auto-generated 2026-12-31 15:55 UTC from prices through 2026-12-30. Every sente
 
 ### Which seasonal edges are really earnings dates
 
-- Study 1's scan flags 5 ticker-by-month cells at p < 0.05 across 156 tests, fewer than the 7.8 expected by chance, and 1 survives a 10% false discovery rate. Stripping the two-session earnings window from each asks how many of the rest are an earnings date wearing a calendar costume.
-- 3 of the 5 are the S&P 500 or a sector ETF (SPY in Apr, SPY in Jul, SPY in Nov), with no single company reporting, so there is nothing to strip; 2 are single stocks.
-- 1 single-stock cell does not sit on any earnings report that month, so the edge cannot be an earnings date: COST in Nov (+2.6%, p = 0.02).
+- Study 1's scan flags 4 ticker-by-month cells at p < 0.05 across 156 tests, fewer than the 7.8 expected by chance, and 2 survive a 10% false discovery rate. Stripping the two-session earnings window from each asks how many of the rest are an earnings date wearing a calendar costume.
+- 3 of the 4 are the S&P 500 or a sector ETF (SPY in Apr, SPY in Jul, SPY in Nov), with no single company reporting, so there is nothing to strip; 1 are single stocks.
 - Of the 1 single-stock cell that contains a report, 1 loses the p < 0.05 edge once the two report sessions come out: the apparent monthly effect was the earnings date, not the calendar.
 - PLNT in Nov: +10.6% over the month (p < 0.001), but +1.9% (p = 0.46) outside the report window, with the two report sessions carrying +8.7% (p < 0.001).
 - A market model with an estimated beta agrees that window is abnormal, so the verdict is not a beta-of-one artifact of the SPY-relative split: +12.4% abnormal return over the two report sessions (p < 0.001 cross-sectional, p < 0.001 against non-event sessions, n=8).
@@ -93,14 +92,23 @@ _Auto-generated 2026-12-31 15:55 UTC from prices through 2026-12-30. Every sente
 - Study 13 finds Planet Fitness's Q3 report, which lands in November, moves the stock far harder than its other three quarters. This runs the same quarter-by-quarter split across 6 consumer names (Amazon, Walmart, Target, Costco, Nike, Lululemon) to ask whether a dominant-reacting quarter is special to Planet Fitness or something most consumer stocks show by luck. Each name's statistic is the largest gap between one quarter's mean absolute report-day reaction (day 0 to 1, market model vs the S&P 500) and its other quarters', with a label permutation over which reports fall in which quarter as the null, so choosing the biggest of up to four quarters is paid for.
 - Planet Fitness, the reference the question is built on: its biggest-reacting quarter is the Oct-Dec report, 5.7 percentage points above its other quarters (11.5% mean absolute move vs 5.8%), p < 0.001 by the permutation over 37 reports 2016-2025.
 - Across the 6 comparison names, 0 clear the permutation null at p < 0.05, about the 0.3 a pure-noise universe expects, and 0 survive a 10% false discovery rate.
-- The strongest comparison name is Nike, whose Apr-Jun quarter runs 2.1 percentage points above its others (p = 0.10), short of the 0.05 null; Planet Fitness's gap is 5.7 percentage points, 2.7 times as large.
+- The strongest comparison name is Nike, whose Apr-Jun quarter runs 2.1 percentage points above its others (p = 0.09), short of the 0.05 null; Planet Fitness's gap is 5.7 percentage points, 2.7 times as large.
 - Read: a dominant-reacting quarter is not something this consumer universe shows by luck. No comparison name has one quarter that clears its own label permutation once the choice of quarter is paid for, while Planet Fitness's Oct-Dec report towers at p < 0.001, so the special quarter is particular to Planet Fitness, not a generic feature of consumer earnings. In sample.
 
 ![Does any consumer name have a 'special quarter' like Planet Fitness's November?](docs/img/special_quarter.png)
 
+### Does Planet Fitness give a beat back outside its November report?
+
+- Planet Fitness beats the Street in most quarters, yet its February, May and August reports average a small negative report-day reaction while only the November (Q3) report reliably rallies. Regressing each quarter's reaction (day 0 to 1, market model vs the S&P 500) on the reported EPS surprise separates a systematic give-back from the two pandemic-era misses, whose large negative surprises drag the raw average down. Beat sensitivity by quarter, 2016-2026: Q4 report (Feb) -0.21 pp per point (n=9, p = 0.43); Q1 report (May) +0.02 pp per point (n=10, p = 0.87); Q2 report (Aug) +0.08 pp per point (n=9, p = 0.35); Q3 report (Nov) -0.02 pp per point (n=9, p = 0.62).
+- Pooling the three non-November reports, the reaction rises +0.04 pp per point of EPS surprise (p = 0.52), and the fitted reaction to an in-line print (the regression intercept at surprise = 0) is -1.0%. Their negative raw average, -1.0% across 28 reports, is what that intercept and the big negative pandemic surprises produce together.
+- The decisive test restricts to beats (surprise > 0), which drops the misses by construction: a non-November beat earns -0.3% on the report day (n=21, p = 0.89 against non-event Fridays), against +11.1% for a November beat (n=8, p < 0.001); so the negative non-November averages are the misses, not a give-back: a beat outside November cannot be told from an ordinary session.
+- Read: the November reaction is the surprise being priced, and the other quarters' negative averages trace to the pandemic misses, not a habit of selling good news. In sample.
+
+![Does Planet Fitness give a beat back outside its November report?](docs/img/plnt_beat.png)
+
 ### Black Friday and Boxing Day
 
-- US retailers, 114 ticker-years. Ten days before Black Friday: +0.5% vs the market model (p = 0.33 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.1% vs the market model (p = 0.68 against random Fridays), no different from an ordinary week. The following four weeks: -1.8% vs the market model (p = 0.003 against random Fridays), stands out from an ordinary week.
+- US retailers, 98 ticker-years. Ten days before Black Friday: +0.6% vs the market model (p = 0.31 against random Fridays), no different from an ordinary week. Black Friday through the Tuesday after: +0.2% vs the market model (p = 0.62 against random Fridays), no different from an ordinary week. The following four weeks: -2.2% vs the market model (p < 0.001 against random Fridays), stands out from an ordinary week.
 - Canadian retailers, 65 ticker-years vs the TSX. Ten days before Boxing Day: -0.1% vs the market model (p = 0.83 against random Fridays), no different from an ordinary week. Boxing week: -0.6% vs the market model (p = 0.17 against random Fridays), no different from an ordinary week. The weeks after: +0.6% vs the market model (p = 0.52 against random Fridays), no different from an ordinary week.
 - Read: the shopping weekend itself is priced in; the measurable move is a giveback in the weeks after, a sell-the-news pattern.
 
@@ -118,10 +126,10 @@ _Auto-generated 2026-12-31 15:55 UTC from prices through 2026-12-30. Every sente
 
 ### Earnings surprises and the drift after
 
-- First two sessions after the report: beats +1.5% (n=447, p < 0.001), misses -4.5% (n=106, p < 0.001).
-- A miss moves the stock 3.0x as far as a beat: the market punishes bad news harder than it rewards good news.
-- The next 19 sessions: beats -0.4% (p = 0.29), misses -0.3% (p = 0.66). No reliable drift: in these large, heavily covered names the news is priced within two days.
-- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=553).
+- First two sessions after the report: beats +1.7% (n=426, p < 0.001), misses -5.2% (n=95, p < 0.001).
+- A miss moves the stock 3.1x as far as a beat: the market punishes bad news harder than it rewards good news.
+- The next 19 sessions: beats -0.4% (p = 0.29), misses -0.0% (p = 0.98). No reliable drift: in these large, heavily covered names the news is priced within two days.
+- Size matters: each 10 points of EPS surprise adds about +1.5% to the two-day move (correlation 0.35, n=521).
 
 ![Earnings surprises and the drift after](docs/img/earnings_paths.png)
 
@@ -150,8 +158,8 @@ _Auto-generated 2026-12-31 15:55 UTC from prices through 2026-12-30. Every sente
 
 ### Santa Claus rally and the turn of the year
 
-- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.63 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
-- The five sessions after the window add +0.3% (p = 0.99), so the five sessions after the window look ordinary.
+- Santa Claus rally, SPY, 21 windows, 2005-2025. The last five December sessions plus the first two of January return +0.6% on average (p = 0.59 against random seven-session stretches, ahead in 71% of 21), vs +0.3% on an ordinary stretch. On this sample it is not reliably different from an ordinary stretch.
+- The five sessions after the window add +0.3% (p = 1.00), so the five sessions after the window look ordinary.
 - Turn of the year, the last December session through the first five of January (day -1 to 4), small minus large and micro minus large, each against the same randomization null as the Santa window. The classic January small-firm premium lived in the smallest deciles, so the micro-cap proxy is the closer test.
 - small caps (IWM) minus SPY, 26 turns, 2001-2026: -0.4% over the turn window (p = 0.21 against random stretches, ahead in 42% of 26), so no reliable small premium over an ordinary stretch.
 - micro caps (IWC) minus SPY, 21 turns, 2006-2026: +0.2% over the turn window (p = 0.46 against random stretches, ahead in 52% of 21), so no reliable micro premium over an ordinary stretch.

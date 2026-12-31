@@ -8,46 +8,46 @@
    "ticker": "AMZN",
    "label": "Amazon",
    "is_reference": false,
-   "n": 74,
+   "n": 78,
    "quarters": [
     {
      "q": 1,
      "label": "Jan-Mar",
-     "n": 19,
-     "mean_abs": 0.071179,
-     "caar": 0.01251
+     "n": 20,
+     "mean_abs": 0.073584,
+     "caar": 0.005922
     },
     {
      "q": 2,
      "label": "Apr-Jun",
-     "n": 19,
-     "mean_abs": 0.066412,
-     "caar": 0.017476
+     "n": 20,
+     "mean_abs": 0.063388,
+     "caar": 0.016899
     },
     {
      "q": 3,
      "label": "Jul-Sep",
-     "n": 18,
-     "mean_abs": 0.069261,
-     "caar": 0.025898
+     "n": 19,
+     "mean_abs": 0.080026,
+     "caar": 0.010124
     },
     {
      "q": 4,
      "label": "Oct-Dec",
-     "n": 18,
-     "mean_abs": 0.083915,
-     "caar": 0.006617
+     "n": 19,
+     "mean_abs": 0.086373,
+     "caar": 0.013143
     }
    ],
-   "span": "2007-2025",
+   "span": "2006-2025",
    "test": {
-    "gap": 0.01497,
+    "gap": 0.01417,
     "quarter": 4,
-    "quarter_mean": 0.083915,
-    "rest_mean": 0.068945,
-    "n": 74,
-    "n_quarter": 18,
-    "p": 0.575471,
+    "quarter_mean": 0.086373,
+    "rest_mean": 0.072202,
+    "n": 78,
+    "n_quarter": 19,
+    "p": 0.649168,
     "quarter_label": "Oct-Dec"
    },
    "survives_fdr": false
@@ -56,46 +56,46 @@
    "ticker": "WMT",
    "label": "Walmart",
    "is_reference": false,
-   "n": 74,
+   "n": 78,
    "quarters": [
     {
      "q": 1,
      "label": "Jan-Mar",
-     "n": 19,
-     "mean_abs": 0.037455,
-     "caar": -0.012459
+     "n": 20,
+     "mean_abs": 0.036306,
+     "caar": -0.012559
     },
     {
      "q": 2,
      "label": "Apr-Jun",
-     "n": 19,
-     "mean_abs": 0.0398,
-     "caar": -0.004594
+     "n": 20,
+     "mean_abs": 0.038242,
+     "caar": -0.003932
     },
     {
      "q": 3,
      "label": "Jul-Sep",
-     "n": 18,
-     "mean_abs": 0.027821,
-     "caar": 0.007551
+     "n": 19,
+     "mean_abs": 0.027665,
+     "caar": 0.005845
     },
     {
      "q": 4,
      "label": "Oct-Dec",
-     "n": 18,
-     "mean_abs": 0.037192,
-     "caar": -0.001001
+     "n": 19,
+     "mean_abs": 0.036352,
+     "caar": 0.000169
     }
    ],
-   "span": "2007-2025",
+   "span": "2006-2025",
    "test": {
-    "gap": 0.005584,
+    "gap": 0.004752,
     "quarter": 2,
-    "quarter_mean": 0.0398,
-    "rest_mean": 0.034216,
-    "n": 74,
-    "n_quarter": 19,
-    "p": 0.857207,
+    "quarter_mean": 0.038242,
+    "rest_mean": 0.03349,
+    "n": 78,
+    "n_quarter": 20,
+    "p": 0.892605,
     "quarter_label": "Apr-Jun"
    },
    "survives_fdr": false
@@ -104,46 +104,46 @@
    "ticker": "TGT",
    "label": "Target",
    "is_reference": false,
-   "n": 74,
+   "n": 78,
    "quarters": [
     {
      "q": 1,
      "label": "Jan-Mar",
-     "n": 19,
-     "mean_abs": 0.05173,
-     "caar": 0.007302
+     "n": 20,
+     "mean_abs": 0.050773,
+     "caar": 0.005308
     },
     {
      "q": 2,
      "label": "Apr-Jun",
-     "n": 19,
-     "mean_abs": 0.052505,
-     "caar": -0.021321
+     "n": 20,
+     "mean_abs": 0.052709,
+     "caar": -0.023084
     },
     {
      "q": 3,
      "label": "Jul-Sep",
-     "n": 18,
-     "mean_abs": 0.057229,
-     "caar": 0.035408
+     "n": 19,
+     "mean_abs": 0.057786,
+     "caar": 0.037113
     },
     {
      "q": 4,
      "label": "Oct-Dec",
-     "n": 18,
-     "mean_abs": 0.075655,
-     "caar": -0.014794
+     "n": 19,
+     "mean_abs": 0.071742,
+     "caar": -0.013947
     }
    ],
-   "span": "2007-2025",
+   "span": "2006-2025",
    "test": {
-    "gap": 0.021895,
+    "gap": 0.018055,
     "quarter": 4,
-    "quarter_mean": 0.075655,
-    "rest_mean": 0.05376,
-    "n": 74,
-    "n_quarter": 18,
-    "p": 0.299735,
+    "quarter_mean": 0.071742,
+    "rest_mean": 0.053688,
+    "n": 78,
+    "n_quarter": 19,
+    "p": 0.418229,
     "quarter_label": "Oct-Dec"
    },
    "survives_fdr": false
@@ -152,46 +152,46 @@
    "ticker": "COST",
    "label": "Costco",
    "is_reference": false,
-   "n": 74,
+   "n": 24,
    "quarters": [
     {
      "q": 1,
      "label": "Jan-Mar",
-     "n": 19,
-     "mean_abs": 0.031702,
-     "caar": -0.017895
+     "n": 6,
+     "mean_abs": 0.044598,
+     "caar": -0.029362
     },
     {
      "q": 2,
      "label": "Apr-Jun",
-     "n": 18,
-     "mean_abs": 0.020533,
-     "caar": -0.001112
+     "n": 6,
+     "mean_abs": 0.022583,
+     "caar": 0.002008
     },
     {
      "q": 3,
      "label": "Jul-Sep",
-     "n": 7,
-     "mean_abs": 0.015437,
-     "caar": 0.008544
+     "n": 5,
+     "mean_abs": 0.015321,
+     "caar": 0.010273
     },
     {
      "q": 4,
      "label": "Oct-Dec",
-     "n": 30,
-     "mean_abs": 0.026123,
-     "caar": 0.000583
+     "n": 7,
+     "mean_abs": 0.024459,
+     "caar": 0.018412
     }
    ],
-   "span": "2006-2025",
+   "span": "2019-2025",
    "test": {
-    "gap": 0.008768,
+    "gap": 0.023302,
     "quarter": 1,
-    "quarter_mean": 0.031702,
-    "rest_mean": 0.022933,
-    "n": 74,
-    "n_quarter": 19,
-    "p": 0.344583,
+    "quarter_mean": 0.044598,
+    "rest_mean": 0.021295,
+    "n": 24,
+    "n_quarter": 6,
+    "p": 0.120594,
     "quarter_label": "Jan-Mar"
    },
    "survives_fdr": false
@@ -200,46 +200,46 @@
    "ticker": "NKE",
    "label": "Nike",
    "is_reference": false,
-   "n": 75,
+   "n": 78,
    "quarters": [
     {
      "q": 1,
      "label": "Jan-Mar",
-     "n": 19,
-     "mean_abs": 0.047614,
-     "caar": -0.00739
+     "n": 20,
+     "mean_abs": 0.046029,
+     "caar": -0.006225
     },
     {
      "q": 2,
      "label": "Apr-Jun",
-     "n": 19,
-     "mean_abs": 0.070977,
-     "caar": 0.001752
+     "n": 20,
+     "mean_abs": 0.070076,
+     "caar": -0.000983
     },
     {
      "q": 3,
      "label": "Jul-Sep",
-     "n": 17,
-     "mean_abs": 0.057654,
-     "caar": 0.02133
+     "n": 18,
+     "mean_abs": 0.057157,
+     "caar": 0.02285
     },
     {
      "q": 4,
      "label": "Oct-Dec",
      "n": 20,
-     "mean_abs": 0.045018,
+     "mean_abs": 0.045017,
      "caar": 0.005064
     }
    ],
    "span": "2006-2025",
    "test": {
-    "gap": 0.021242,
+    "gap": 0.020942,
     "quarter": 2,
-    "quarter_mean": 0.070977,
-    "rest_mean": 0.049735,
-    "n": 75,
-    "n_quarter": 19,
-    "p": 0.095995,
+    "quarter_mean": 0.070076,
+    "rest_mean": 0.049134,
+    "n": 78,
+    "n_quarter": 20,
+    "p": 0.085296,
     "quarter_label": "Apr-Jun"
    },
    "survives_fdr": false
@@ -398,7 +398,7 @@
   "Study 13 finds Planet Fitness's Q3 report, which lands in November, moves the stock far harder than its other three quarters. This runs the same quarter-by-quarter split across 6 consumer names (Amazon, Walmart, Target, Costco, Nike, Lululemon) to ask whether a dominant-reacting quarter is special to Planet Fitness or something most consumer stocks show by luck. Each name's statistic is the largest gap between one quarter's mean absolute report-day reaction (day 0 to 1, market model vs the S&P 500) and its other quarters', with a label permutation over which reports fall in which quarter as the null, so choosing the biggest of up to four quarters is paid for.",
   "Planet Fitness, the reference the question is built on: its biggest-reacting quarter is the Oct-Dec report, 5.7 percentage points above its other quarters (11.5% mean absolute move vs 5.8%), p < 0.001 by the permutation over 37 reports 2016-2025.",
   "Across the 6 comparison names, 0 clear the permutation null at p < 0.05, about the 0.3 a pure-noise universe expects, and 0 survive a 10% false discovery rate.",
-  "The strongest comparison name is Nike, whose Apr-Jun quarter runs 2.1 percentage points above its others (p = 0.10), short of the 0.05 null; Planet Fitness's gap is 5.7 percentage points, 2.7 times as large.",
+  "The strongest comparison name is Nike, whose Apr-Jun quarter runs 2.1 percentage points above its others (p = 0.09), short of the 0.05 null; Planet Fitness's gap is 5.7 percentage points, 2.7 times as large.",
   "Read: a dominant-reacting quarter is not something this consumer universe shows by luck. No comparison name has one quarter that clears its own label permutation once the choice of quarter is paid for, while Planet Fitness's Oct-Dec report towers at p < 0.001, so the special quarter is particular to Planet Fitness, not a generic feature of consumer earnings. In sample."
  ]
 }

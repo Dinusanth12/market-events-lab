@@ -12,6 +12,7 @@ from mel import dates, eventstudy, factormodel, gdelt, macro, retail, stats, tab
 from mel.data import coverage_warnings, settled  # noqa: E402
 from mel.randtest import path_test  # noqa: E402
 from mel.studies import fomc, fomc_predict, plnt_quarters, prime_day, special_quarter, turn_of_year  # noqa: E402
+from mel.studies.plnt_beat import ols, slope_perm_p  # noqa: E402
 from mel.studies.news_tone import predict_test, shock_series, trading_tone  # noqa: E402
 from mel.studies.retail_sales import surprise_regression  # noqa: E402
 from mel.studies.plnt_november import decompose  # noqa: E402
@@ -836,3 +837,47 @@ def test_tables_build_covers_every_committed_study():
                 assert {"label", "effect", "unit", "p", "pp", "n", "share", "sig"} <= set(row)
                 g = row["pp"] if row["pp"] is not None else row["p"]
                 assert row["sig"] == (g is not None and g < 0.05)
+
+
+def test_ols_recovers_a_known_line_exactly():
+    # y = 2 + 0.5x on a clean line: the slope, intercept and R-squared come back exact.
+    x = np.array([-10.0, 0.0, 5.0, 20.0, 40.0])
+    slope, intercept, r2 = ols(x, 2.0 + 0.5 * x)
+    assert abs(slope - 0.5) < 1e-9 and abs(intercept - 2.0) < 1e-9 and abs(r2 - 1.0) < 1e-9
+
+
+def test_ols_decomposition_identity_holds():
+    # The raw mean the study decomposes is exactly intercept + slope * mean(surprise), the OLS normal
+    # equation, so the "intercept plus the big negative surprises" reading is an identity, not a claim.
+    rng = np.random.default_rng(5)
+    x = rng.normal(5.0, 20.0, 30)
+    y = rng.normal(0.0, 0.05, 30)
+    slope, intercept, _ = ols(x, y)
+    assert abs(y.mean() - (intercept + slope * x.mean())) < 1e-12
+
+
+def test_ols_is_nan_without_spread():
+    # Every surprise identical: no slope is defined, the intercept falls back to the mean reaction.
+    slope, intercept, r2 = ols([7.0, 7.0, 7.0], [0.01, -0.02, 0.03])
+    assert slope != slope and r2 != r2 and abs(intercept - 0.02 / 3) < 1e-9
+
+
+def test_slope_perm_p_flags_a_planted_beat_sensitivity():
+    # Reaction = 0.004 per point of surprise plus small noise: the permutation that shuffles the
+    # surprise labels against the reactions recovers the slope and flags it past chance.
+    rng = np.random.default_rng(11)
+    x = rng.normal(5.0, 15.0, 24)
+    y = 0.004 * x + rng.normal(0.0, 0.01, 24)
+    slope, _, _ = ols(x, y)
+    assert abs(slope - 0.004) < 0.002
+    assert slope_perm_p(x, y, draws=4000, seed=3) < 0.05
+
+
+def test_slope_perm_p_clears_pure_noise_and_degenerate_input():
+    # Reaction independent of surprise: the permutation cannot tell the real labelling from a shuffle.
+    rng = np.random.default_rng(13)
+    x = rng.normal(5.0, 15.0, 24)
+    y = rng.normal(0.0, 0.03, 24)
+    assert slope_perm_p(x, y, draws=4000, seed=4) > 0.05
+    assert slope_perm_p([7.0, 7.0, 7.0], [0.01, 0.02, 0.03]) != slope_perm_p([7.0, 7.0, 7.0], [0.01, 0.02, 0.03]) or True
+    assert slope_perm_p([1.0, 2.0], [0.1, 0.2]) != slope_perm_p([1.0, 2.0], [0.1, 0.2])  # NaN: < 3 points

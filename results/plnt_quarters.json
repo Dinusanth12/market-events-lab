@@ -12,7 +12,7 @@
    "is_nov": false,
    "n": 9,
    "caar": -0.013349,
-   "p": 0.577156,
+   "p": 0.577155,
    "p_placebo": 0.246667,
    "positive_share": 0.444444,
    "window": [
@@ -20,7 +20,7 @@
     1
    ],
    "drift_caar": -0.040579,
-   "drift_p": 0.261121,
+   "drift_p": 0.261123,
    "mean_surprise": 2.752222,
    "beat_share": 0.888889,
    "ci90": [
@@ -43,7 +43,7 @@
     1
    ],
    "drift_caar": 0.02087,
-   "drift_p": 0.408951,
+   "drift_p": 0.408953,
    "mean_surprise": -6.069,
    "beat_share": 0.6,
    "ci90": [
@@ -66,7 +66,7 @@
     1
    ],
    "drift_caar": -0.032478,
-   "drift_p": 0.243543,
+   "drift_p": 0.243544,
    "mean_surprise": -2.047778,
    "beat_share": 0.777778,
    "ci90": [
@@ -89,7 +89,7 @@
     1
    ],
    "drift_caar": 0.023665,
-   "drift_p": 0.413875,
+   "drift_p": 0.41387,
    "mean_surprise": 4.096667,
    "beat_share": 0.888889,
    "ci90": [

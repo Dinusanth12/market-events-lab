@@ -141,6 +141,42 @@ def plnt_quarters_lines(r: dict) -> list[str]:
     return out
 
 
+def plnt_beat_lines(r: dict) -> list[str]:
+    po = r["pooled"]
+    beat, q3b = po["beat"], po["q3_beat"]
+    bp = lambda s: f"{s * 100:+.2f} pp" if s == s else "n/a"
+    gov = lambda d: d["p_placebo"] if d.get("p_placebo") is not None else d["p"]
+    giveback = real(gov(beat)) and beat["mean"] is not None and beat["mean"] < 0
+    out = [f"Planet Fitness beats the Street in most quarters, yet its February, May and August reports "
+           f"average a small negative report-day reaction while only the November (Q3) report reliably "
+           f"rallies. Regressing each quarter's reaction (day 0 to 1, market model vs the S&P 500) on the "
+           f"reported EPS surprise separates a systematic give-back from the two pandemic-era misses, "
+           f"whose large negative surprises drag the raw average down. Beat sensitivity by quarter, "
+           f"{r['span']}: " + "; ".join(
+               f"{q['label']} {bp(q['slope'])} per point (n={q['n']}, {pv(q['p'])}"
+               f"{', FDR' if q['survives_fdr'] else ''})" for q in r["quarters"]) + "."]
+    out.append(f"Pooling the three non-November reports, the reaction rises {bp(po['slope'])} per point of "
+               f"EPS surprise ({pv(po['p'])}), and the fitted reaction to an in-line print (the regression "
+               f"intercept at surprise = 0) is {pct(po['intercept'])}. Their negative raw average, "
+               f"{pct(po['raw_mean'])} across {po['n']} reports, is what that intercept and the big "
+               f"negative pandemic surprises produce together.")
+    verdict = ("so beating outside November still loses money on the report day, a genuine give-back"
+               if giveback else
+               "so the negative non-November averages are the misses, not a give-back: a beat outside "
+               "November cannot be told from an ordinary session" if not real(gov(beat)) else
+               "so beating outside November is rewarded on the report day, not sold")
+    out.append(f"The decisive test restricts to beats (surprise > 0), which drops the misses by "
+               f"construction: a non-November beat earns {pct(beat['mean'])} on the report day "
+               f"(n={beat['n']}, {pv(gov(beat))} against non-event Fridays), against {pct(q3b['mean'])} "
+               f"for a November beat (n={q3b['n']}, {pv(gov(q3b))}); {verdict}.")
+    out.append("Read: outside November, Planet Fitness tends to give a beat back on the report day, a "
+               "genuine post-earnings give-back rather than only the pandemic misses. A surprise is not "
+               "knowable in advance. In sample." if giveback else
+               "Read: the November reaction is the surprise being priced, and the other quarters' negative "
+               "averages trace to the pandemic misses, not a habit of selling good news. In sample.")
+    return out
+
+
 def special_quarter_lines(r: dict) -> list[str]:
     ref, peers = r["reference"], [x for x in r["names"] if not x["is_reference"]]
     rt = ref["test"]
@@ -656,7 +692,7 @@ def robustness_lines(r: dict) -> list[str]:
 
 LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "earnings_vs_calendar": earnings_vs_calendar_lines, "plnt_quarters": plnt_quarters_lines,
-         "special_quarter": special_quarter_lines, "holiday": holiday_lines,
+         "special_quarter": special_quarter_lines, "plnt_beat": plnt_beat_lines, "holiday": holiday_lines,
          "resolution": resolution_lines, "earnings": earnings_lines, "fomc": fomc_lines,
          "fomc_predict": fomc_predict_lines,
          "turn_of_year": turn_of_year_lines, "prime_day": prime_day_lines,
@@ -664,7 +700,7 @@ LINES = {"seasonality": seasonality_lines, "plnt_november": plnt_november_lines,
          "payrolls": macro_surprise_lines,
          "news_tone": news_tone_lines, "robustness": robustness_lines}
 IMGS = {"seasonality": ["img"], "plnt_november": ["img"], "earnings_vs_calendar": ["img"],
-        "plnt_quarters": ["img"], "special_quarter": ["img"],
+        "plnt_quarters": ["img"], "special_quarter": ["img"], "plnt_beat": ["img"],
         "holiday": ["img_us", "img_ca"],
         "resolution": ["img_attention", "img_months"], "earnings": ["img"],
         "fomc": ["img_spy", "img_eras", "img_tlt"],
@@ -760,6 +796,8 @@ def _eff_txt(rw: dict) -> str:
         return f"{v:+.2f}"
     if u == "x":
         return f"{v:.1f}x"
+    if u == "pp":
+        return f"{v * 100:+.2f} pp"
     if u == "count":
         return f"{v:.0f}"
     return f"{v:.3f}"

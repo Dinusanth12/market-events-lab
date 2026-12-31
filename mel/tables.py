@@ -99,6 +99,29 @@ def plnt_quarters(r: dict) -> list[dict]:
     return tabs
 
 
+def plnt_beat(r: dict) -> list[dict]:
+    rows = []
+    for q in r["quarters"]:
+        note = (f"in-line reaction (intercept) {q['intercept'] * 100:+.1f}%, mean surprise "
+                f"{q['mean_surprise']:+.1f}%, beat {q['beat_share'] * 100:.0f}% of {q['n']}; "
+                f"surprise-label permutation p")
+        rows.append(row(q["label"], {"slope": q["slope"], "p": q["p"], "n": q["n"],
+                                     "beat_share": q["beat_share"]}, unit="pp", note=note,
+                        flag=("FDR" if q["survives_fdr"] else ("November" if q["is_q3"] else None))))
+    tabs = [{"caption": "Beat sensitivity by quarter: the OLS slope of Planet Fitness's report-day "
+                        "reaction (day 0 to 1, market model vs the S&P 500) on the reported EPS surprise, "
+                        "in percentage points of reaction per point of surprise. Click a header to sort.",
+             "rows": rows, "sort": True}]
+    po = r["pooled"]
+    gb = [row("Non-November beat (surprise > 0)", po["beat"],
+              note="mean report-day reaction to a beat outside November; placebo p vs non-event Fridays"),
+          row("November beat (surprise > 0)", po["q3_beat"],
+              note="mean report-day reaction to a November beat; placebo p vs non-event Fridays")]
+    tabs.append({"caption": "The decisive give-back test, on beats only so the pandemic misses drop out: "
+                            "does beating still lose money on the report day outside November?", "rows": gb})
+    return tabs
+
+
 def special_quarter(r: dict) -> list[dict]:
     named = [x for x in r["names"] if x["test"]["gap"] == x["test"]["gap"]]
     named.sort(key=lambda x: x["test"]["gap"], reverse=True)
@@ -322,7 +345,7 @@ def robustness(r: dict) -> list[dict]:
 
 BUILD = {"seasonality": seasonality, "plnt_november": plnt_november,
          "earnings_vs_calendar": earnings_vs_calendar, "plnt_quarters": plnt_quarters,
-         "special_quarter": special_quarter, "holiday": holiday,
+         "special_quarter": special_quarter, "plnt_beat": plnt_beat, "holiday": holiday,
          "resolution": resolution, "earnings": earnings, "fomc": fomc, "fomc_predict": fomc_predict,
          "turn_of_year": turn_of_year, "prime_day": prime_day,
          "retail_sales": macro_surprise, "cpi": macro_surprise,
