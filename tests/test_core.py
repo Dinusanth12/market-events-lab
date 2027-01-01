@@ -471,6 +471,38 @@ def test_fomc_era_split_isolates_a_vanished_drift():
             == path_test(r, pre, fomc.OFFS, fomc.WINDOWS, draws=500, seed=1, ban=pre)["n"])
 
 
+def test_fomc_drift_decay_gap_test_flags_a_vanished_era_gap():
+    # The era split now adds a DIRECT test of the difference: a label permutation over which
+    # announcements are early vs late, scoring the day-before gap between the eras. A +0.4% session-
+    # before bump planted ONLY before the split year makes the early era's day-before move reliably
+    # larger than the late era's, so the era-gap permutation should fire (positive gap, small p); the
+    # same bump in BOTH eras leaves no gap to find.
+    rng = np.random.default_rng(5)
+    idx = pd.bdate_range("2000-01-03", periods=5200)
+    r = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    pos = list(range(200, len(idx) - 200, 45))
+    dates_ = [idx[p].date() for p in pos]
+    split = fomc.SPLIT_YEAR
+    for p in pos:
+        if idx[p].year < split:
+            r.iloc[p - 1] += 0.004
+    vals, years = fomc._era_pre_values(r, dates_)
+    assert fomc._era_pre_values.__doc__  # extractor returns per-event day-before sums and their years
+    assert len(vals) == len(years)
+    early = np.array([y < split for y in years])
+    out = plnt_quarters.label_permutation(vals, early, draws=5000, seed=3)
+    assert out["gap"] > 0.002 and out["p"] < 0.05           # early run-up reliably larger than late
+    assert out["n_nov"] + out["n_rest"] == len(vals)        # every scored announcement is labelled once
+
+    # No era difference: the same bump in every era leaves the gap inside what relabeling delivers.
+    flat = pd.Series(rng.normal(0.0, 0.01, len(idx)), index=idx)
+    for p in pos:
+        flat.iloc[p - 1] += 0.004
+    v2, y2 = fomc._era_pre_values(flat, dates_)
+    null = plnt_quarters.label_permutation(v2, np.array([y < split for y in y2]), draws=5000, seed=3)
+    assert null["p"] > 0.05
+
+
 def test_prices_tag_reads_its_own_cache_and_leaves_the_shared_one(tmp_path, monkeypatch):
     # A tagged read hits {ticker}.{tag}.csv, so the pre-FOMC study's deep SPY history cannot change
     # the shared SPY.csv every other study reads. A fresh cache file means no network call.

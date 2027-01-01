@@ -1,7 +1,7 @@
 {
  "name": "plnt_beat",
  "title": "Does Planet Fitness give a beat back outside its November report?",
- "data_through": "2026-12-30",
+ "data_through": "2026-12-31",
  "span": "2016-2026",
  "n_events": 37,
  "quarters": [
@@ -40,7 +40,7 @@
    "n": 9,
    "slope": 0.000781,
    "intercept": -0.000127,
-   "r2": 0.151458,
+   "r2": 0.151457,
    "p": 0.351282,
    "mean_surprise": -2.047778,
    "mean_car": -0.001725,
@@ -54,7 +54,7 @@
    "n": 9,
    "slope": -0.000179,
    "intercept": 0.115497,
-   "r2": 0.030917,
+   "r2": 0.030919,
    "p": 0.619619,
    "mean_surprise": 4.096667,
    "mean_car": 0.114765,
@@ -71,7 +71,7 @@
   "beat": {
    "n": 21,
    "mean": -0.002585,
-   "p": 0.850429,
+   "p": 0.850427,
    "p_placebo": 0.8892,
    "positive_share": 0.52381,
    "window": [

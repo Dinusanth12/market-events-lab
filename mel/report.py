@@ -374,6 +374,18 @@ def fomc_lines(r: dict) -> list[str]:
                    f"the announcement earns {pct(ep['mean'])} over {e['pre']['span']} ({pv(ep['p_placebo'])}, "
                    f"n={ep['n']}) and {pct(lp['mean'])} over {e['post']['span']} ({pv(lp['p_placebo'])}, "
                    f"n={lp['n']})." + era_tail)
+        dec = e.get("decay")
+        if dec and dec["p"] == dec["p"]:
+            faded = real(dec["p"]) and dec["gap"] > 0
+            diff_tail = (" The decay is a real difference, not two placebo p-values read side by side: the early-era "
+                         "run-up is reliably larger than the late one."
+                         if faded else
+                         " The two eras' session-before moves are not reliably different: the gap sits within what "
+                         "relabeling early and late delivers, so the split eyeballs more than it proves.")
+            out.append(f"Testing that gap directly: relabeling which of the {dec['n_early'] + dec['n_late']} "
+                       f"announcements are early and which are late, the session-before move is {pct(dec['early_mean'])} "
+                       f"early vs {pct(dec['late_mean'])} late, a gap of {pct(dec['gap'])} ({pv(dec['p'])} from a label "
+                       f"permutation, n={dec['n_early']} vs {dec['n_late']})." + diff_tail)
     tpre, tann = tlt["pre"], tlt["announce"]
     tlt_pre = real(tpre["p_placebo"])
     bond = (" So the pre-FOMC drift shows up in bonds too." if spy_pre and tlt_pre else

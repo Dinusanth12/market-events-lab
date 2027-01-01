@@ -33,6 +33,7 @@ from .. import charts
 from ..data import data_date, prices
 from ..dates import first_on_or_after
 from ..randtest import path_test
+from .plnt_quarters import label_permutation
 
 DATES_CSV = Path(__file__).resolve().parent.parent.parent / "data" / "fomc_dates.csv"
 WIN = 5                                                      # event-time half-window for the chart
@@ -56,6 +57,27 @@ def _returns(px: pd.DataFrame, ticker: str) -> pd.Series:
     """Log returns on the ticker's own trading days (no cross-ticker holiday gaps)."""
     s = px[ticker].dropna() if ticker in px.columns else pd.Series(dtype=float)
     return np.log(s).diff().dropna()
+
+
+def _era_pre_values(returns: pd.Series, dates: list) -> tuple[np.ndarray, list[int]]:
+    """Per-announcement day-before (pre-window) return and its calendar year, for every FOMC date
+    whose full event window has data - the same inclusion rule path_test scores each era on, so the
+    direct era-gap permutation runs on exactly the announcements the era split reports."""
+    r = returns.to_numpy()
+    idx = returns.index
+    offs = np.array(sorted(OFFS))
+    cols = (offs >= WINDOWS["pre"][0]) & (offs <= WINDOWS["pre"][1])
+    vals, years = [], []
+    for d in dates:
+        p = first_on_or_after(idx, d)
+        if p is None or p + offs[0] < 0 or p + offs[-1] >= len(r):
+            continue
+        seg = r[p + offs]
+        if np.isnan(seg).any():
+            continue
+        vals.append(float(seg[cols].sum()))
+        years.append(d.year)
+    return np.array(vals), years
 
 
 def _span(returns: pd.Series, dates: list) -> str:
@@ -85,6 +107,16 @@ def run() -> dict:
     eras = {"split_year": SPLIT_YEAR,
             "pre": {**path_test(spy_ret, pre_dates, OFFS, WINDOWS, ban=dates), "span": _span(spy_ret, pre_dates)},
             "post": {**path_test(spy_ret, post_dates, OFFS, WINDOWS, ban=dates), "span": _span(spy_ret, post_dates)}}
+    # Direct test of the difference between the eras: relabel which announcements are early and which
+    # are late (keeping both counts) and ask how often the day-before gap is as large as the observed
+    # one, so a "vanished regime" verdict rests on a p-value for the gap, not on reading the two eras'
+    # placebo p-values side by side (the way plnt_quarters tests its November gap).
+    pre_vals, pre_years = _era_pre_values(spy_ret, dates)
+    early = np.array([y < SPLIT_YEAR for y in pre_years])
+    perm = label_permutation(pre_vals, early, draws=20000, seed=11)
+    eras["decay"] = {"gap": perm["gap"], "early_mean": perm["nov_mean"], "late_mean": perm["rest_mean"],
+                     "n_early": perm["n_nov"], "n_late": perm["n_rest"], "p": perm["p"],
+                     "early_span": eras["pre"]["span"], "late_span": eras["post"]["span"]}
     out = {"name": "fomc", "title": "The pre-FOMC drift", "data_through": data_date(spy_px),
            "n_events": spy["n"], "span": f"{years[0]}-{years[-1]}" if years else "n/a",
            "per_year": per_year, "spy": spy, "tlt": legs["TLT"], "eras": eras,
